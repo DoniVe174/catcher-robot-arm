@@ -6,8 +6,9 @@
 The motion comes from catch_sim.py, unchanged. Only the drawing differs: the real CAD part shapes
 (../docs/m/meshes.json, with stand-in motors) replace the simple boxes that the physics uses.
 """
-import argparse, base64, json, os
-os.environ.setdefault('MUJOCO_GL', 'egl')
+import argparse, base64, json, os, sys
+if sys.platform.startswith('linux'):
+    os.environ.setdefault('MUJOCO_GL', 'egl')
 import mujoco
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont

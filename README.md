@@ -89,14 +89,18 @@ real motors before printing any arm part.
 
 ## Run it
 
-Each folder has its own `requirements.txt`. To watch the arm model in the simulator:
+Each folder has its own `requirements.txt`. To watch the arm catch in the simulator:
 
 ```bash
 cd sim
 python3 -m venv simv
 simv/bin/pip install -r requirements.txt
-simv/bin/python -m mujoco.viewer --mjcf catcher.xml
+simv/bin/python watch.py
 ```
+
+It plays simulated catches in a 3D window. On a Mac, use `simv/bin/mjpython watch.py`. On Windows, use
+`python -m pip install -r requirements.txt`, then `python watch.py`.
+Add `--speed 1` for real time, `--fast` for harder throws or `--pose` to look at the arm standing still.
 
 To rehearse a motor test without any hardware (nothing to install):
 

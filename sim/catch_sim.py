@@ -19,7 +19,8 @@ Usage:
   python catch_sim.py --n 50 --quick  # fast smoke test (baseline only)
 """
 import argparse, json, math, os, sys, time
-os.environ.setdefault('MUJOCO_GL', 'egl')        # offscreen rendering for the filmstrip (must precede import mujoco)
+if sys.platform.startswith('linux'):        # offscreen rendering for the filmstrip (must precede import mujoco)
+    os.environ.setdefault('MUJOCO_GL', 'egl')
 from dataclasses import dataclass, asdict, replace
 from multiprocessing import Pool
 import numpy as np
@@ -622,7 +623,8 @@ def fig_traces(res, path, peak):
 
 
 def filmstrip(model, rec, path, t_marks, cam='close'):
-    os.environ.setdefault('MUJOCO_GL', 'egl')
+    if sys.platform.startswith('linux'):
+        os.environ.setdefault('MUJOCO_GL', 'egl')
     try:
         r = mujoco.Renderer(model, 360, 480)
     except Exception as e:     # no GL: skip

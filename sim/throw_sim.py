@@ -15,7 +15,8 @@ and report the fastest achievable release, the throw distance, and the 3 m retur
 Usage: python throw_sim.py            (~1 min)
 """
 import json, math, os, sys, time
-os.environ.setdefault('MUJOCO_GL', 'egl')
+if sys.platform.startswith('linux'):
+    os.environ.setdefault('MUJOCO_GL', 'egl')
 from multiprocessing import Pool
 import numpy as np
 import mujoco
