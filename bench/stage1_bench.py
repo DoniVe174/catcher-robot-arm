@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Stage 1 one-joint bench for the Catcher arm: one RobStride 02 on a CANable (SocketCAN).
+"""Stage 1 one-joint bench for the Catcher arm: one RobStride 02 on a CANable. Windows, Linux or Mac.
 
 Talks RobStride's private CAN protocol (the motor's factory default) directly through
 python-can, using the frame layouts in the RS02 user manual (section 4.1) and the same
@@ -8,9 +8,14 @@ scaling as RobStride's robstride-dynamics SDK. Every test runs the motor in oper
 to CSV, and ends with half a second of pure damping before torque off. Ctrl-C does the same;
 a second Ctrl-C aborts at once.
 
-  pip install python-can
+Windows: see WINDOWS.md. The CANable is found by itself, with its stock (slcan) or candleLight firmware.
+  py -m pip install -r requirements.txt
+  py stage1_bench.py ports
+Linux, candleLight firmware:
+  pip install -r requirements.txt
   sudo ip link set can0 up type can bitrate 1000000 && sudo ip link set can0 txqueuelen 1000
 
+  python stage1_bench.py ports                         # list the CAN adapters this computer can see
   python stage1_bench.py scan                          # find the motor (new ones are often ID 127)
   python stage1_bench.py info   --id 3
   python stage1_bench.py zero   --id 3                 # zero here, -pi..pi convention, save
@@ -28,12 +33,19 @@ Add --sim to any test to run it against a simulated motor (no hardware needed).
 Angles are radians at the motor output, measured from the position when the test starts.
 """
 import argparse
+import atexit
 import csv
 import math
+import os
+import queue
+import re
 import signal
 import struct
 import sys
+import threading
 import time
+
+WINDOWS = sys.platform == "win32"
 
 # ---- limits that keep a first test survivable -------------------------------------------
 TORQUE_LIMIT = 6.0        # N·m, written to limit_torque (0x700B); RS02 rated 6, peak 17
@@ -61,6 +73,29 @@ FAULT_BITS = {0: "over-temperature", 1: "driver chip", 2: "undervoltage", 3: "ov
               8: "hardware ID", 9: "position init", 14: "stall", 16: "phase A overcurrent"}
 
 
+clock = time.perf_counter     # time.monotonic only ticks every 15.6 ms on Windows before Python 3.13
+
+
+def prepare_windows():
+    """Make a Windows PC steady enough for a 200 Hz loop. Everything is undone when the script ends."""
+    import ctypes
+    k32, winmm = ctypes.WinDLL("kernel32"), ctypes.WinDLL("winmm")
+    k32.GetStdHandle.restype = k32.GetCurrentProcess.restype = ctypes.c_void_p
+    k32.GetConsoleMode.argtypes = [ctypes.c_void_p, ctypes.POINTER(ctypes.c_uint32)]
+    k32.SetConsoleMode.argtypes = k32.SetPriorityClass.argtypes = [ctypes.c_void_p, ctypes.c_uint32]
+    k32.SetThreadExecutionState.argtypes = [ctypes.c_uint32]
+    winmm.timeBeginPeriod(1)                                    # 1 ms sleeps instead of 15.6 ms
+    atexit.register(winmm.timeEndPeriod, 1)
+    k32.SetPriorityClass(k32.GetCurrentProcess(), 0x80)         # high priority
+    k32.SetThreadExecutionState(0x80000001)                     # don't go to sleep during a long test
+    # In the classic console, clicking the window freezes the program until a key is pressed. Mid-test
+    # that would silence the PC and the motor would let go of the bar, so turn click-to-select off.
+    h, mode = k32.GetStdHandle(-10 & 0xFFFFFFFF), ctypes.c_uint32()
+    if k32.GetConsoleMode(h, ctypes.byref(mode)):
+        k32.SetConsoleMode(h, (mode.value & ~0x40) | 0x80)
+        atexit.register(k32.SetConsoleMode, h, mode.value | 0x80)
+
+
 def u16(x, r):
     return max(0, min(0xFFFF, int((x / r + 1.0) * 0x7FFF)))
 
@@ -69,35 +104,150 @@ class Fault(RuntimeError):
     pass
 
 
-class Link:
-    """One RS02 on a SocketCAN channel. Every request drains stale frames first and then waits
-    only for the reply type it expects from this motor, so stray or late frames can't shift
-    later replies. A type-21 fault frame raises Fault."""
+class LinkError(RuntimeError):
+    """The CAN adapter can't be opened, or stopped sending or receiving."""
 
-    def __init__(self, channel, motor_id):
+
+# ---- finding and opening the CAN adapter -------------------------------------------------
+SLCAN_USB = {(0xAD50, 0x60C4): "CANable, stock slcan firmware", (0x16D0, 0x117E): "CANable 2.0, stock slcan firmware",
+             (0x0483, 0x5740): "STM32 serial device, probably a CANable clone with slcan firmware"}
+CH340_VID = 0x1A86        # RobStride's own debug adapter uses this chip, and speaks a different protocol
+
+
+def usb_ready():
+    """pyusb needs the libusb library; on Windows it comes from the libusb-package module."""
+    try:
+        import libusb_package
+        libusb_package.get_libusb1_backend()        # pyusb keeps it for every later call
+    except ImportError:
+        pass
+
+
+def find_adapters():
+    """[(interface, channel, description)] for adapters this script can use, and [text] for the rest."""
+    good, other = [], []
+    try:
+        usb_ready()
+        from can.interfaces import gs_usb
+        for i, _ in enumerate(gs_usb._find_gs_usb_devices() if hasattr(gs_usb, "_find_gs_usb_devices")
+                              else gs_usb.GsUsb.scan()):
+            good.append(("gs_usb", str(i), "CANable, candleLight firmware"))
+    except Exception as e:                          # library missing, or no libusb: the serial kind may still work
+        other.append(f"candleLight adapters not checked ({type(e).__name__}: {e})")
+    try:
+        from serial.tools import list_ports
+        for p in list_ports.comports():
+            if (p.vid, p.pid) in SLCAN_USB:
+                good.append(("slcan", p.device, SLCAN_USB[p.vid, p.pid]))
+            elif p.vid == CH340_VID:
+                other.append(f"{p.device}: CH340 serial chip. If this is RobStride's debug adapter, use it with Motor Studio only.")
+            elif p.vid is not None:
+                other.append(f"{p.device}: {p.description}. If this is your CANable, add --channel {p.device}")
+    except ImportError:
+        other.append("serial ports not checked: run  pip install -r requirements.txt")
+    return good, other
+
+
+def pick_adapter(channel):
+    """Turn --channel into (interface, channel). Without one: can0 on Linux if it is up, else search."""
+    if channel is None:
+        if os.path.exists("/sys/class/net/can0"):
+            return "socketcan", "can0"
+        good, other = find_adapters()
+        if len(good) == 1:
+            print(f"Using {good[0][2]} ({good[0][1]})")
+            return good[0][:2]
+        if good:
+            raise LinkError("More than one CAN adapter found. Pick one with --channel:\n" +
+                            "\n".join(f"  --channel {c}   {d}" for _, c, d in good))
+        raise LinkError("No CANable found. Is it plugged in, with a data cable (not charge-only)?" +
+                        "".join(f"\n  {o}" for o in other))
+    if channel.isdigit():
+        return "gs_usb", channel
+    if re.fullmatch(r"v?can\d+", channel):
+        return "socketcan", channel
+    return "slcan", channel                         # COM5, /dev/ttyACM0, /dev/cu.usbmodem...
+
+
+def open_bus(channel=None):
+    import can
+    interface, channel = pick_adapter(channel)
+    try:
+        if interface == "gs_usb":
+            usb_ready()
+            return can.Bus(interface=interface, channel=int(channel), bitrate=1_000_000)
+        if interface == "slcan":
+            bus = can.Bus(interface=interface, channel=channel, bitrate=1_000_000, sleep_after_open=0.3)
+            bus.serialPortOrig.timeout = 0.02       # returns as soon as a byte arrives; this is only the idle wait
+            # write() already waits for the data to go. On Windows flush() can add a 50 ms sleep, and the
+            # motor stops listening after 50 ms of silence.
+            bus.serialPortOrig.flush = lambda: None
+            return bus
+        return can.Bus(interface=interface, channel=channel)
+    except Exception as e:
+        tip = {"slcan": "Close any other program using the port, such as Motor Studio, and check the number with 'ports'.",
+               "gs_usb": "Unplug the CANable, plug it back in and close other CAN programs.",
+               "socketcan": "Bring it up: sudo ip link set can0 up type can bitrate 1000000"}[interface]
+        raise LinkError(f"Can't open the CAN adapter ({interface} {channel}): {e}\n{tip}") from e
+
+
+class Link:
+    """One RS02 on a CAN bus. Every request drops stale frames first and then waits only for the
+    reply type it expects from this motor, so stray or late frames can't shift later replies.
+    A type-21 fault frame raises Fault.
+
+    A thread does the receiving. Asking a USB adapter "anything there?" costs at least 1 ms and up
+    to 16 ms on Windows; looking in a queue costs nothing, so the control loop keeps its rate."""
+
+    def __init__(self, bus, motor_id):
         import can
-        self.can, self.id = can, motor_id
-        self.bus = can.interface.Bus(interface="socketcan", channel=channel, bitrate=1_000_000)
+        self.can, self.bus, self.id = can, bus, motor_id
+        self.rx, self.error, self.closing = queue.SimpleQueue(), None, False
+        self.reader = threading.Thread(target=self._read_loop, daemon=True)
+        self.reader.start()
+
+    def _read_loop(self):
+        while not self.closing:
+            try:
+                f = self.bus.recv(0.05)
+            except Exception as e:                  # unplugged: hand it to the main thread
+                self.error = e
+                self.rx.put(None)
+                return
+            if f is not None and f.is_rx and f.is_extended_id and not f.is_error_frame:
+                self.rx.put(f)
 
     def close(self):
+        self.closing = True
+        self.reader.join(1.0)
         self.bus.shutdown()
 
     def _drain(self):
-        while self.bus.recv(0) is not None:
+        try:
+            while True:
+                self.rx.get_nowait()
+        except queue.Empty:
             pass
 
     def _send(self, ctype, extra, data=bytes(8), motor_id=None):
         arb = (ctype << 24) | ((extra & 0xFFFF) << 8) | (motor_id or self.id)
-        self.bus.send(self.can.Message(arbitration_id=arb, is_extended_id=True, data=data))
+        if self.error:
+            raise LinkError(f"the CAN adapter stopped responding ({self.error})")
+        try:
+            self.bus.send(self.can.Message(arbitration_id=arb, is_extended_id=True, data=data))
+        except (self.can.CanError, OSError) as e:
+            raise LinkError(f"the CAN adapter can't send ({e}). Either it was unplugged, or nothing on the bus is "
+                            "answering: check motor power, CAN_H/CAN_L and the 120 Ω resistors") from e
 
     def _wait(self, want, timeout, motor_id=None):
-        end = time.monotonic() + timeout
-        while (left := end - time.monotonic()) > 0:
-            f = self.bus.recv(left)
-            if f is None:
+        end = clock() + timeout
+        while (left := end - clock()) > 0:
+            try:
+                f = self.rx.get(timeout=left)
+            except queue.Empty:
                 break
-            if not f.is_extended_id:
-                continue
+            if f is None:
+                raise LinkError(f"the CAN adapter stopped responding ({self.error})")
             ctype, src = (f.arbitration_id >> 24) & 0x1F, (f.arbitration_id >> 8) & 0xFF
             if src != (motor_id or self.id):
                 continue
@@ -178,7 +328,7 @@ class SimLink:
         # bar + 2 kg at 0.3 m is about 0.19 kg·m²; the hub alone is tiny
         self.J, self.b = (0.19, 0.05) if bar else (0.004, 0.01)
         self.load, self.limit, self.blocked = load_nm, limit, blocked
-        self.cmd, self.on, self.t = (0.0, 0.0, 0.0, 0.0, 0.0), False, time.monotonic()
+        self.cmd, self.on, self.t = (0.0, 0.0, 0.0, 0.0, 0.0), False, clock()
         self.p = {"run_mode": 0, "limit_torque": 17.0, "VBUS": 48.1, "canTimeout": 0, "zero_sta": 0}
 
     def _st(self):
@@ -186,7 +336,7 @@ class SimLink:
 
     def close(self): pass
     def report_off(self): pass
-    def enable(self): self.on = True; self.t = time.monotonic(); return self._st()
+    def enable(self): self.on = True; self.t = clock(); return self._st()
     def disable(self, clear_fault=False): self.on = False; return self._st()
     def set_zero(self): self.q = 0.0; return self._st()
     def save(self): return self._st()
@@ -195,7 +345,7 @@ class SimLink:
     def write(self, n, v): self.p[n] = v; self.limit = self.p["limit_torque"]
 
     def mit(self, q, kp, kd, dq=0.0, tau=0.0, timeout=0.02):
-        now = time.monotonic(); dt = min(now - self.t, 0.02); self.t = now
+        now = clock(); dt = min(now - self.t, 0.02); self.t = now
         t = kp * (q - self.q) + kd * (dq - self.dq) + tau if self.on else 0.0
         self.tau = max(-self.limit, min(self.limit, t))
         if self.blocked:
@@ -213,9 +363,9 @@ def open_link(a):
         load = a.sim_load if a.sim_load is not None else (0.0 if bar_off else 5.9)
         return SimLink(load, 17.0, blocked=a.cmd == "limitcheck", bar=not bar_off)
     try:
-        return Link(a.channel, a.id)
-    except ImportError:
-        sys.exit("Install python-can first: pip install python-can")
+        return Link(open_bus(a.channel), a.id)
+    except ImportError as e:
+        sys.exit(f"Missing library ({e.name}). Run:  {'py' if WINDOWS else 'python3'} -m pip install -r requirements.txt")
 
 
 class Abort(Exception):
@@ -259,9 +409,9 @@ class Bench:
         last, missed, why = None, 0, "done"
         try:
             self.setup()
-            t0 = time.monotonic(); period = 1.0 / a.rate; nxt = t0
+            t0 = clock(); period = 1.0 / a.rate; nxt = t0
             while not self.stop:
-                t = time.monotonic() - t0
+                t = clock() - t0
                 if t >= seconds:
                     break
                 pos, kp, kd, vel, ff = law(t, last)
@@ -281,11 +431,11 @@ class Bench:
                         why = f"soft limit: {rel:+.2f} rad is past ±{a.range} rad"; break
                     if st["temp"] > TEMP_ABORT_C:
                         why = f"temperature {st['temp']:.1f} °C is over {TEMP_ABORT_C} °C"; break
-                nxt = max(nxt + period, time.monotonic())
-                time.sleep(max(0.0, nxt - time.monotonic()))
+                nxt = max(nxt + period, clock())
+                time.sleep(max(0.0, nxt - clock()))
             if self.stop:
                 why = "stopped by Ctrl-C"
-        except (Abort, Fault, TimeoutError) as e:
+        except (Abort, Fault, LinkError, TimeoutError) as e:
             why = str(e)
         finally:
             self.shutdown()
@@ -297,8 +447,8 @@ class Bench:
         L = self.link
         self.save()                                     # data first, whatever happens next
         if self.q0 is not None:
-            end = time.monotonic() + 0.5                # pure damping lets a loaded bar settle, not drop
-            while time.monotonic() < end:
+            end = clock() + 0.5                # pure damping lets a loaded bar settle, not drop
+            while clock() < end:
                 try:
                     L.mit(self.q0, 0.0, 3.0, timeout=0.005)
                 except Exception:
@@ -428,6 +578,18 @@ def t_limitcheck(a):
         print(f"Largest torque seen {max(abs(r[6]) for r in b.rows):.2f} N·m.")
 
 
+def t_ports(a):
+    good, other = find_adapters()
+    if os.path.exists("/sys/class/net/can0"):
+        good.insert(0, ("socketcan", "can0", "SocketCAN network interface"))
+    for _, ch, d in good:
+        print(f"Ready to use: {d}   (--channel {ch})")
+    for o in other:
+        print(f"Skipped: {o}")
+    if not good:
+        print("No CANable found. Plug it in with a data cable (not charge-only) and run this again.")
+
+
 def t_scan(a):
     L = open_link(a)
     try:
@@ -469,9 +631,9 @@ def t_zero(a):
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("cmd", choices=["scan", "info", "zero", "hold", "torque", "sweep", "step", "speed",
+    p.add_argument("cmd", choices=["ports", "scan", "info", "zero", "hold", "torque", "sweep", "step", "speed",
                                    "heat", "damp", "limitcheck"])
-    p.add_argument("--channel", default="can0")
+    p.add_argument("--channel", help="CAN adapter: COM5 (serial), 0 (first candleLight) or can0 (Linux). Default: find it")
     p.add_argument("--id", type=int, default=1)
     p.add_argument("--sim", action="store_true", help="simulated motor, no hardware")
     p.add_argument("--sim-load", type=float, help="simulated load at level, N·m (default 5.9; 0 for speed/damp/step)")
@@ -492,8 +654,17 @@ def main():
     p.add_argument("--minutes", type=float, default=10.0)
     p.add_argument("--log", help="CSV file name (default: <test>_<time>.csv)")
     a = p.parse_args()
-    {"scan": t_scan, "info": t_info, "zero": t_zero, "hold": t_hold, "torque": t_torque, "sweep": t_sweep,
-     "step": t_step, "speed": t_speed, "heat": t_heat, "damp": t_damp, "limitcheck": t_limitcheck}[a.cmd](a)
+    for out in (sys.stdout, sys.stderr):
+        if hasattr(out, "reconfigure"):
+            out.reconfigure(errors="replace")       # an old console that can't show "→" prints ? instead of crashing
+    if WINDOWS:
+        prepare_windows()
+    tests = {"ports": t_ports, "scan": t_scan, "info": t_info, "zero": t_zero, "hold": t_hold, "torque": t_torque,
+             "sweep": t_sweep, "step": t_step, "speed": t_speed, "heat": t_heat, "damp": t_damp, "limitcheck": t_limitcheck}
+    try:
+        tests[a.cmd](a)
+    except (LinkError, Fault, TimeoutError) as e:
+        sys.exit(f"Stopped: {e}")
 
 
 if __name__ == "__main__":

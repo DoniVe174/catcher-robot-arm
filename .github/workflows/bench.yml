@@ -1,0 +1,32 @@
+# Runs the motor test script against a fake motor, on Windows and Linux.
+# Only when bench/ changes, or when started by hand from the Actions tab.
+name: Bench script
+on:
+  push:
+    paths: ["bench/**", ".github/workflows/bench.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {os: windows-latest, python: "3.12"}   # coarse Windows clock in time.monotonic
+          - {os: windows-latest, python: "3.14"}
+          - {os: ubuntu-latest, python: "3.12"}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: bench
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install -r requirements.txt
+      - run: python stage1_bench.py ports
+      - run: python stage1_bench.py step --sim
+      - run: python test_stage1_bench.py
