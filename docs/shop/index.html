@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catcher shopping lists</title>
+<meta name="claude:search" content="Tick-off shopping checklists for a ball-catching robot arm build. Phase 1: one RobStride 02 brushless actuator on a test bench with its 48 V power, e-stop and CAN control chain. Stage 3: the arm itself with two RobStride 03s, a Damiao DM4310 wrist motor, bearings, belt, carbon tube, fasteners and filament. Each item has its part number, price, buy links and why it is needed, with a running total of what is bought, a filter for what is left, a copy-as-text button and the list of parts to print. Also called a bill of materials or parts checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#eef0f8);--mute:light-dark(#4a5065,#a3a9bd);
+--cob:#1240e0;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d6dcf0,#252c4a);
+--acc:#ff6a1a;--accInk:light-dark(#c2410c,#ff8a4a);--card:light-dark(#ffffff,#10152a);--ok:light-dark(#0f7a3d,#4ade80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(24px,3vw,34px);font-weight:600}
+h3{font-size:18px;font-weight:600;line-height:1.25}
+p{margin:0 0 .8em;max-width:70ch}
+a{color:inherit}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--cob);color:#fff}
+header p{color:#dfe6ff}
+.top{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+@media(max-width:820px){.top{grid-template-columns:minmax(0,1fr)}}
+.big{font:700 clamp(44px,7vw,76px)/1 "Space Grotesk",sans-serif}
+.big small{font-size:.4em;font-weight:600;opacity:.85}
+.meter{height:14px;background:rgba(255,255,255,.22);border-radius:7px;overflow:hidden;margin:14px 0 8px}
+.meter i{display:block;height:100%;width:0;background:var(--acc);transition:width .3s}
+.groups{display:grid;gap:6px;margin-top:18px}
+.gr{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:14px}
+.gr b{display:block;height:10px;border-radius:5px;background:#fff}
+.gr span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.tabs{display:inline-flex;gap:4px;padding:4px;border-radius:12px;background:rgba(255,255,255,.14);margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;color:#fff;min-height:40px}
+.tabs button[aria-selected=true]{background:#fff;color:var(--cob)}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+button{font:600 15px Inter,sans-serif;min-height:44px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+header button{background:transparent;color:#fff;border-color:rgba(255,255,255,.55)}
+header button[aria-pressed=true]{background:#fff;color:var(--cob)}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.list{display:grid;gap:28px}
+.grp h2{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--ink);padding-bottom:8px;margin-bottom:0}
+.grp h2 span{font:500 16px Inter,sans-serif;color:var(--mute)}
+.it{display:grid;grid-template-columns:44px minmax(0,1fr) 7em;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:start}
+.it input{width:26px;height:26px;margin:2px 0 0 4px;accent-color:var(--acc);cursor:pointer}
+.it .nm{font-weight:600;font-size:17px}
+.it .pn{font-size:14px;color:var(--mute)}
+.it .why{font-size:14.5px;color:var(--mute);margin-top:4px;max-width:80ch}
+.it .buy{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px;font-size:14.5px}
+.it .buy a{color:var(--accInk);font-weight:600;text-decoration-thickness:1px;text-underline-offset:3px}
+.it .pr{text-align:right;font-variant-numeric:tabular-nums}
+.it .pr b{font-size:18px;display:block}
+.it .pr span{font-size:13px;color:var(--mute)}
+.first{display:inline-block;font:600 12.5px Inter,sans-serif;background:var(--acc);color:#fff;border-radius:999px;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.it.done .nm{text-decoration:line-through;text-decoration-color:var(--mute)}
+.it.done{opacity:.6}
+.hide-done .it.done{display:none}
+@media(max-width:600px){.it{grid-template-columns:36px minmax(0,1fr)}.it .pr{grid-column:2;text-align:left;display:flex;gap:10px;align-items:baseline}.it .pr b{display:inline}}
+.pale{background:var(--pale)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,4vw,48px)}
+@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 8px 8px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mute);font-size:14px}
+.n{text-align:right;font-variant-numeric:tabular-nums}
+.small{font-size:14px;color:var(--mute)}
+ul{padding-left:1.2em;margin:0 0 .8em}li{margin-bottom:.35em}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band">
+<div class="wrap top">
+  <div>
+    <div class="tabs" role="tablist" aria-label="Which list"><button role="tab" id="tab-p1" aria-selected="true">Phase 1 · test bench</button><button role="tab" id="tab-p3" aria-selected="false">Stage 3 · the arm</button></div>
+    <h1 id="h1">Phase 1 shopping list</h1>
+    <p id="intro">Everything for the one‑joint test bench: one RobStride 02 on a printed stand, with the 48 V supply, e‑stop chain and CAN link that the whole arm reuses. Tick items off as you buy them; ticks stay in this browser.</p>
+    <p class="small" style="color:#dfe6ff" id="checked">Prices and links were checked on 16 December 2026: single units, US stores, before shipping and tax. Stock changes daily, so check again at checkout. Buy the items marked <b>order first</b> straight away: they go out of stock.</p>
+    <div class="groups" id="groups"></div>
+  </div>
+  <div>
+    <div class="big" id="left">$0</div>
+    <div id="leftL">left to buy</div>
+    <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+    <div id="prog" style="font-size:15px">Bought $0 of $0</div>
+    <div class="tools">
+      <button id="only" aria-pressed="false">Show only what's left</button>
+      <button id="copy">Copy as text</button>
+      <button id="reset">Clear ticks</button>
+    </div>
+  </div>
+</div>
+</header>
+
+<main>
+<section class="band"><div class="wrap list" id="list"></div>
+<p class="small" style="margin-top:20px" id="foot">Optional: a filament dryer such as the <a href="https://store.sunlu.com/collections/sunlu-filament-dryer/products/new-version-sunlu-filadryer-s2">Sunlu S2</a> (about $46) if you have no other way to dry PETG‑CF. Not on the list because you probably own them: your Bambu A1, a Linux PC (Ubuntu 24.04) and a multimeter (about $25 if not). The stand needs only the bolts listed here; the full arm's hardware list is in the CAD package.</p>
+</section>
+
+<section class="band pale"><div class="wrap g2">
+  <div>
+    <h2>What you print</h2>
+    <p id="printIntro">All in PETG‑CF on the A1, with the hardened hotend fitted and the spool on the external holder. About 520 g of the first 1 kg spool. Print the coupons first: if a coupon fits badly, adjust the clearance in the CAD before printing the stand.</p>
+    <table class="stack"><thead><tr><th>Part</th><th>Settings</th><th class="n">Grams</th></tr></thead><tbody id="prints"></tbody></table>
+  </div>
+  <div>
+    <h2 id="beforeH">Before you power anything</h2>
+    <ul id="before">
+      <li>Wire to the stage 1 wiring diagram on the design page: 25 A 58 V fuse, then the contactor, then the regen clamp, then the motor.</li>
+      <li>The RS02 has no CAN terminator inside: put one 120 Ω resistor across CAN_H and CAN_L in its lead, and switch on the CANable's.</li>
+      <li>Bolt the regen clamp and its resistor to the aluminium plate.</li>
+      <li>Keep the supply at 48 V. The contactor coil is rated 52 V and the motor 60 V.</li>
+      <li>Wear the safety glasses whenever the motor is enabled.</li>
+    </ul>
+    <p id="more">The full wiring, test stand and 14‑step test procedure are in the design document: <a href="https://claude.ai/artifact/WYhpENbDEA4c4D138H1Mq3">Catcher robot arm design</a>, sections “Stage 1 wiring” and “Stage 1 tests”.</p>
+  </div>
+</div></section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const G1=[
+ ['m','Motor and control'],['p','Power'],['s','Safety'],['w','Wiring'],['f','Printing and hardware'],['t','Test rig']];
+/* id, group, name, part number, qty, usd, why, order first, links [label,url] */
+const I1=[
+ ['rs02','m','RobStride 02 actuator','RS02 · becomes the arm’s J3',1,145,'The motor under test. Ships from China via Seeed and comes with one XT30(2+2) cable. Stock comes and goes.',1,[['Seeed $145','https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html'],['OpenELAB, US warehouse $195','https://openelab.com/products/robstride02-qdd-joint-motor-module']]],
+ ['rsusb','m','RobStride USB‑CAN debug adapter','Seeed 100012096',1,15,'Needed by RobStride Motor Studio to set the CAN ID, zero, calibrate and update firmware. It only talks to RobStride’s own app; your code uses the CANable.',0,[['Seeed $15','https://www.seeedstudio.com/Robostride-CAN-USB-Driver-Board-p-6708.html']]],
+ ['canable','m','CANable 2.0 USB‑CAN adapter','Makerbase CANable 2.0, flash candleLight',1,19,'The real control link (SocketCAN, 1 Mbps). Makerbase ships from China in about 2 weeks; Openlight’s is made in the US. The arm needs a second one at stage 3.',0,[['Makerbase $19','https://makerbase3d.com/product/makerbase-canable-2-0-usb-to-can-adapter-analyzer-canfd-slcan-socketcan-candlelight-klipper'],['Openlight $35','https://openlightlabs.com/products/canable-2-0']]],
+ ['usbiso','m','USB isolator, full speed','ADuM3160 module',1,14,'The CANable isn’t isolated. This keeps motor current out of your PC if a 0 V lead comes loose. Reviews are mixed; test it before relying on it.',0,[['HiLetgo, Amazon $14','https://www.amazon.com/HiLetgo-ADUM3160-Voltage-Isolator-Support/dp/B07235PR4V'],['Tindie $15','https://www.tindie.com/products/blinkingsilver/usb-isolator-adum316/']]],
+ ['xt30','m','XT30(2+2) female‑to‑female cable, 300 mm','Seeed BCCA4009 · cut in half for 2 pigtails',1,8,'Power plus CAN_H and CAN_L in one plug, to match the motor.',0,[['Seeed $8','https://www.seeedstudio.com/Power-Cable-XT30-2-2-Female-to-XT30-2-2-Female-300mm-p-6822.html'],['5 pigtails, Amazon $13','https://www.amazon.com/dp/B0H1W7D2KW']]],
+ ['psu','p','Mean Well LRS‑600N2‑48 power supply','LRS-600N2-48',1,75,'600 W; 960 W for 5 s on 120 V mains. Powers the whole arm later. In stock at ODrive’s shop.',0,[['ODrive shop $75','https://shop.odriverobotics.com/products/mean-well-48v-600w-high-peak-power-supply'],['TRC $85','https://www.trcelectronics.com/products/mean-well-lrs-600n2-48']]],
+ ['iec','p','Fused, switched IEC inlet, fuses and mains cord','Schurter 4304.6090 · Littelfuse 0218010.MXP (T10A) ×2 · Qualtek 312014‑01 cord',1,35,'Mains in a box, not on bare terminals.',0,[['Inlet, Digi‑Key $17','https://www.digikey.com/en/products/result?keywords=4304.6090'],['Fuses $2 each','https://www.digikey.com/en/products/result?keywords=0218010.MXP'],['Cord $13','https://www.digikey.com/en/products/result?keywords=312014-01']]],
+ ['clamp','p','ODrive Regen Clamp','PWR‑CLMP1‑ST · includes 2 Ω 50 W resistor',1,89,'Sold out in December 2026: join the restock list now. Stops a hard stop pushing the bus past the motor’s 60 V limit; skip the fast‑stop tests until it arrives. The in‑stock Applied Motion RC880 works the same way but brakes through 10 Ω (about 5 A): fine for one RS02, too small for the whole arm.',1,[['ODrive shop $89','https://shop.odriverobotics.com/products/odrive-regeneration-clamp'],['RC880 fallback $108','https://www.applied-motion.com/s/product/rc880amp1000333/01t5i000000xzJkAAI']]],
+ ['estop','s','Latching mushroom e‑stop in a box','AutomationDirect GCX3131 (1 NC, twist release) + SA101SL enclosure',1,22,'Its contact only switches the contactor coil, never motor current. Free shipping over $49.',0,[['E‑stop $12','https://www.automationdirect.com/adc/shopping/catalog/pushbuttons_-z-_switches_-z-_indicators/emergency_stop_pushbuttons/gcx3131'],['Enclosure $9.50','https://www.automationdirect.com/adc/shopping/catalog/enclosures_-a-_racks/pushbutton_enclosures/sa101sl']]],
+ ['cont','s','100 A DC contactor, 48 V coil, with diode and zener','Altran ALEV100‑EAH · Vishay 1N4007‑E3/54 · onsemi 1N5359BG',1,46,'Breaks the 48 V line when the e‑stop drops its 122 mA coil. ‑EAH is the 48 V coil with an auxiliary contact and a 1,000 V rating; the plain ‑E is out of stock until March. Main contacts are polarised: +A1 to the supply. Terminal screws aren’t included: two M5 × 10.',1,[['Contactor, Digi‑Key $44','https://www.digikey.com/en/products/result?keywords=2040-ALEV100-EAH-ND'],['1N4007','https://www.digikey.com/en/products/result?keywords=1N4007-E3%2F54'],['1N5359BG','https://www.digikey.com/en/products/result?keywords=1N5359BG']]],
+ ['fuse','s','58 V fuses and a MINI inline holder','Littelfuse 0997025.WXN 25 A ×2 · 0997010.WXN 10 A ×2 · holder 0FHM0002SXJ',1,13,'Ordinary blade fuses are rated 32 V DC and may not clear a 48 V fault. The TAC fuses first planned are discontinued; these are MINI size, so the holder must be MINI too.',0,[['25 A, Digi‑Key $1','https://www.digikey.com/en/products/result?keywords=0997025.WXN'],['10 A','https://www.digikey.com/en/products/result?keywords=0997010.WXN'],['Holder $8.50','https://www.digikey.com/en/products/result?keywords=0FHM0002SXJ']]],
+ ['wire','w','Wiring kit','14 AWG silicone red/black, 22 AWG CAN twisted pair, XT30 and XT60 pairs, Wago 221, ring terminals, 120 Ω ×2, 6 mm aluminium plate',1,100,'About $60 if you already have Wagos and some scrap aluminium. The plate heat‑sinks the regen clamp: 24 A brake pulses exceed its 20 A free‑air rating.',0,[['14 AWG wire $12','https://www.amazon.com/dp/B017TFR6SM'],['CAN wire $15','https://andymark.com/products/can-bus-wire-25ft'],['Wago 221 $26','https://www.amazon.com/dp/B08W3QXN9B'],['XT60 $9','https://www.amazon.com/Amass-6Pairs-Connector-XT60E-F-Multicopter/dp/B0CFL3YSZS'],['XT30 $9','https://www.amazon.com/dp/B07CTRH86M'],['120 Ω','https://www.digikey.com/en/products/result?keywords=CF14JT120R'],['Ring terminals $12','https://www.amazon.com/CHANZON-QA5-Fully-Insulated2/dp/B0CP5QSP68'],['Plate $18','https://www.amazon.com/Uxney-Aluminum-Precision-Electrical-Industrial/dp/B0GYYZ2ZNG']]],
+ ['hotend','f','Bambu A1 hotend, hardened steel 0.4 mm','Bambu FAH019',1,15,'Fit it before printing anything carbon‑filled: PETG‑CF wears out the A1’s stock stainless nozzle.',0,[['Bambu store','https://us.store.bambulab.com/search?q=hotend%20a1%20hardened'],['3DJake $12','https://www.3djake.com/bambu-lab/hotend-a1-series']]],
+ ['petg','f','PETG‑CF filament, 1 kg','Elegoo or Bambu PETG‑CF 1.75 mm · first of about 3 kg',1,19,'Prints the coupons, the stand and the hub. Dry it first (60 °C, 8 h).',0,[['Elegoo $19','https://us.elegoo.com/products/petg-cf-filament-1-75mm-colored-1kg'],['Bambu $32','https://us.store.bambulab.com/products/petg-cf']]],
+ ['bolts','f','Bolts, nuts and dowel pins','M3/M4/M5 socket‑head kit · M5 × 45 ×30 · Ø4 × 12 mm dowels',1,32,'The stand needs 9 × M3 × 12, 6 × M4 × 12, 3 dowels and 2 × M5 × 45 with nuts. General kits stop at 20 mm, so the M5 × 45s are a separate pack.',0,[['Kit $16','https://www.amazon.com/dp/B07DDBWH1S'],['M5 × 45 $8','https://www.amazon.com/BNUOK-Socket-Head-Screws-Black/dp/B0F99L2J8H'],['Dowels $8','https://www.amazon.com/dp/B0F54CRD4J']]],
+ ['bar','t','Aluminium flat bar and a 5 lb weight plate','1 × ⅛ in × 3 ft (25 × 3 mm) · CAP 5 lb cast iron (2.27 kg)',1,20,'Weigh the plate and drill its hanging hole 600 ÷ mass(kg) mm from the axis: 265 mm for 2.27 kg. That keeps the load at 5.9 N·m, the RS02’s rating.',0,[['Bar, Home Depot $12','https://www.homedepot.com/p/Everbilt-1-in-x-3-ft-1-8-in-Thick-Aluminum-Flat-Bar-6205/332735165'],['Plate, Walmart $8.50','https://www.walmart.com/ip/CAP-Barbell-Standard-Cast-Iron-Weight-Plate-5-Lbs-Black/20470508']]],
+ ['scale','t','Digital luggage scale','10 g steps',1,12,'Pull on the bar to measure held torque.',0,[['Horizon, Amazon $12','https://www.amazon.com/dp/B0178BTGXU']]],
+ ['glasses','t','Safety glasses','ANSI Z87.1 · 3M SecureFit',1,9,'Wear them whenever the motor is enabled.',0,[['Home Depot $9','https://www.homedepot.com/p/3M-Secure-Fit-Clear-Anti-Fog-Eyewear-SF200P1-DC/326330293']]]
+];
+const P1=[
+ ['Coupon RS02_output','6 walls, 50% gyroid','≈10'],['Coupon RS02_mount','6 walls, 50% gyroid','≈10'],
+ ['Other 7 fit coupons (RS03, DM4310, 6808 bearing, tube socket, 30T pulley)','same; optional now, needed by stage 3','≈70'],
+ ['Test stand','6 walls, 50% gyroid, on its base','268'],['Hub','6 walls, 50% gyroid, flange down','159']];
+
+const G3=[['m','Motors and control'],['p','Power and wiring'],['k','Mechanical'],['f','Printing']];
+const I3=[["s3rs03", "m", "RobStride 03 actuator", "RS03 · J1 base and J2 shoulder", 2, 450, "Each should come with an XT30(2+2) lead. Bolt the RS03 output and mount coupons to the first one that arrives before printing the base, turret and cheek A: Seeed’s datasheet drawing shows a different bolt pattern from RobStride’s own CAD, which the parts follow.", 1, [["Seeed $225 each", "https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html"]]], ["s3dm", "m", "Damiao DM‑J4310‑2EC V1.1, 48 V version", "J5 wrist pitch", 1, 150, "The motor the simulation says to buy now: it lifts simulated catches from 54% to 76% of tosses. Check it’s the 48 V version; the standard one is rated 24 V. Comes with its XT30(2+2) power/CAN lead and a 3‑pin serial lead.", 1, [["Robotics Center $150, 48 V in stock", "https://www.roboticscenter.ai/es/store/product/damiao-dm-j4310-2ec-v11"], ["Foxtech from $116 (check voltage)", "https://store.foxtech.com/dm-j4310-2ec-v1-1-mit-driven-brushless-servo-joint-motor-with-dual-encoders-gear-reduction-for-robotic-arms"], ["Manual", "https://raw.githubusercontent.com/dmBots/DM-J4310-2EC/master/manual/DM-J4310-2EC%20V1.1%20Geared%20Motor%20User%20Manual%20V1.3%202026-09-14.pdf"]]], ["s3ser", "m", "USB‑to‑serial adapter, 3.3 V", "CP2102", 1, 8, "Damiao motors are set up (CAN ID, mode, firmware) through their 3‑pin serial port with Damiao’s Windows debugging assistant.", 0, [["Waveshare", "https://www.waveshare.com/product/iot-communication/wired-comm-converter/cp2102-usb-uart-board-type-c.htm"], ["Pololu", "https://www.pololu.com/product/1317"]]], ["s3can", "m", "Second CANable 2.0 and USB isolator", "Makerbase CANable 2.0 · ADuM3160 isolator", 1, 33, "J5 gets its own CAN bus, so the three RobStrides keep bus A to themselves and the loop can run at 500 Hz–1 kHz.", 0, [["CANable $19", "https://makerbase3d.com/product/makerbase-canable-2-0-usb-to-can-adapter-analyzer-canfd-slcan-socketcan-candlelight-klipper"], ["Isolator $14", "https://www.amazon.com/HiLetgo-ADUM3160-Voltage-Isolator-Support/dp/B07235PR4V"]]], ["s3fuse", "p", "Fused motor drops", "Littelfuse 0997015.WXN 15 A ×2 · MINI holder 0FHM0002SXJ ×3", 1, 30, "One fused drop per motor after the contactor: 15 A for each RS03; the 10 A fuses from phase 1 go to the RS02 and the DM4310.", 0, [["15 A fuses", "https://www.digikey.com/en/products/result?keywords=0997015.WXN"], ["Holders $8.50", "https://www.digikey.com/en/products/result?keywords=0FHM0002SXJ"]]], ["s3wire", "p", "XT30(2+2) cables, sleeve and zip ties", "Seeed BCCA4009 ×2 · 10 mm braided sleeve", 1, 28, "Pigtails for the distribution block. The J5 lead must reach about 1 m from the base to the wrist: extend it with the phase 1 14 AWG wire and CAN pair, and leave a loop at J1 and the shoulder.", 0, [["Seeed $8 each", "https://www.seeedstudio.com/Power-Cable-XT30-2-2-Female-to-XT30-2-2-Female-300mm-p-6822.html"]]], ["s3b68", "k", "6808‑2RS bearings, 40 × 52 × 7 mm", "Shoulder and elbow plates", 4, 40, "Print the bearing coupon first: it should press in by hand with firm pressure.", 0, [["Uxcell, Walmart $9.99", "https://www.walmart.com/ip/6808-2RS-Deep-Groove-Ball-Bearing-40x52x7mm-Double-Sealed-Chrome-Steel-Bearing/631340571"], ["Zoro $10.95", "https://www.zoro.com/tritan-radial-ball-bearing-ps-40mm-61808-2rs-61808-2rs-prx/i/G2098236/"]]], ["s3b60", "k", "6800 bearings, 10 × 19 × 5 mm, 10‑pack", "Belt idler (2 used)", 1, 10, "Shielded (ZZ) are fine for the idler.", 0, [["Newegg 6800ZZ $9.99", "https://www.newegg.com/p/325-003X-00S59"], ["VXB 6800‑2RS", "https://vxb.com/products/6800-2rs-10x19-sealed-10x19x5-bearing-pack-of-10"]]], ["s3belt", "k", "HTD timing belt, 850 mm, 5 mm pitch, 25 mm wide", "HTD 850‑5M‑25", 1, 29, "Elbow drive at 2:1. Check it meshes with the 30T pulley coupon. Gates through Zoro is about $59.", 0, [["V‑Belt Supply $28.56", "https://www.vbeltsupply.com/products/850-5m-25-synchronous-timing-belt"]]], ["s3tube", "k", "Carbon tube, 25 mm OD, 1 m", "25 × 21 or 25 × 22, roll‑wrapped", 1, 35, "Cut 2 × 162 mm and 1 × 90 mm with a fine saw through masking tape. Only the outside diameter matters; set FIT with the tube‑socket coupon.", 0, [["eBay, 25 × 21 option", "https://ebay.com/itm/154369605514"], ["Easy Composites 25 × 22 (UK)", "https://www.easycomposites.co.uk/25mm-roll-wrapped-carbon-fibre-tube-metric"]]], ["s3ply", "k", "¾ in birch plywood, 2 × 2 ft", "PureBond project panel", 1, 16, "Cut to 450 mm square, drill with the printed template, and clamp it to a heavy bench.", 0, [["Home Depot $16.21", "https://www.homedepot.com/p/311925829"]]], ["s3bolt", "k", "Fasteners for the arm", "M4 × 40 + nylocs, M4 × 16/18/22, M5 × 25 + nuts, M6 × 30 + T‑nuts, M3 × 16 + nuts, M2 × 10, M10 × 40", 1, 50, "Counts: M4 × 40 ×14 with nylocs; M4 × 16 ×8, × 18 ×6, × 22 ×6; M5 × 25 ×8 with nuts; M6 × 30 ×6 with T‑nuts; M3 × 16 ×10 with nuts; M2 × 10 ×4; one M10 × 40 with nyloc and 2 washers; a long 3 mm ball‑end hex key. Count your Ø4 dowels: the arm needs 12.", 0, [["M4 × 40", "https://www.zoro.com/midwest-fastener-m4-070-socket-head-cap-screw-black-oxide-steel-40-mm-length-10-pk-71358/i/G602508604"], ["M4 nylocs", "https://www.zoro.com/midwest-fastener-nylon-insert-lock-nut-m4-070-steel-class-8-zinc-plated-50-pk-53662/i/G102526887"], ["M6 × 30", "https://www.zoro.com/8020-m6-100-socket-head-cap-screw-black-oxide-steel-30-mm-length-11-6530/i/G0817183/"], ["M6 T‑nuts", "https://www.homedepot.com/p/310563969"], ["M3 nuts", "https://www.zoro.com/midwest-fastener-hex-nut-m3-05-stainless-steel-not-graded-100-pk-55117/i/G302519115/"]]], ["s3cf", "f", "PETG‑CF filament, 1 kg", "Elegoo or Bambu PETG‑CF", 2, 42, "With the spool left from phase 1, enough for the 2.1 kg of arm parts plus brims and supports. Dry it first.", 0, [["Elegoo $20.99", "https://us.elegoo.com/products/petg-cf-filament-1-75mm-colored-1kg"], ["Bambu $32", "https://us.store.bambulab.com/products/petg-cf"]]], ["s3petg", "f", "PETG 1 kg and TPU 95A", "Cup, idler roller, template; lip ring", 1, 35, "Any brand with an A1 profile.", 0, [["Elegoo filament", "https://us.elegoo.com/collections/1kg-filament"]]], ["s3foam", "f", "Liner foams to test", "6 mm EVA sheet · slow‑rebound memory foam offcut", 1, 15, "Drop a tennis ball 1 m onto each: keep the one that rebounds under 25 cm, and glue it into the cup.", 0, [["6 mm EVA, Walmart", "https://www.walmart.com/ip/6mm-EVA-Foam-Roll-White-Foam-Sheet-for-Cosplay-Armor-Costumes-High-Density-100-kg-m3-14x39-in/831251556"], ["McMaster EVA sheet", "https://www.mcmaster.com/products/eva-foam-sheet-stock/"]]]];
+const P3=[["Fit coupons not printed yet (RS03, DM4310, 6808, tube socket, 30T pulley)", "6 walls, 50% gyroid. Print first", "≈60"], ["Base housing", "6 walls, 35% gyroid; deck face down; tree supports under the flange ring", "293"], ["Turret", "6 walls, 45% gyroid; top face down; no supports", "269"], ["Cheek A (J2)", "6 walls, 45% gyroid; standing on its foot; 3 mm brim; no supports", "130"], ["Cheek B (J3)", "6 walls, 45% gyroid; standing on its foot; 3 mm brim; no supports", "161"], ["Shoulder plate A", "6 walls, 50% gyroid; outer (boss) face down; tree supports", "167"], ["Shoulder plate B", "6 walls, 50% gyroid; outer face down; tree supports", "122"], ["Drive shaft, 30T", "4 walls, 100%; flange down, axis vertical; tree supports under the lower pulley flange", "54"], ["Elbow plate A", "6 walls, 50% gyroid; outer face down; tree supports", "93"], ["Elbow plate B", "6 walls, 50% gyroid; outer face down; tree supports", "93"], ["Elbow hub, 60T", "6 walls, 60% gyroid; pulley axis vertical; tree supports under the J4 pad", "304"], ["Mid spacer", "5 walls, 45% gyroid; tube bores vertical; no supports", "39"], ["Idler roller (PETG)", "4 walls, 100%; flat", "9"], ["Forearm flange", "5 walls, 100%; flat, nut-trap face up", "14"], ["J4 blank (new)", "6 walls, 100%; on its back face, pins up; no supports", "142"], ["Forearm socket", "6 walls, 50% gyroid; flange down; no supports", "35"], ["Wrist yoke", "6 walls, 50% gyroid; J5 arm outer face down; tree supports", "78"], ["Cup (PETG)", "4 walls, 20% gyroid; mouth down; no supports (the base bridges 54 mm)", "99"], ["Lip ring (TPU)", "3 walls, 30%; flat", "34"], ["Fixed tool plate (new)", "6 walls, 20% gyroid; J5 flange face down; tree supports", "52"], ["Base drilling template (new, PETG)", "flat", "55"]];
+const PH={
+ p1:{G:G1,I:I1,P:P1,h1:'Phase 1 shopping list',intro:null,checked:null,foot:null,printIntro:null,beforeH:null,before:null,more:null},
+ p3:{G:G3,I:I3,P:P3,h1:'Stage 3 shopping list',
+  intro:'Everything the arm adds to the phase 1 bench: two RobStride 03s, the J5 wrist motor, bearings, belt, carbon tube, fasteners and filament. J4 and J6 stay printed stand‑ins until stage 4. Tick items off as you buy them; ticks stay in this browser.',
+  checked:'Prices and links were checked on 17 December 2026: single units, US stores, before shipping and tax. Stock changes daily, so check again at checkout. Buy the items marked <b>order first</b> straight away: they go out of stock.',
+  foot:'Not needed until stage 4: the second DM4310 (J4), the STS3215 servo (J6), the release latch and the net. The full hardware list is in the CAD package README.',
+  printIntro:'PETG‑CF on the A1 unless marked, about 2.3 kg in all including the coupons. Print and check the coupons before anything else. The three new parts come from <code>cad/stage3_parts.py</code>.',
+  beforeH:'Before you power the arm',
+  before:'<li>Bolt the RS03 coupons to a real RS03 before printing the base, turret and cheek A.</li><li>Bus A: CANable A → J1 (ID 1) → J2 (ID 2) → J3 (ID 3). Bus B: CANable B → J5 (CAN ID 5, master ID 0x15). With power off, each bus should measure 60 Ω between CAN_H and CAN_L.</li><li>One fused drop per motor: 15 A for each RS03, 10 A for the RS02 and the DM4310.</li><li>Swing every joint through its range by hand, power off, before the first enable.</li><li>Stay outside a 1 m circle around the base while the motors are enabled; a second person holds the e‑stop.</li>',
+  more:'Assembly order, wiring and the 12 bring‑up tests are in the design document: <a href="https://claude.ai/artifact/WYhpENbDEA4c4D138H1Mq3#stage3">Catcher robot arm design</a>, section “Stage 3: the catcher core”.'}
+};
+for(const k of ['intro','checked','foot','printIntro','beforeH','before','more'])PH.p1[k]=document.getElementById(k).innerHTML;
+let G=G1,I=I1,P=P1;
+const K='catcher-phase1-v1',$=i=>document.getElementById(i);
+const fmt=v=>'$'+v.toLocaleString('en-US');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let st={done:{},only:false,ph:'p1'};
+function save(){try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}}
+function setPhase(ph){
+  const d=PH[ph]||PH.p1;st.ph=PH[ph]?ph:'p1';G=d.G;I=d.I;P=d.P;
+  $('h1').textContent=d.h1;for(const k of ['intro','checked','foot','printIntro','beforeH','before','more'])$(k).innerHTML=d[k];
+  for(const t of ['p1','p3'])$('tab-'+t).setAttribute('aria-selected',t===st.ph);
+  document.title=d.h1.replace(' shopping list','')+' · Catcher shopping list';build();draw();
+}
+function draw(){
+  const tot=I.reduce((a,r)=>a+r[5],0),got=I.filter(r=>st.done[r[0]]).reduce((a,r)=>a+r[5],0);
+  $('left').textContent=fmt(tot-got);
+  $('leftL').textContent=got===tot?'all bought':'left to buy, of '+fmt(tot);
+  $('bar').style.width=(100*got/tot)+'%';
+  $('prog').textContent=`Bought ${fmt(got)} · ${I.filter(r=>st.done[r[0]]).length} of ${I.length} items`;
+  const gmax=Math.max(...G.map(([g])=>I.filter(r=>r[1]===g).reduce((a,r)=>a+r[5],0)));
+  $('groups').innerHTML=G.map(([g,l])=>{const v=I.filter(r=>r[1]===g).reduce((a,r)=>a+r[5],0);return `<div class="gr"><span>${l}</span><b style="width:${100*v/gmax}%"></b><span>${fmt(v)}</span></div>`}).join('');
+  for(const r of I){const el=$('it-'+r[0]);el.classList.toggle('done',!!st.done[r[0]]);$('cb-'+r[0]).checked=!!st.done[r[0]]}
+  $('list').classList.toggle('hide-done',st.only);$('only').setAttribute('aria-pressed',st.only);
+  for(const [g] of G){const left=I.filter(r=>r[1]===g&&!st.done[r[0]]);$('gs-'+g).textContent=left.length?`${fmt(left.reduce((a,r)=>a+r[5],0))} left`:'all bought'}
+}
+function build(){
+$('list').innerHTML=G.map(([g,l])=>`<div class="grp"><h2>${l} <span id="gs-${g}"></span></h2>`+I.filter(r=>r[1]===g).map(r=>`
+<div class="it" id="it-${r[0]}"><input type="checkbox" id="cb-${r[0]}" aria-label="Bought: ${esc(r[2])}">
+<div><label for="cb-${r[0]}" class="nm">${esc(r[2])}</label>${r[7]?'<span class="first">order first</span>':''}
+${r[3]?`<div class="pn">${esc(r[3])}</div>`:''}<div class="why">${esc(r[6])}</div>
+${r[8].length?`<div class="buy">${r[8].map(([t,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('')}</div>`:''}</div>
+<div class="pr"><b>${fmt(r[5])}</b><span>${r[4]>1?'qty '+r[4]+', total':'qty 1'}</span></div></div>`).join('')+'</div>').join('');
+$('prints').innerHTML=P.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="n">${esc(r[2])}</td></tr>`).join('');
+}
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');setTimeout(()=>e.classList.remove('on'),1600)}
+$('list').addEventListener('change',e=>{const id=e.target.id.slice(3);st.done[id]=e.target.checked;save();draw()});
+for(const t of ['p1','p3'])$('tab-'+t).addEventListener('click',()=>{setPhase(t);save();history.replaceState(null,'',t==='p3'?'#stage3':'#phase1')});
+$('only').addEventListener('click',()=>{st.only=!st.only;save();draw()});
+$('reset').addEventListener('click',()=>{const b=$('reset');if(b.dataset.arm){for(const r of I)delete st.done[r[0]];delete b.dataset.arm;b.textContent='Clear ticks';save();draw()}else{b.dataset.arm=1;b.textContent='Tap again to clear';setTimeout(()=>{delete b.dataset.arm;b.textContent='Clear ticks'},3000)}});
+$('copy').addEventListener('click',async()=>{
+  const txt=PH[st.ph].h1+'\n\n'+G.map(([g,l])=>l+'\n'+I.filter(r=>r[1]===g).map(r=>`[${st.done[r[0]]?'x':' '}] ${r[2]}${r[3]?' ('+r[3]+')':''}${r[4]>1?' ×'+r[4]:''}  ${fmt(r[5])}${r[8][0]?'  '+r[8][0][1]:''}`).join('\n')).join('\n\n')+`\n\nTotal ${fmt(I.reduce((a,r)=>a+r[5],0))}`;
+  try{await navigator.clipboard.writeText(txt);toast('Copied')}catch(e){toast('Copy was blocked by the browser')}});
+function start(d){try{const s=JSON.parse(localStorage.getItem(K)||'null');if(s&&s.done)st=s}catch(e){}if(d&&d.done)st=d;if(!st.ph)st.ph='p1';if(location.hash==='#stage3')st.ph='p3';else if(location.hash==='#phase1')st.ph='p1';setPhase(st.ph)}
+addEventListener('hashchange',()=>{if(location.hash==='#stage3')setPhase('p3');else if(location.hash==='#phase1')setPhase('p1')});
+window.claude?.hot?.snapshot?.(()=>st);
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

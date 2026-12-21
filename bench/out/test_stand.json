@@ -1,0 +1,44 @@
+{
+ "stand": {
+  "size": [
+   160.0,
+   78.0,
+   117.0
+  ],
+  "solid_cm3": 260.1,
+  "est_g": 268
+ },
+ "hub": {
+  "size": [
+   107.0,
+   54.5,
+   56.0
+  ],
+  "solid_cm3": 154.4,
+  "est_g": 159
+ },
+ "interference_mm3": {
+  "stand~motor": 0.0,
+  "hub~motor": 0.0,
+  "hub~stand": 0.0,
+  "hub~bar": 0.0,
+  "stand~bar": 0.0
+ },
+ "swing_collisions_deg": [],
+ "notes": {
+  "axis_height_mm": 62.0,
+  "bar": "25 x 3 mm aluminium flat bar, 340 mm",
+  "bar_holes_from_bar_end_mm": [
+   30.0,
+   55.0
+  ],
+  "weight_hole_from_bar_end_mm": 290.0,
+  "bar_plane_beyond_table_edge_mm": 36.0,
+  "bolts": {
+   "motor_mount": "9 x M3 x 12 from the front",
+   "output": "6 x M4 x 12 + 3 x dowel 4x12",
+   "bar": "2 x M5 x 45; press the nuts into the traps on the back of the hub before bolting it on",
+   "bench": "4 x M6 or two F-clamps"
+  }
+ }
+}

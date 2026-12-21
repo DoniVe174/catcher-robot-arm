@@ -1,0 +1,436 @@
+{
+ "params": {
+  "PLY": 18.0,
+  "PLATE_XY": 450.0,
+  "BELT_TEETH": 170,
+  "L_FA": 260.0,
+  "TUBE": 25.0,
+  "TUBE_ID": 21.0,
+  "FIT": 0.3,
+  "SOCK": 42.0,
+  "TUBE_Y": 30.0,
+  "PLATE_T": 14.0,
+  "CHEEK_T": 12.0,
+  "DECK_T": 8.0,
+  "TURRET_T": 14.0,
+  "BRG": [
+   40.0,
+   52.0,
+   7.0
+  ],
+  "BRG_FIT": -0.1,
+  "Z_S": 30,
+  "Z_E": 60,
+  "BELT_W": 25.0,
+  "PUL_W": 28.0,
+  "FLANGE_T": 2.5,
+  "GAP": 1.0,
+  "CUP_MOUTH": 130.0,
+  "CUP_BASE": 60.0,
+  "CUP_DEPTH": 75.0,
+  "CUP_WALL": 3.0,
+  "L_UA": 311.59
+ },
+ "actuators": {
+  "RS03": {
+   "src": "RobStride RS03 manual 1.1 + STEP (measured)",
+   "L": 56.6,
+   "body_d": 89.6,
+   "ear_d": 99.0,
+   "rear_d": 79.5,
+   "bump_r": 51.0,
+   "spig_d": 70.0,
+   "spig_h": 2.5,
+   "out_pcd": 30.36,
+   "out_m": 4,
+   "out_depth": 6,
+   "dowel_d": 4.0,
+   "dowel_pcd": 30.36,
+   "dowel_phase": 0,
+   "mount": "front",
+   "mnt_n": 8,
+   "mnt_m": 4,
+   "mnt_pcd": 98.0,
+   "mnt_depth": 11,
+   "mnt_at": 2.5,
+   "mass": 880
+  },
+  "RS02": {
+   "src": "RobStride RS02 manual + STEP (measured)",
+   "L": 45.0,
+   "body_d": 78.5,
+   "ear_d": 78.5,
+   "rear_d": 65.0,
+   "bump_r": 40.5,
+   "spig_d": 43.0,
+   "spig_h": 3.5,
+   "out_pcd": 24.0,
+   "out_m": 4,
+   "out_depth": 7,
+   "dowel_d": 4.0,
+   "dowel_pcd": 24.0,
+   "dowel_phase": 0,
+   "mount": "front",
+   "mnt_n": 9,
+   "mnt_m": 3,
+   "mnt_pcd": 73.0,
+   "mnt_depth": 8,
+   "mnt_at": 3.5,
+   "mass": 380
+  },
+  "DM4310": {
+   "src": "Damiao DM-J4310-2EC V1.1 manual (dowel PCD/phase inferred: check with coupon)",
+   "L": 46.0,
+   "body_d": 57.0,
+   "ear_d": 57.0,
+   "rear_d": 57.0,
+   "bump_r": 31.0,
+   "spig_d": 35.0,
+   "spig_h": 1.0,
+   "out_pcd": 27.0,
+   "out_m": 3,
+   "out_depth": 5,
+   "dowel_d": 4.0,
+   "dowel_pcd": 24.3,
+   "dowel_phase": 20,
+   "mount": "back",
+   "mnt_n": 4,
+   "mnt_m": 3,
+   "mnt_pcd": 38.0,
+   "mnt_depth": 4,
+   "mnt_at": 46.0,
+   "mass": 300
+  }
+ },
+ "layout": {
+  "L_UA": 311.59,
+  "L_FA": 260.0,
+  "H_S": 147.0,
+  "Z_EL": 458.6,
+  "reach_J1_to_cup_centre": 692,
+  "shoulder_width": 195.6,
+  "belt": "HTD 850-5M-25",
+  "pulley_pd": [
+   47.75,
+   95.49
+  ],
+  "upper_tube_len": 162.1,
+  "forearm_tube_len": 90.3,
+  "deck": [
+   62,
+   70.0
+  ],
+  "turret": [
+   71.0,
+   85.0
+  ],
+  "J4_spigot_x": 117.17448292756859,
+  "cup_base_x": 335.5
+ },
+ "parts": [
+  {
+   "name": "base_housing",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "35% gyroid",
+   "walls": 6,
+   "orientation": "deck face down; tree supports under the flange ring",
+   "size": [
+    168.0,
+    168.0,
+    70.0
+   ],
+   "solid_cm3": 283.6,
+   "est_g": 293,
+   "fits_a1": true
+  },
+  {
+   "name": "turret",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "45% gyroid",
+   "walls": 6,
+   "orientation": "top face down; no supports",
+   "size": [
+    158.0,
+    152.0,
+    28.0
+   ],
+   "solid_cm3": 260.3,
+   "est_g": 269,
+   "fits_a1": true
+  },
+  {
+   "name": "cheek_A_J2",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "45% gyroid",
+   "walls": 6,
+   "orientation": "standing on its foot; 3 mm brim; no supports",
+   "size": [
+    123.0,
+    48.0,
+    123.5
+   ],
+   "solid_cm3": 125.6,
+   "est_g": 130,
+   "fits_a1": true
+  },
+  {
+   "name": "cheek_B_J3",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "45% gyroid",
+   "walls": 6,
+   "orientation": "standing on its foot; 3 mm brim; no supports",
+   "size": [
+    123.0,
+    48.0,
+    123.5
+   ],
+   "solid_cm3": 156.0,
+   "est_g": 161,
+   "fits_a1": true
+  },
+  {
+   "name": "shoulder_plate_A",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "outer (boss) face down; tree supports",
+   "size": [
+    96.0,
+    35.3,
+    157.5
+   ],
+   "solid_cm3": 161.3,
+   "est_g": 167,
+   "fits_a1": true
+  },
+  {
+   "name": "shoulder_plate_B",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "outer face down; tree supports",
+   "size": [
+    96.0,
+    35.3,
+    157.5
+   ],
+   "solid_cm3": 118.1,
+   "est_g": 122,
+   "fits_a1": true
+  },
+  {
+   "name": "drive_shaft_30T",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "100%",
+   "walls": 4,
+   "orientation": "flange down, axis vertical; tree supports under the lower pulley flange",
+   "size": [
+    52.6,
+    76.0,
+    52.6
+   ],
+   "solid_cm3": 52.5,
+   "est_g": 54,
+   "fits_a1": true
+  },
+  {
+   "name": "elbow_plate_A",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "outer face down; tree supports",
+   "size": [
+    82.0,
+    35.3,
+    160.0
+   ],
+   "solid_cm3": 90.4,
+   "est_g": 93,
+   "fits_a1": true
+  },
+  {
+   "name": "elbow_plate_B",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "outer face down; tree supports",
+   "size": [
+    82.0,
+    35.3,
+    160.0
+   ],
+   "solid_cm3": 90.4,
+   "est_g": 93,
+   "fits_a1": true
+  },
+  {
+   "name": "elbow_hub_60T",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "60% gyroid",
+   "walls": 6,
+   "orientation": "pulley axis vertical; tree supports under the J4 pad",
+   "size": [
+    121.3,
+    74.0,
+    100.3
+   ],
+   "solid_cm3": 294.3,
+   "est_g": 304,
+   "fits_a1": true
+  },
+  {
+   "name": "mid_spacer",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "45% gyroid",
+   "walls": 5,
+   "orientation": "tube bores vertical; no supports",
+   "size": [
+    32.0,
+    97.3,
+    36.0
+   ],
+   "solid_cm3": 37.9,
+   "est_g": 39,
+   "fits_a1": true
+  },
+  {
+   "name": "idler_roller",
+   "qty": 1,
+   "material": "PETG",
+   "infill": "100%",
+   "walls": 4,
+   "orientation": "flat",
+   "size": [
+    28.0,
+    26.0,
+    28.0
+   ],
+   "solid_cm3": 9.0,
+   "est_g": 9,
+   "fits_a1": true
+  },
+  {
+   "name": "forearm_flange",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "100%",
+   "walls": 5,
+   "orientation": "flat, nut-trap face up",
+   "size": [
+    6.0,
+    58.0,
+    58.0
+   ],
+   "solid_cm3": 13.6,
+   "est_g": 14,
+   "fits_a1": true
+  },
+  {
+   "name": "forearm_socket",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "flange down; no supports",
+   "size": [
+    48.0,
+    58.0,
+    58.0
+   ],
+   "solid_cm3": 33.9,
+   "est_g": 35,
+   "fits_a1": true
+  },
+  {
+   "name": "wrist_yoke",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "J5 arm outer face down; tree supports",
+   "size": [
+    111.0,
+    77.0,
+    65.0
+   ],
+   "solid_cm3": 75.5,
+   "est_g": 78,
+   "fits_a1": true
+  },
+  {
+   "name": "tool_plate",
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 6,
+   "orientation": "J5 flange face down; tree supports under the cradle",
+   "size": [
+    91.0,
+    37.9,
+    53.2
+   ],
+   "solid_cm3": 44.3,
+   "est_g": 46,
+   "fits_a1": true
+  },
+  {
+   "name": "cup",
+   "qty": 1,
+   "material": "PETG",
+   "infill": "20% gyroid",
+   "walls": 4,
+   "orientation": "mouth down; no supports (the base bridges 54 mm)",
+   "size": [
+    75.0,
+    130.0,
+    130.0
+   ],
+   "solid_cm3": 97.2,
+   "est_g": 99,
+   "fits_a1": true
+  },
+  {
+   "name": "lip_ring",
+   "qty": 1,
+   "material": "TPU 95A",
+   "infill": "30%",
+   "walls": 3,
+   "orientation": "flat",
+   "size": [
+    13.0,
+    136.0,
+    136.0
+   ],
+   "solid_cm3": 35.3,
+   "est_g": 34,
+   "fits_a1": true
+  },
+  {
+   "name": "camera_clamp",
+   "qty": 2,
+   "material": "PETG",
+   "infill": "30%",
+   "walls": 4,
+   "orientation": "plate down; supports in the bar channel",
+   "size": [
+    44.0,
+    70.0,
+    26.0
+   ],
+   "solid_cm3": 28.5,
+   "est_g": 58,
+   "fits_a1": true
+  }
+ ]
+}

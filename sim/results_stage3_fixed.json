@@ -1,0 +1,2621 @@
+{
+ "toss, mount 0 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.03,
+  "outcomes": {
+   "bounced out": 95,
+   "caught": 3,
+   "bounced out, arm over budget": 2
+  },
+  "peak_tau_frac_p95": [
+   0.28608345922860057,
+   0.5296459226091361,
+   0.7233607382975823,
+   0.12565257973766567,
+   0.5637335266494233,
+   0.033460449271828945
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.028169014084507043,
+    "outcomes": {
+     "bounced out": 69,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.07142857142857142,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 1
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 0 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.01,
+  "outcomes": {
+   "bounced out": 87,
+   "bounced out, arm over budget": 12,
+   "caught": 1
+  },
+  "peak_tau_frac_p95": [
+   0.43185167646393036,
+   0.793245873526287,
+   0.9988907974367306,
+   0.16167072828820353,
+   0.8251702260645439,
+   0.024482517185170045
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 68,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.07142857142857142,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 1,
+     "bounced out, arm over budget": 5
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 0 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.03,
+  "outcomes": {
+   "bounced out": 57,
+   "bounced out, arm over budget": 40,
+   "caught": 3
+  },
+  "peak_tau_frac_p95": [
+   0.6413625657038405,
+   1.0,
+   1.0,
+   0.21469827568075725,
+   1.0,
+   0.0432353075121414
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 6,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.014084507042253521,
+    "outcomes": {
+     "bounced out": 47,
+     "caught": 1,
+     "bounced out, arm over budget": 23
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.14285714285714285,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 2,
+     "bounced out, arm over budget": 8
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "fast, mount 0 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.01,
+  "outcomes": {
+   "bounced out": 69,
+   "bounced out, arm over budget": 30,
+   "caught": 1
+  },
+  "peak_tau_frac_p95": [
+   0.5425363915542453,
+   0.8801813297690867,
+   1.0,
+   0.23745091176321825,
+   0.778602085516521,
+   0.044400898000450384
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 16
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 22,
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.037037037037037035,
+    "outcomes": {
+     "bounced out": 17,
+     "caught": 1,
+     "bounced out, arm over budget": 9
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 13,
+     "bounced out, arm over budget": 15
+    }
+   }
+  ]
+ },
+ "fast, mount 0 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.0,
+  "outcomes": {
+   "bounced out, arm over budget": 56,
+   "bounced out": 44
+  },
+  "peak_tau_frac_p95": [
+   0.9997525683311993,
+   1.0,
+   1.0,
+   0.3533966224839953,
+   1.0,
+   0.07003977360780404
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 16
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 12,
+     "bounced out, arm over budget": 14
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 10,
+     "bounced out, arm over budget": 17
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 5,
+     "bounced out, arm over budget": 23
+    }
+   }
+  ]
+ },
+ "fast, mount 0 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 0.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.0,
+  "outcomes": {
+   "bounced out, arm over budget": 78,
+   "bounced out": 22
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.5535891939598993,
+   1.0,
+   0.09095405657855885
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 7,
+     "bounced out, arm over budget": 19
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 3,
+     "bounced out, arm over budget": 24
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 3,
+     "bounced out, arm over budget": 25
+    }
+   }
+  ]
+ },
+ "toss, mount 30 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.1,
+  "outcomes": {
+   "bounced out": 88,
+   "caught": 10,
+   "bounced out, arm over budget": 2
+  },
+  "peak_tau_frac_p95": [
+   0.47433258315943594,
+   0.6365931456229303,
+   0.4886627671346065,
+   0.2102646960876767,
+   0.549486166236132,
+   0.03446691642717129
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.07042253521126761,
+    "outcomes": {
+     "bounced out": 66,
+     "caught": 5
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.2857142857142857,
+    "outcomes": {
+     "bounced out": 10,
+     "caught": 4
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 1,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 30 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.16,
+  "outcomes": {
+   "bounced out": 77,
+   "caught": 16,
+   "bounced out, arm over budget": 7
+  },
+  "peak_tau_frac_p95": [
+   0.583443019427801,
+   0.8938632680418714,
+   0.7527914514601723,
+   0.23039336875559374,
+   0.8031466959796273,
+   0.026239895526418616
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.15492957746478872,
+    "outcomes": {
+     "bounced out": 58,
+     "caught": 11,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.2857142857142857,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 4,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "caught": 1,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 30 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.15,
+  "outcomes": {
+   "bounced out": 45,
+   "bounced out, arm over budget": 40,
+   "caught": 15
+  },
+  "peak_tau_frac_p95": [
+   0.7294585756433634,
+   1.0,
+   1.0,
+   0.2979508038092962,
+   0.9822318099155105,
+   0.03498014451358108
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 5,
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.1267605633802817,
+    "outcomes": {
+     "bounced out": 37,
+     "caught": 9,
+     "bounced out, arm over budget": 25
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.35714285714285715,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 5,
+     "bounced out, arm over budget": 6
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "caught": 1,
+     "bounced out, arm over budget": 1
+    }
+   }
+  ]
+ },
+ "fast, mount 30 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.12,
+  "outcomes": {
+   "bounced out": 60,
+   "bounced out, arm over budget": 28,
+   "caught": 12
+  },
+  "peak_tau_frac_p95": [
+   0.9591354169042312,
+   1.0,
+   0.8487321534875969,
+   0.3685238130892612,
+   0.8162766210780052,
+   0.07453675242980491
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 16
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.19230769230769232,
+    "outcomes": {
+     "bounced out": 18,
+     "caught": 5,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.14814814814814814,
+    "outcomes": {
+     "bounced out": 16,
+     "caught": 4,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.10714285714285714,
+    "outcomes": {
+     "bounced out": 9,
+     "caught": 3,
+     "bounced out, arm over budget": 16
+    }
+   }
+  ]
+ },
+ "fast, mount 30 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.05,
+  "outcomes": {
+   "bounced out, arm over budget": 51,
+   "bounced out": 44,
+   "caught": 5
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.4849897142840501,
+   1.0,
+   0.07828259053499181
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 16
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.15384615384615385,
+    "outcomes": {
+     "bounced out": 12,
+     "caught": 4,
+     "bounced out, arm over budget": 10
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.037037037037037035,
+    "outcomes": {
+     "bounced out": 10,
+     "caught": 1,
+     "bounced out, arm over budget": 16
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 5,
+     "bounced out, arm over budget": 23
+    }
+   }
+  ]
+ },
+ "fast, mount 30 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 30.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.06,
+  "outcomes": {
+   "bounced out, arm over budget": 74,
+   "bounced out": 20,
+   "caught": 6
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.6309119923893981,
+   1.0,
+   0.0780443882035587
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.23076923076923078,
+    "outcomes": {
+     "bounced out": 6,
+     "caught": 6,
+     "bounced out, arm over budget": 14
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 3,
+     "bounced out, arm over budget": 24
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2,
+     "bounced out, arm over budget": 26
+    }
+   }
+  ]
+ },
+ "toss, mount 45 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.21,
+  "outcomes": {
+   "bounced out": 77,
+   "caught": 21,
+   "bounced out, arm over budget": 2
+  },
+  "peak_tau_frac_p95": [
+   0.5816975695994625,
+   0.9611245953500492,
+   0.48589531536683417,
+   0.26915887408967,
+   0.547803089511484,
+   0.026377447091025324
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.2222222222222222,
+    "outcomes": {
+     "bounced out": 7,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.19718309859154928,
+    "outcomes": {
+     "bounced out": 56,
+     "caught": 14,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.2857142857142857,
+    "outcomes": {
+     "bounced out": 10,
+     "caught": 4
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 2,
+     "caught": 1,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 45 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.23,
+  "outcomes": {
+   "bounced out": 69,
+   "caught": 23,
+   "bounced out, arm over budget": 8
+  },
+  "peak_tau_frac_p95": [
+   0.8801749327118883,
+   1.0,
+   0.7166744916857187,
+   0.2799552354747149,
+   0.810217210209907,
+   0.032895131900156284
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.3333333333333333,
+    "outcomes": {
+     "bounced out": 6,
+     "caught": 3
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.2112676056338028,
+    "outcomes": {
+     "bounced out": 54,
+     "caught": 15,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.2857142857142857,
+    "outcomes": {
+     "bounced out": 9,
+     "caught": 4,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "caught": 1,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 45 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.25,
+  "outcomes": {
+   "bounced out": 42,
+   "bounced out, arm over budget": 33,
+   "caught": 25
+  },
+  "peak_tau_frac_p95": [
+   0.8914376675693432,
+   1.0,
+   1.0,
+   0.37046076739984196,
+   1.0,
+   0.031290952874083074
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.1111111111111111,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 1,
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.22535211267605634,
+    "outcomes": {
+     "bounced out": 33,
+     "caught": 16,
+     "bounced out, arm over budget": 22
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 7,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 1,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "fast, mount 45 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.16,
+  "outcomes": {
+   "bounced out": 64,
+   "bounced out, arm over budget": 20,
+   "caught": 16
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   0.8192785342929051,
+   0.37895329922255433,
+   0.7745044943949136,
+   0.08953993302631806
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.125,
+    "outcomes": {
+     "bounced out": 14,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.15384615384615385,
+    "outcomes": {
+     "bounced out": 20,
+     "caught": 4,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.2222222222222222,
+    "outcomes": {
+     "bounced out": 15,
+     "caught": 6,
+     "bounced out, arm over budget": 6
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.14285714285714285,
+    "outcomes": {
+     "bounced out": 14,
+     "caught": 4,
+     "bounced out, arm over budget": 10
+    }
+   }
+  ]
+ },
+ "fast, mount 45 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.12,
+  "outcomes": {
+   "bounced out, arm over budget": 47,
+   "bounced out": 41,
+   "caught": 12
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.5025580693509896,
+   1.0,
+   0.07064501979299463
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.125,
+    "outcomes": {
+     "bounced out": 14,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.23076923076923078,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 6,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.1111111111111111,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 3,
+     "bounced out, arm over budget": 16
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.03571428571428571,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 1,
+     "bounced out, arm over budget": 22
+    }
+   }
+  ]
+ },
+ "fast, mount 45 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 45.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.1,
+  "outcomes": {
+   "bounced out, arm over budget": 75,
+   "bounced out": 15,
+   "caught": 10
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.6890828752220222,
+   1.0,
+   0.08146667781601484
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.125,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 2,
+     "bounced out, arm over budget": 9
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.23076923076923078,
+    "outcomes": {
+     "bounced out": 7,
+     "caught": 6,
+     "bounced out, arm over budget": 13
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.07407407407407407,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 2,
+     "bounced out, arm over budget": 22
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 28
+    }
+   }
+  ]
+ },
+ "toss, mount 60 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.37,
+  "outcomes": {
+   "bounced out": 62,
+   "caught": 37,
+   "bounced out, arm over budget": 1
+  },
+  "peak_tau_frac_p95": [
+   0.5574481416987794,
+   1.0,
+   0.5119914767536439,
+   0.2674332464709962,
+   0.5591000687061708,
+   0.02958328904330236
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.5555555555555556,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 5
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.39436619718309857,
+    "outcomes": {
+     "bounced out": 42,
+     "caught": 28,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.14285714285714285,
+    "outcomes": {
+     "bounced out": 12,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 2,
+     "caught": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 60 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.42,
+  "outcomes": {
+   "bounced out": 53,
+   "caught": 42,
+   "bounced out, arm over budget": 5
+  },
+  "peak_tau_frac_p95": [
+   0.8955084423887905,
+   1.0,
+   0.7358013865624623,
+   0.3270706479759858,
+   0.8026646803482059,
+   0.033326657668395404
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.5555555555555556,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 5
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.4084507042253521,
+    "outcomes": {
+     "bounced out": 41,
+     "caught": 29,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.42857142857142855,
+    "outcomes": {
+     "bounced out": 7,
+     "caught": 6,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 2,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 60 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.42,
+  "outcomes": {
+   "caught": 42,
+   "bounced out": 33,
+   "bounced out, arm over budget": 25
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.44973994899095227,
+   0.9998117589092832,
+   0.03371153074845637
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.4444444444444444,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 4,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.4225352112676056,
+    "outcomes": {
+     "bounced out": 24,
+     "caught": 30,
+     "bounced out, arm over budget": 17
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 7,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 1,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "fast, mount 60 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.18,
+  "outcomes": {
+   "bounced out": 61,
+   "bounced out, arm over budget": 21,
+   "caught": 18
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   0.7666500651635693,
+   0.46708468186448476,
+   0.8228364348314994,
+   0.06364946861827595
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 12,
+     "caught": 4
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.19230769230769232,
+    "outcomes": {
+     "bounced out": 19,
+     "caught": 5,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.14814814814814814,
+    "outcomes": {
+     "bounced out": 16,
+     "caught": 4,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.14285714285714285,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 4,
+     "bounced out, arm over budget": 11
+    }
+   }
+  ]
+ },
+ "fast, mount 60 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.17,
+  "outcomes": {
+   "bounced out, arm over budget": 45,
+   "bounced out": 38,
+   "caught": 17
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.5964673760580281,
+   1.0,
+   0.10577355977964047
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.3125,
+    "outcomes": {
+     "bounced out": 11,
+     "caught": 5
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.23076923076923078,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 6,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.1111111111111111,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 3,
+     "bounced out, arm over budget": 16
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.10714285714285714,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 3,
+     "bounced out, arm over budget": 20
+    }
+   }
+  ]
+ },
+ "fast, mount 60 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 60.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.16,
+  "outcomes": {
+   "bounced out, arm over budget": 69,
+   "caught": 16,
+   "bounced out": 15
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.7718874490438956,
+   1.0,
+   0.07275743909036578
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 4,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.3076923076923077,
+    "outcomes": {
+     "bounced out": 7,
+     "caught": 8,
+     "bounced out, arm over budget": 11
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.14814814814814814,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 4,
+     "bounced out, arm over budget": 20
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 28
+    }
+   }
+  ]
+ },
+ "toss, mount 75 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.41,
+  "outcomes": {
+   "bounced out": 58,
+   "caught": 41,
+   "bounced out, arm over budget": 1
+  },
+  "peak_tau_frac_p95": [
+   0.6343380600244629,
+   1.0,
+   0.5212187745706758,
+   0.2712748182775184,
+   0.5514332836248776,
+   0.028106644090056313
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.6666666666666666,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 6
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.4647887323943662,
+    "outcomes": {
+     "bounced out": 38,
+     "caught": 33
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.07142857142857142,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 1
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 2,
+     "caught": 1,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 75 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.49,
+  "outcomes": {
+   "caught": 49,
+   "bounced out": 43,
+   "bounced out, arm over budget": 8
+  },
+  "peak_tau_frac_p95": [
+   0.9755362935505464,
+   1.0,
+   0.7697231558046557,
+   0.340306280078917,
+   0.7934446077988178,
+   0.026382509315095764
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.6666666666666666,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 6
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.5492957746478874,
+    "outcomes": {
+     "bounced out": 32,
+     "caught": 39
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.21428571428571427,
+    "outcomes": {
+     "bounced out": 7,
+     "caught": 3,
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 1,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 75 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.54,
+  "outcomes": {
+   "caught": 54,
+   "bounced out": 27,
+   "bounced out, arm over budget": 19
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.47397790327175904,
+   0.9720122153895573,
+   0.03323163435885641
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.6666666666666666,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 6
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.5915492957746479,
+    "outcomes": {
+     "bounced out": 19,
+     "caught": 42,
+     "bounced out, arm over budget": 10
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.2857142857142857,
+    "outcomes": {
+     "bounced out": 4,
+     "caught": 4,
+     "bounced out, arm over budget": 6
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 2,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "fast, mount 75 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.21,
+  "outcomes": {
+   "bounced out": 54,
+   "bounced out, arm over budget": 25,
+   "caught": 21
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   0.743161398813447,
+   0.46240217972245684,
+   0.8944378390485181,
+   0.05207258569906757
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.375,
+    "outcomes": {
+     "bounced out": 10,
+     "caught": 6
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.3076923076923077,
+    "outcomes": {
+     "bounced out": 15,
+     "caught": 8,
+     "bounced out, arm over budget": 3
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.1111111111111111,
+    "outcomes": {
+     "bounced out": 15,
+     "caught": 3,
+     "bounced out, arm over budget": 9
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.10714285714285714,
+    "outcomes": {
+     "bounced out": 14,
+     "caught": 3,
+     "bounced out, arm over budget": 11
+    }
+   }
+  ]
+ },
+ "fast, mount 75 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.25,
+  "outcomes": {
+   "bounced out, arm over budget": 41,
+   "bounced out": 34,
+   "caught": 25
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.6216309078616027,
+   1.0,
+   0.08274935450881463
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 8
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.3076923076923077,
+    "outcomes": {
+     "bounced out": 13,
+     "caught": 8,
+     "bounced out, arm over budget": 5
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.1111111111111111,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 3,
+     "bounced out, arm over budget": 16
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.17857142857142858,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 5,
+     "bounced out, arm over budget": 18
+    }
+   }
+  ]
+ },
+ "fast, mount 75 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 75.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.23,
+  "outcomes": {
+   "bounced out, arm over budget": 65,
+   "caught": 23,
+   "bounced out": 12
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.7496742183533838,
+   1.0,
+   0.0787872947148435
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.5,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 8,
+     "bounced out, arm over budget": 5
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.38461538461538464,
+    "outcomes": {
+     "bounced out": 6,
+     "caught": 10,
+     "bounced out, arm over budget": 10
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.14814814814814814,
+    "outcomes": {
+     "bounced out": 3,
+     "caught": 4,
+     "bounced out, arm over budget": 20
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.03571428571428571,
+    "outcomes": {
+     "caught": 1,
+     "bounced out, arm over budget": 27
+    }
+   }
+  ]
+ },
+ "toss, mount 90 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.38,
+  "outcomes": {
+   "bounced out": 60,
+   "caught": 38,
+   "bounced out, arm over budget": 2
+  },
+  "peak_tau_frac_p95": [
+   0.6161085098739999,
+   1.0,
+   0.5323591714806118,
+   0.2917355881664213,
+   0.5442774953609029,
+   0.024694938249211974
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.7777777777777778,
+    "outcomes": {
+     "bounced out": 2,
+     "caught": 7
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.4225352112676056,
+    "outcomes": {
+     "bounced out": 41,
+     "caught": 30
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.07142857142857142,
+    "outcomes": {
+     "bounced out": 12,
+     "caught": 1,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 3,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 90 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "toss",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.43,
+  "outcomes": {
+   "bounced out": 46,
+   "caught": 43,
+   "bounced out, arm over budget": 11
+  },
+  "peak_tau_frac_p95": [
+   0.9769348288149078,
+   1.0,
+   0.8612192774393629,
+   0.284534578188766,
+   0.790317731935337,
+   0.02802672463828109
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.8888888888888888,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 8
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.4647887323943662,
+    "outcomes": {
+     "bounced out": 36,
+     "caught": 33,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.07142857142857142,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 1,
+     "bounced out, arm over budget": 5
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.25,
+    "outcomes": {
+     "bounced out": 1,
+     "caught": 1,
+     "bounced out, arm over budget": 2
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "toss, mount 90 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "toss",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.09,
+  "outcomes": {
+   "bounced out": 48,
+   "bounced out, arm over budget": 43,
+   "caught": 9
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.43063832546154374,
+   0.9539205457391255,
+   0.03918138872171067
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 9,
+    "catch_rate": 0.2222222222222222,
+    "outcomes": {
+     "bounced out": 6,
+     "caught": 2,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 71,
+    "catch_rate": 0.09859154929577464,
+    "outcomes": {
+     "bounced out": 37,
+     "caught": 7,
+     "bounced out, arm over budget": 27
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 14,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 5,
+     "bounced out, arm over budget": 9
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 4,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 4
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 2
+    }
+   }
+  ]
+ },
+ "fast, mount 90 deg, alpha 0.4": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.17,
+  "outcomes": {
+   "bounced out": 53,
+   "bounced out, arm over budget": 29,
+   "caught": 17,
+   "unreachable": 1
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   0.6967919690708211,
+   0.43902457657538824,
+   0.9100016174206197,
+   0.051130631126157816
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.4375,
+    "outcomes": {
+     "bounced out": 9,
+     "caught": 7
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.23076923076923078,
+    "outcomes": {
+     "bounced out": 15,
+     "caught": 6,
+     "bounced out, arm over budget": 5
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.14814814814814814,
+    "outcomes": {
+     "bounced out": 16,
+     "caught": 4,
+     "bounced out, arm over budget": 7
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 13,
+     "bounced out, arm over budget": 15
+    }
+   }
+  ]
+ },
+ "fast, mount 90 deg, alpha 0.6": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "fast",
+  "alpha": 0.6,
+  "beta": 0.0,
+  "catch_rate": 0.12,
+  "outcomes": {
+   "bounced out, arm over budget": 53,
+   "bounced out": 34,
+   "caught": 12,
+   "unreachable": 1
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.6223237148456628,
+   1.0,
+   0.0697649778841159
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.4375,
+    "outcomes": {
+     "bounced out": 8,
+     "caught": 7,
+     "bounced out, arm over budget": 1
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.15384615384615385,
+    "outcomes": {
+     "bounced out": 12,
+     "caught": 4,
+     "bounced out, arm over budget": 10
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 9,
+     "bounced out, arm over budget": 18
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.03571428571428571,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 1,
+     "bounced out, arm over budget": 22
+    }
+   }
+  ]
+ },
+ "fast, mount 90 deg, alpha 0.75": {
+  "mode": "fixed",
+  "angle": 90.0,
+  "set": "fast",
+  "alpha": 0.75,
+  "beta": 0.0,
+  "catch_rate": 0.02,
+  "outcomes": {
+   "bounced out, arm over budget": 83,
+   "bounced out": 14,
+   "caught": 2,
+   "unreachable": 1
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.7738037144432413,
+   1.0,
+   0.08992104133650067
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 16,
+    "catch_rate": 0.125,
+    "outcomes": {
+     "bounced out": 5,
+     "caught": 2,
+     "bounced out, arm over budget": 9
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 26,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 7,
+     "bounced out, arm over budget": 19
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 27,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2,
+     "bounced out, arm over budget": 25
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 28,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out, arm over budget": 28
+    }
+   }
+  ]
+ }
+}

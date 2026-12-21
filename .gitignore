@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+# virtual environments used in the READMEs
+/*/cq/
+/*/simv/
+/*/visv/
+.venv/
+venv/
+
+# RobStride's own motor models: download them from their GitHub, don't redistribute
+cad/out/*_vendor.step
+*.stp
+
+# Packaged copies of files already in this repo
+*.zip
+
+# Viewer meshes: only meshes.json is loaded
+docs/m/*.stl
+
+# Data recorded on your own hardware
+bench/*.csv
+vision/calib/stereo.json
+
+.DS_Store
+Thumbs.db

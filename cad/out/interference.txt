@@ -1,0 +1,4 @@
+shoulder_plate_A x brg_shoulder_A: 57.1 mm3
+shoulder_plate_B x brg_shoulder_B: 57.1 mm3
+elbow_plate_A x brg_elbow_A: 57.1 mm3
+elbow_plate_B x brg_elbow_B: 57.1 mm3

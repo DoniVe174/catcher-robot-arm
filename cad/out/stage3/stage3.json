@@ -1,0 +1,51 @@
+{
+ "parts": {
+  "j4_blank": {
+   "material": "PETG-CF",
+   "infill": "100%",
+   "how": "6 walls; standing on its back face (hub side down), pins up; no supports",
+   "size": [
+    50.0,
+    57.0,
+    57.0
+   ],
+   "est_g": 142
+  },
+  "tool_plate_fixed": {
+   "material": "PETG-CF",
+   "infill": "20% gyroid",
+   "how": "6 walls; J5 flange face down, like the tool plate; tree supports",
+   "size": [
+    99.0,
+    37.9,
+    53.2
+   ],
+   "est_g": 52
+  },
+  "base_template": {
+   "material": "PETG",
+   "infill": "100%",
+   "how": "2 walls; flat",
+   "size": [
+    171.9,
+    172.0,
+    2.0
+   ],
+   "est_g": 55
+  }
+ },
+ "interference_mm3": {
+  "j4_blank~elbow_hub": 0.0,
+  "j4_blank~forearm_flange": 0.0,
+  "tool_plate_fixed~cup": 0.0,
+  "tool_plate_fixed~wrist_yoke": 0.0,
+  "tool_plate_fixed~J5_DM4310": 0.0
+ },
+ "j4_blank_length_mm": 46.0,
+ "dm4310_length_mm": 46.0,
+ "hardware": {
+  "j4_blank": "10 x M3 x 16 socket head + 10 x M3 hex nuts (4 from the hub side, 6 from the forearm flange)",
+  "tool_plate_fixed": "4 x M2 x 10 (cup to the horn boss, self-tapping); the J5 output bolts are the same as the tool plate",
+  "base_template": "none"
+ }
+}

@@ -1,0 +1,77 @@
+sim: 60 throws, level=image, fps=100.0, exp=1.0 ms, fit=ray, detector=hsv, baseline=0.45 m, sync=free-run, calib_error=True
+throw   0: T=0.55s  preds=117  err@~200ms=0.3 cm
+throw   1: T=0.59s  preds=124  err@~200ms=0.6 cm
+throw   2: T=0.76s  preds=157  err@~200ms=1.0 cm
+throw   3: T=0.65s  preds=138  err@~200ms=0.1 cm
+throw   4: T=0.56s  preds=116  err@~200ms=0.8 cm
+throw   5: T=0.64s  preds=135  err@~200ms=0.4 cm
+throw   6: T=0.74s  preds=157  err@~200ms=0.0 cm
+throw   7: T=0.57s  preds=122  err@~200ms=1.0 cm
+throw   8: T=0.79s  preds=164  err@~200ms=0.6 cm
+throw   9: T=0.76s  preds=160  err@~200ms=0.3 cm
+throw  10: T=0.70s  preds=147  err@~200ms=0.3 cm
+throw  11: T=0.65s  preds=135  err@~200ms=0.4 cm
+throw  12: T=0.80s  preds=166  err@~200ms=0.8 cm
+throw  13: T=0.59s  preds=125  err@~200ms=0.6 cm
+throw  14: T=0.80s  preds=170  err@~200ms=1.1 cm
+throw  15: T=0.77s  preds=160  err@~200ms=0.3 cm
+throw  16: T=0.71s  preds=144  err@~200ms=0.4 cm
+throw  17: T=0.65s  preds=137  err@~200ms=0.2 cm
+throw  18: T=0.76s  preds=160  err@~200ms=0.3 cm
+throw  19: T=0.62s  preds=130  err@~200ms=3.8 cm
+throw  20: T=0.57s  preds=123  err@~200ms=1.1 cm
+throw  21: T=0.54s  preds=115  err@~200ms=0.6 cm
+throw  22: T=0.74s  preds=152  err@~200ms=0.3 cm
+throw  23: T=0.50s  preds=109  err@~200ms=0.8 cm
+throw  24: T=0.72s  preds=149  err@~200ms=0.2 cm
+throw  25: T=0.64s  preds=134  err@~200ms=0.7 cm
+throw  26: T=0.59s  preds=125  err@~200ms=1.6 cm
+throw  27: T=0.55s  preds=116  err@~200ms=0.8 cm
+throw  28: T=0.56s  preds=120  err@~200ms=0.2 cm
+throw  29: T=0.74s  preds=155  err@~200ms=0.5 cm
+throw  30: T=0.60s  preds=126  err@~200ms=0.4 cm
+throw  31: T=0.57s  preds=120  err@~200ms=0.3 cm
+throw  32: T=0.64s  preds=134  err@~200ms=0.4 cm
+throw  33: T=0.63s  preds=126  err@~200ms=0.8 cm
+throw  34: T=0.70s  preds=142  err@~200ms=0.5 cm
+throw  35: T=0.67s  preds=141  err@~200ms=1.2 cm
+throw  36: T=0.59s  preds=126  err@~200ms=0.6 cm
+throw  37: T=0.74s  preds=156  err@~200ms=0.9 cm
+throw  38: T=0.55s  preds=116  err@~200ms=1.5 cm
+throw  39: T=0.76s  preds=159  err@~200ms=0.1 cm
+throw  40: T=0.79s  preds=163  err@~200ms=1.0 cm
+throw  41: T=0.54s  preds=117  err@~200ms=1.4 cm
+throw  42: T=0.54s  preds=114  err@~200ms=2.2 cm
+throw  43: T=0.80s  preds=164  err@~200ms=0.4 cm
+throw  44: T=0.50s  preds=103  err@~200ms=1.5 cm
+throw  45: T=0.68s  preds=141  err@~200ms=0.3 cm
+throw  46: T=0.72s  preds=142  err@~200ms=0.6 cm
+throw  47: T=0.63s  preds=133  err@~200ms=0.2 cm
+throw  48: T=0.77s  preds=157  err@~200ms=0.6 cm
+throw  49: T=0.78s  preds=164  err@~200ms=0.4 cm
+throw  50: T=0.79s  preds=165  err@~200ms=0.6 cm
+throw  51: T=0.57s  preds=117  err@~200ms=0.8 cm
+throw  52: T=0.70s  preds=143  err@~200ms=0.5 cm
+throw  53: T=0.79s  preds=163  err@~200ms=1.0 cm
+throw  54: T=0.80s  preds=168  err@~200ms=0.7 cm
+throw  55: T=0.72s  preds=149  err@~200ms=0.4 cm
+throw  56: T=0.53s  preds=112  err@~200ms=1.3 cm
+throw  57: T=0.68s  preds=143  err@~200ms=0.5 cm
+throw  58: T=0.54s  preds=116  err@~200ms=0.8 cm
+throw  59: T=0.62s  preds=129  err@~200ms=0.6 cm
+
+prediction error at the catch plane vs time before arrival (60 throws)
+ t_before  have_pred  median_cm  p90_cm  <5cm   |dt|med_ms  |dt|p90_ms  reported_sigma_cm
+   450 ms     100%       2.6     8.3    78%        6.6       20.7       3.6
+   400 ms     100%       1.9     4.7    93%        4.2       11.0       2.5
+   350 ms     100%       1.4     3.3    97%        3.4        8.6       1.9
+   300 ms     100%       1.1     2.9    98%        3.0        6.9       1.4
+   250 ms     100%       0.8     2.1   100%        2.7        5.3       1.1
+   200 ms     100%       0.6     1.3   100%        2.3        4.0       0.8
+   150 ms     100%       0.4     1.1   100%        1.3        2.7       0.6
+   100 ms     100%       0.4     0.8   100%        0.9        2.3       0.4
+    50 ms     100%       0.3     0.7   100%        0.7        1.6       0.2
+centroid error (image-level): rms 0.60 px, p90 1.08 px, bias +0.01,-0.46 px, std 0.17,0.35 px (n=10096)
+timing (ms): decode: med 2.87 p95 6.85, jpeg_kB: med 78.32 p95 78.56, pipeline: med 5.71 p95 10.55
+wrote out/sweeps/image_level_headline.json
+wrote out/sim_prediction_error.png

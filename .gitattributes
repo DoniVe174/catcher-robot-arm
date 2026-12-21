@@ -1,0 +1,5 @@
+* text=auto
+*.stl binary
+*.png binary
+*.step text eol=lf -diff linguist-generated
+*.json linguist-generated

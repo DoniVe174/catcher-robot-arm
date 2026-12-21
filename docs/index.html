@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catcher robot arm design</title>
+<meta name="claude:search" content="A full design study for a 3D-printed, ball-catching and throwing 6-axis robot arm built with brushless quasi-direct-drive actuators. It has an interactive 3D exploded view of the real CAD model you can rotate, explode and click part by part, dimensioned side and front drawings, key dimensions, actuator bolt patterns, joint travel and a per-part print table, plus the bill of materials, costs, timing maths, electronics, print plan and a phased build plan. Also called a robot arm build guide, BOM and exploded assembly drawing.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0d14,#eef0f8);--mute:light-dark(#4a5065,#a3a9bd);
+--cob:#1240e0;--cobInk:#ffffff;--pale:light-dark(#eef2ff,#141a33);--line:light-dark(#d6dcf0,#252c4a);
+--acc:#ff6a1a;--card:light-dark(#ffffff,#10152a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,52px);font-weight:700}
+h2{font-size:clamp(26px,3.4vw,38px);font-weight:600}
+h3{font-size:19px;font-weight:600;line-height:1.25}
+p{margin:0 0 .9em;max-width:70ch}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.strip{background:var(--cob);color:var(--cobInk)}
+.strip p{color:#dfe6ff}
+.pale{background:var(--pale)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:6px max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;font-weight:500;color:var(--mute)}
+nav a:hover,nav a:focus-visible{background:var(--pale);color:var(--ink)}
+@media(max-width:900px){nav{position:static}}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,3vw,40px);align-items:center}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.lede{font-size:18px;color:#e8edff}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:2px;margin-top:20px;background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.facts div{background:var(--cob);padding:12px 14px}
+.facts b{display:block;font:600 26px/1.1 "Space Grotesk",sans-serif;color:#fff}
+.facts span{font-size:13px;color:#cdd8ff}
+.stage{color:var(--ink);position:relative;background:light-dark(#f4f6fd,#0f1430);border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+#view{height:clamp(360px,58vh,600px);width:100%;touch-action:none}
+#view canvas{display:block}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+.ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px;border-top:1px solid var(--line);background:var(--card)}
+button{font:inherit;font-size:15px;min-height:44px;padding:8px 14px;border-radius:9px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--cob)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button.on{background:var(--cob);color:#fff;border-color:var(--cob)}
+label.sl{display:flex;align-items:center;gap:8px;font-size:15px;flex:1 1 200px}
+input[type=range]{flex:1;accent-color:var(--cob);min-height:44px}
+.side{display:flex;flex-direction:column;gap:12px}
+.info{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;min-height:190px}
+.info .tag{display:inline-block;font-size:13px;padding:2px 8px;border-radius:99px;background:var(--pale);color:var(--mute);margin-bottom:8px}
+.info .cost{font:600 22px "Space Grotesk",sans-serif;color:var(--acc)}
+.plist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;max-height:330px;overflow:auto;padding-right:4px}
+.plist button{text-align:left;font-size:14px;min-height:44px;padding:6px 10px;line-height:1.25}
+.plist button i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:0}
+
+/* generic */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.big{font:700 clamp(34px,4.6vw,52px)/1 "Space Grotesk",sans-serif}
+.acc{color:var(--acc)}
+.mute{color:var(--mute)}
+.small{font-size:14px;color:var(--mute)}
+ul{padding-left:1.2em;margin:0 0 .9em}li{margin-bottom:.35em}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;font-size:14px;color:var(--mute)}
+td.n,th.n{text-align:right;white-space:nowrap}
+/* bars */
+.bars{display:flex;flex-direction:column;gap:9px}
+.bar{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;font-size:15px}
+.bar .t{height:24px;background:var(--pale);border-radius:6px;overflow:hidden}
+.bar .t i{display:block;height:100%;background:var(--mute);border-radius:6px}
+.bar.need .t i{background:repeating-linear-gradient(45deg,var(--acc),var(--acc) 6px,#ffa46e 6px,#ffa46e 12px)}
+.bar.us .t i{background:var(--cob)}
+.bar b{text-align:right;font-weight:600}
+@media(max-width:520px){.bar{grid-template-columns:minmax(0,1fr) 5em}.bar .t{grid-column:1/-1;grid-row:2}}
+/* timeline */
+.tl{display:flex;height:56px;border-radius:10px;overflow:hidden;margin:14px 0 8px}
+.tl div{display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:600;text-align:center;padding:0 4px;line-height:1.15}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;color:var(--mute)}
+/* steps */
+.steps{display:grid;gap:12px}
+.step{display:grid;grid-template-columns:3.2em minmax(0,1fr) auto;gap:14px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.step .num{font:700 30px/1 "Space Grotesk",sans-serif;color:var(--cob)}
+.step .meta{text-align:right;font-size:14px;color:var(--mute);white-space:nowrap}
+.step .meta b{display:block;font:600 20px "Space Grotesk",sans-serif;color:var(--ink)}
+@media(max-width:600px){.step{grid-template-columns:2.4em minmax(0,1fr)}.step .meta{grid-column:2;text-align:left}}
+/* architecture */
+.arch{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch}
+.arch div{border-radius:10px;padding:12px;font-size:14px;line-height:1.35;border:1px solid var(--line);background:var(--card)}
+.arch b{display:block;font-family:"Space Grotesk",sans-serif;font-size:16px;margin-bottom:4px}
+.arch .k{background:var(--cob);color:#fff;border-color:var(--cob)}
+.arch .r{border-color:#d8261c}
+.arch .r b{color:#d8261c}
+@media(max-width:860px){.arch{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.draws{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:16px}@media(max-width:860px){.draws{grid-template-columns:minmax(0,1fr)}}
+.draw{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;overflow:hidden}.draw img{display:block;width:100%;height:auto}.draw figcaption{font-size:14px;color:#4a5065;padding:8px 4px 2px}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}
+summary{cursor:pointer;font-weight:600;min-height:28px}
+.vid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:860px){.vid{grid-template-columns:minmax(0,1fr)}}
+.vid .panel h3 a{text-decoration-color:var(--acc)}
+footer{font-size:14px;color:var(--mute)}
+footer li{overflow-wrap:anywhere}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="band strip">
+<div class="wrap hero">
+  <div>
+    <h1>Catcher: a 3D‑printed arm that catches a thrown ball and throws it back</h1>
+    <p class="lede">The recommended build is about <b>$2,450 all‑in</b>. It uses five brushless quasi‑direct‑drive joints, carbon‑tube links in printed PETG‑CF clamps, and two 100 fps colour cameras. The motion maths says it has about twice the speed and torque that catching needs. You print every structural part on the A1. Expect roughly 4 to 8 months of evenings, most of it spent on software.</p>
+    <div class="facts">
+      <div><b>6 axes</b><span>5 brushless, 1 servo</span></div>
+      <div><b>692 mm</b><span>reach to cup centre</span></div>
+      <div><b>&gt;5 m/s</b><span>design cup speed</span></div>
+      <div><b>~$2,450</b><span>with 12% contingency</span></div>
+      <div><b>~3 kg</b><span>filament</span></div>
+      <div><b>~120 h</b><span>print time on the A1</span></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div id="view" aria-label="Interactive 3D exploded view of the robot arm CAD model"></div>
+    <div class="load" id="load">Loading 3D model…</div>
+    <div class="ctrls">
+      <label class="sl" for="ex">Explode <input type="range" id="ex" min="0" max="1.6" step="0.01" value="1"></label>
+      <button id="bReady" class="on">Ready pose</button>
+      <button id="bCatch">Catch pose</button>
+      <button id="bDemo">Catch &amp; throw</button>
+      <button id="bAll">Assembled</button>
+    </div>
+  </div>
+</div>
+</header>
+
+<section class="band" id="model">
+<div class="wrap">
+  <div class="g2">
+    <div class="info" id="info" aria-live="polite">
+      <span class="tag">Exploded view</span>
+      <h3>Click any part</h3>
+      <p class="small">Click a part in the model or in this list to see what it is, why it was chosen and what it costs. Drag to orbit; scroll or pinch to zoom. The slider pulls the assembly apart along its kinematic chain, and “Catch &amp; throw” plays the motion sequence.</p>
+    </div>
+    <div><h3>Parts in the model</h3><div class="plist" id="plist"></div></div>
+  </div>
+</div>
+</section>
+
+<nav aria-label="Sections"><div class="scroll">
+  <a href="#verdict">Verdict</a><a href="#challenge">The challenge</a><a href="#speed">Why brushless</a><a href="#joints">Joints</a><a href="#bom">Cost</a><a href="#electronics">Electronics</a><a href="#vision">Vision &amp; software</a><a href="#print">Printing</a><a href="#cad">CAD &amp; dimensions</a><a href="#plan">Build plan</a><a href="#procedure">Stage 1 tests</a><a href="#vision-rig">Stage 2 vision</a><a href="#sim">Simulation</a><a href="#stage3">Stage 3 build</a><a href="#risks">Risks &amp; safety</a><a href="#videos">Your videos</a><a href="#sources">Sources</a>
+</div></nav>
+
+<section class="band pale" id="verdict">
+<div class="wrap g2">
+  <div>
+    <h2>What you're getting into</h2>
+    <p><b>Buy actuators; print everything else.</b> A printed gearbox is where hobby arms lose precision. A Robstride or Damiao actuator has its motor, 7.75–10:1 planetary, dual encoders and driver in one $150–$225 package. Printed gears can't match that backlash and torque density at any price.</p>
+    <p><b>Steppers can't do this task.</b> Every stepper arm surveyed (PAROL6, AR4, Thor, Arctos, Moveo) tops out at about 180–300°/s. A catch needs roughly 460°/s at the shoulder under load. A 3 m throw needs about 770°/s at a 0.4 m lever.</p>
+    <p><b>Most of the difficulty is in software.</b> The hardware is a few weekends of printing and bolting. Stereo calibration, ball tracking, trajectory prediction and a 500 Hz–1 kHz control loop are where the months go.</p>
+  </div>
+  <div class="panel">
+    <h3>Skills you'll use</h3>
+    <ul>
+      <li>CAD (Onshape or Fusion 360) to adapt the parts to your exact motors</li>
+      <li>Python, and some C++ for the real‑time loop, on Ubuntu Linux</li>
+      <li>Wiring 48 V DC safely: fuses, contactor, e‑stop, crimped XT30/XT60</li>
+      <li>Basic control tuning: Kp/Kd gains and gravity compensation</li>
+      <li>OpenCV: camera calibration and colour or background tracking</li>
+    </ul>
+    <h3>What stays cheap</h3>
+    <p style="margin:0">Print time is free for you, so the design spends it freely: thick walls, ribbed housings, test parts and spares. Money goes only where printing can't do the job, which is actuators, bearings, carbon tube and power.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="challenge">
+<div class="wrap">
+  <h2>The challenge: catch a 3 m toss, then throw it back</h2>
+  <div class="g2">
+    <div>
+      <p>The researched recommendation is catching over mobility. A robot on wheels is mostly integration work that others have already done (LeRobot's LeKiwi, and the tracked rover in your video). A real‑time 0.7‑second perception‑to‑catch loop is rare in hobby builds, and it is unmistakable on camera. Mobility stays as a later stage: the arm can be bolted to a base afterwards.</p>
+      <p>Catch a <b>tennis ball</b>, not a ping‑pong ball. Drag on a ping‑pong ball is about 3.5 m/s² (a third of gravity), which wrecks prediction. On a tennis ball it is about 0.6 m/s².</p>
+      <p>Use a <b>cup, not a gripper</b>. The ball crosses a 7 cm zone in about 13 ms, while hobby grippers take more than 100 ms to close. A 13 cm foam‑lined cup with a TPU lip absorbs ±3–4 cm of prediction error. Disney, MIT, Berkeley and CMU builds all landed on the same answer.</p>
+    </div>
+    <div class="panel">
+      <h3>Timing budget for a 3 m toss (≈0.72 s of flight)</h3>
+      <div class="tl" role="img" aria-label="Timeline: 0.25 s observing, 0.03 s latency, 0.35 s arm motion, 0.09 s margin">
+        <div style="flex:25;background:#1240e0">Watch 0.25 s</div>
+        <div style="flex:3;background:#6c7aa8" title="latency"></div>
+        <div style="flex:35;background:#ff6a1a">Move cup 0.35 s</div>
+        <div style="flex:9;background:#3a3f52">0.09</div>
+      </div>
+      <div class="legend"><span>Blue: cameras gather about 25 frames</span><span>Grey sliver: 15–30 ms latency</span><span>Orange: the arm moves while the estimate keeps updating</span><span>Dark: spare</span></div>
+      <h3 style="margin-top:18px">Prediction error vs time left before the catch</h3>
+      <p class="small">Median error of the predicted catch point, from an image‑level simulation of 60 throws (rendered frames, blur, noise, calibration error). The last bar is 350 ms left with poor lighting.</p>
+      <div class="bars" id="predBars"></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band pale" id="speed">
+<div class="wrap g2">
+  <div>
+    <h2>Why brushless, quasi‑direct‑drive joints</h2>
+    <p>Joint speed, in degrees per second, at the shoulder or the equivalent joint. Hatched bars show what the task needs. Grey bars are the arm families in the survey. Blue is this design's shoulder at its no‑load limit; expect 70–85% of that under load.</p>
+    <p class="small">Stepper and servo figures are estimates from community reports and datasheets, not measurements.</p>
+  </div>
+  <div class="bars" id="speedBars"></div>
+</div>
+</section>
+
+<section class="band" id="joints">
+<div class="wrap">
+  <h2>Every joint has about 2× the torque the task needs</h2>
+  <p>The required figures come from a first‑order model: a 0.9 kg wrist and cup at 0.55–0.6 m, the cup moving 0.35–0.5 m in 0.3 s, and a 1.5× margin for vision latency. The biggest design lever is wrist mass, because each gram at the cup costs shoulder torque almost one for one. That's why <b>the elbow motor sits at the shoulder</b> and drives the elbow through a 2:1 belt, and why the tool roll is a 60 g servo instead of a third 300 g actuator.</p>
+  <div class="scroll">
+  <table class="stack">
+    <thead><tr><th>Joint</th><th>Actuator</th><th class="n">Peak torque</th><th class="n">Needed</th><th class="n">Speed</th><th class="n">Price</th></tr></thead>
+    <tbody id="jointRows"></tbody>
+  </table>
+  </div>
+  <p class="small" style="margin-top:10px">All five brushless actuators speak CAN at 1 Mbps in MIT impedance mode: position, velocity, Kp, Kd and feed‑forward torque in one 8‑byte frame. That makes the arm backdrivable and soft on contact, which is how a cup “gives” as the ball lands. Prices are December 2026 reseller listings, and many are backordered; confirm before ordering.</p>
+</div>
+</section>
+
+<section class="band pale" id="bom">
+<div class="wrap">
+  <h2>Cost: about $2,200 in parts, $2,450 with contingency</h2>
+  <div class="g2">
+    <div>
+      <div class="bars" id="bomBars"></div>
+      <p class="small" style="margin-top:12px">Contingency covers shipping, import tariffs, a spare bearing set and one broken part. A mini PC (about $300) is extra only if you don't already own a laptop or desktop that can run Ubuntu.</p>
+    </div>
+    <div class="panel">
+      <h3>Lean variant: about $1,700</h3>
+      <p>Swap to Steadywin actuators: GIM8108‑8 ×3 ($85 each, with 2:1 printed belt stages on J1 and J2) and GIM6010‑8 ×2 for the wrist. That saves about $390.</p>
+      <ul>
+        <li>Weaker community firmware and no ready ros2_control driver, so you write one (about 300 lines)</li>
+        <li>The wrist is about 1.1 kg, so J2 runs near its limit</li>
+        <li>Printed belt stages add a little backlash and need tensioning</li>
+      </ul>
+      <p style="margin:0"><b>Recommendation:</b> pay the $390 for the Robstride/Damiao build. Torque margin and existing drivers (OpenArm's openarm_can for Damiao, robstride_ros2 for Robstride) save weeks.</p>
+    </div>
+  </div>
+  <details style="margin-top:20px"><summary>Full bill of materials</summary>
+    <div class="scroll" style="margin-top:10px">
+    <table class="stack"><thead><tr><th>Group</th><th>Item</th><th>Qty</th><th class="n">USD</th></tr></thead><tbody id="bomRows"></tbody></table>
+    </div>
+  </details>
+</div>
+</section>
+
+<section class="band" id="electronics">
+<div class="wrap">
+  <h2>Electronics: 48 V, two CAN buses, a hardware e‑stop</h2>
+  <div class="arch" role="img" aria-label="Architecture: cameras feed a PC, which drives two CAN buses to the joints; a 48 V supply feeds the joints through a fuse, contactor, e-stop and brake resistor">
+    <div class="k"><b>2× OV9782 colour cameras</b>100 fps global shutter, USB, 45 cm apart on a floor‑standing bar</div>
+    <div class="k"><b>PC, Ubuntu 24.04 RT</b>Tracker and Kalman filter → intercept → Pinocchio IK and gravity → Ruckig → 1 kHz ros2_control</div>
+    <div><b>CAN bus A</b>CANable 2.0, 120 Ω at each end. J1 · J2 · J3 (Robstride)</div>
+    <div><b>CAN bus B</b>CANable 2.0, 120 Ω at each end. J4 · J5 (Damiao), with the release latch and J6 servo on a serial bus</div>
+    <div><b>48 V PSU</b>Mean Well LRS‑600N2‑48: 600 W continuous, 960 W for up to 5 s on 120 V mains (1,200 W on 230 V), enough for a catch or throw burst</div>
+    <div class="r"><b>Safety chain</b>25 A DC fuse → 100 A contactor with 48 V coil ← NC mushroom e‑stop, door interlock and watchdog</div>
+    <div><b>Regen clamp</b>ODrive Regen Clamp: dumps braking energy into a 2 Ω, 50 W resistor once the bus rises 2.5 V. The PSU can't absorb a hard stop.</div>
+    <div><b>Separate 12/5 V</b>Feeds the PC, cameras and servo, so logs survive an e‑stop</div>
+  </div>
+  <div class="g3" style="margin-top:20px">
+    <div class="panel"><h3>Why two buses</h3><p style="margin:0">One classic CAN frame takes about 130 µs. Six motors with command and reply use 1.56 ms per cycle, so one bus maxes out near 640 Hz. Splitting the joints over two buses gives 39% load at 500 Hz each.</p></div>
+    <div class="panel"><h3>Why 48 V</h3><p style="margin:0">It gives higher top speed and half the current of 24 V. Robstride is natively 48 V, and the DM‑J4310 has a 48 V variant. Use XT60 on the trunk, XT30 for each actuator, 14 AWG trunk and 18 AWG drops.</p></div>
+    <div class="panel"><h3>E‑stop that doesn't drop the arm</h3><p style="margin:0">First command damping (Kp = 0, high Kd), then open the contactor. Enable each motor's own CAN timeout (20–50 ms) so it damps if the PC stops talking.</p></div>
+  </div>
+</div>
+</section>
+
+<section class="band pale" id="vision">
+<div class="wrap g2">
+  <div>
+    <h2>Vision and software stack</h2>
+    <p><b>Two $60 cameras beat a $300 depth camera here.</b> Depth error grows with distance squared over baseline. At 3 m, an OAK‑D Lite's 7.5 cm baseline gives about 7 cm of noise per frame. Two OV9782s, 45 cm apart, give about 1.5 mm at the catch point and 1 cm at the thrower. The USB versions aren't hardware‑synced, so the tracker fits the flight straight to each camera’s timestamped 2‑D observations. The full rig is in <a href="#vision-rig">Stage 2 vision rig</a>.</p>
+    <p><b>Detection</b> is a colour blob plus a sub‑pixel centroid, about 3 ms per frame. That is why the cameras are colour: in simulation, a mono detector locked onto windows, hands and the thrower. A neural detector isn't needed against a clean backdrop.</p>
+    <p><b>Prediction</b> is a least‑squares ballistic fit with gravity fixed and air drag included from the start (drag moves a 0.7 s throw by about 18 cm), refit on every frame. Keep re‑targeting while the arm is already moving, as DLR's Justin does.</p>
+  </div>
+  <div class="panel">
+    <h3>Software, all free</h3>
+    <ul>
+      <li><b>ROS 2 Jazzy</b> (supported to 2029) with <b>ros2_control</b> and <b>MoveIt 2</b>, for setup and slow moves</li>
+      <li><b>Custom 1 kHz controller</b> sending MIT frames for the catch. MoveIt Servo is too conservative for it.</li>
+      <li><b>Pinocchio</b> for inverse kinematics and gravity/Coriolis feed‑forward</li>
+      <li><b>Ruckig</b> for time‑optimal, jerk‑limited re‑planning on every cycle</li>
+      <li><b>MuJoCo</b> to tune the catch in simulation before risking hardware</li>
+      <li><b>onshape‑to‑robot</b> to export URDF and MJCF from your CAD</li>
+      <li><b>OpenCV</b> for stereo calibration (ChArUco board) and tracking</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="band" id="print">
+<div class="wrap">
+  <h2>Printing on the A1: about 3 kg and 120 hours</h2>
+  <div class="g3">
+    <div class="panel"><div class="big acc">PETG‑CF</div><p>For links, clamps, turret and housings. Modulus 2.46 GPa, heat deflection about 70 °C. It warps little on the open‑frame A1 and copes with warm motors. Swap in the hardened‑steel 0.4 mm hotend first: carbon fibre wears out the A1’s stock stainless nozzle. Feed it from the external spool holder, since CF filament can snap in the AMS Lite path, and dry it (65 °C, 4–6 h) before long prints.</p></div>
+    <div class="panel"><div class="big">Carbon tube</div><p>25 mm roll‑wrapped tube for the upper arm (2 tubes) and forearm. It is 30–50× stiffer than printed plastic. Clamp it in printed split collars at least 1.5× the diameter long, with 2–4 bolts each, and optionally epoxy.</p></div>
+    <div class="panel"><div class="big">TPU</div><p>For the cup lip, the bumpers on hard stops and the cable strain reliefs. The cup's inner liner is EVA foam, so the ball stays in instead of bouncing out.</p></div>
+  </div>
+  <div class="g2" style="margin-top:20px">
+    <div>
+      <h3>Settings for load‑bearing parts</h3>
+      <ul>
+        <li>5–6 walls and 5–6 top/bottom layers. Walls do more than infill.</li>
+        <li>30–40% gyroid infill for links; 100% around bearing seats</li>
+        <li>0.16–0.20 mm layers. Print links on their side so bending runs along the layers, since layer‑to‑layer strength is only about half.</li>
+        <li>Captive hex nuts with through‑bolts at joints: M3 for covers, M4–M5 for joints, M5–M6 for the base and shoulder. Push heat‑set inserts in from the bottom face; inserts in side pockets pulled out at about half the load in CNC Kitchen's tests.</li>
+        <li>Textured PEI plate at 70 °C, glue stick, and 5–10 mm brims on long parts</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fitting a 256 mm bed</h3>
+      <p>The largest print is the 168 mm base housing; the carbon tubes span the long distances, so every printed part is a compact node: housing, turret, cheeks, shoulder and elbow plates, drive shaft, elbow hub, forearm flange and socket, wrist yoke, tool plate and cup. Each part’s settings are in the <a href="#cad">CAD table</a>. The 450 mm base plate is plywood, not a print.</p>
+      <p>Print the nine <b>fit coupons</b> (bearing seat, tube socket, pulley and each motor flange) before anything big. Then print the J1–J3 parts (about 60 h) for stage 3 while the wrist is still in design.</p>
+      <h3>A1 tips for these parts</h3>
+      <p>Keep the A1 out of drafts, and use the brims on the long shoulder and elbow plates: an open printer cools long PETG‑CF parts unevenly. Lay the tall plates (up to 160 mm) flat rather than standing them up: the A1’s bed moves, and a tall, narrow print sways. Every part fits in 250 mm.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band pale" id="cad">
+<div class="wrap">
+  <h2>CAD and dimensions</h2>
+  <p>Every printed part is a parametric CadQuery model, written against the actuators’ real interfaces. The RobStride bolt circles and spigots were measured from RobStride’s own STEP files; the Damiao figures come from its manual and the servo from community CAD. The 3D view at the top of this page loads those meshes. The model is checked three ways: all <b>19 printed parts fit inside 250 mm</b>, an interference check finds only the four intended 0.1 mm bearing press fits, and a sweep confirms the joint travel below.</p>
+  <div class="draws">
+  <figure class="draw"><a href="d_side.png" target="_blank"><img src="d_side.png" alt="Side elevation drawing of the arm in the ready pose with dimensions: shoulder axis 147 mm above the table, upper arm 311.6 mm, elbow axis 458.6 mm high, forearm 260 mm, cup mouth 130 mm, plywood base 450 mm." loading="lazy"></a><figcaption>Side elevation, ready pose (upper arm vertical, forearm level). Millimetres. Click to open full size.</figcaption></figure>
+  <figure class="draw"><a href="d_front.png" target="_blank"><img src="d_front.png" alt="Front elevation drawing with dimensions: 195.6 mm across the shoulder motors, 76 mm between the cheeks, upper-arm tubes 60 mm apart, base flange 168 mm across, cup 130 mm." loading="lazy"></a><figcaption>Front elevation, looking along the forearm. Millimetres.</figcaption></figure>
+  </div>
+  <div class="g2" style="margin-top:24px">
+    <div>
+      <h3>Key dimensions</h3>
+      <table><tbody>
+        <tr><td>Shoulder axis above table</td><td class="n">147</td></tr>
+        <tr><td>Upper arm, shoulder → elbow</td><td class="n">311.6</td></tr>
+        <tr><td>Elbow axis above table (ready pose)</td><td class="n">458.6</td></tr>
+        <tr><td>Forearm, elbow → wrist</td><td class="n">260</td></tr>
+        <tr><td>Wrist axis → cup base</td><td class="n">75.5</td></tr>
+        <tr><td>J1 axis → cup centre, fully stretched</td><td class="n">692</td></tr>
+        <tr><td>Width across the shoulder motors</td><td class="n">195.6</td></tr>
+        <tr><td>Between cheeks / tube centres</td><td class="n">76 / 60</td></tr>
+        <tr><td>Base housing flange / height</td><td class="n">Ø168 / 70</td></tr>
+        <tr><td>Plywood base</td><td class="n">450 × 450 × 18</td></tr>
+        <tr><td>Carbon tube OD / ID, socket length</td><td class="n">25 / 21, 42</td></tr>
+        <tr><td>Upper tubes (2) / forearm tube (1)</td><td class="n">162.1 / 90.3</td></tr>
+        <tr><td>Belt</td><td class="n">HTD 850‑5M‑25</td></tr>
+        <tr><td>Pulleys 30T / 60T, pitch Ø</td><td class="n">47.75 / 95.49</td></tr>
+        <tr><td>Bearings, 6808 (×4)</td><td class="n">40 × 52 × 7</td></tr>
+        <tr><td>Cup mouth / base / depth / wall</td><td class="n">130 / 60 / 75 / 3</td></tr>
+      </tbody></table>
+      <p class="small">The upper‑arm length is solved from the belt, not the other way round, so the elbow belt is a stock 170‑tooth part. Clearances: 0.30 mm on tube sockets, −0.10 mm (press) on bearing seats.</p>
+    </div>
+    <div>
+      <h3>Joint travel (from the CAD sweep)</h3>
+      <table><tbody>
+        <tr><td>J1 base yaw</td><td class="n">±170°</td><td class="small">hard stop in the housing (no slip ring)</td></tr>
+        <tr><td>J2 shoulder</td><td class="n">±115°</td><td class="small">from vertical</td></tr>
+        <tr><td>J3 elbow</td><td class="n">+60° / −180°</td><td class="small">J4 meets the tubes at +60°</td></tr>
+        <tr><td>J4 forearm roll</td><td class="n">free</td><td class="small">no mechanical stop; cables limit it (about ±180° in software)</td></tr>
+        <tr><td>J5 wrist pitch</td><td class="n">±105°</td><td class="small">tool plate meets the yoke cross‑bar</td></tr>
+        <tr><td>J6 cup roll</td><td class="n">free</td><td class="small">servo range</td></tr>
+        <tr><td>J5 +105° with J3 folded</td><td class="n">J3 ≤ +40°</td><td class="small">cup mouth down hits the shoulder</td></tr>
+      </tbody></table>
+      <h3 style="margin-top:20px">Actuator interfaces</h3>
+      <table class="stack"><thead><tr><th>Motor</th><th>Body</th><th>Output flange</th><th>Mount</th></tr></thead><tbody>
+        <tr><td><b>RS03</b> J1, J2</td><td>Ø99 × 56.6</td><td>6 × M4 + 3 × Ø4 dowel, PCD 30.36</td><td>front ears, 8 × M4, PCD 98, Ø70 spigot</td></tr>
+        <tr><td><b>RS02</b> J3</td><td>Ø78.5 × 45</td><td>6 × M4 + 3 × Ø4 dowel, PCD 24</td><td>front, 9 × M3, PCD 73, Ø43 spigot</td></tr>
+        <tr><td><b>DM4310</b> J4, J5</td><td>Ø57 × 46</td><td>6 × M3, PCD 27; dowels PCD 24.3*</td><td>back, 4 × M3, PCD 38, Ø35 spigot</td></tr>
+        <tr><td><b>STS3215</b> J6</td><td>45.2 × 24.7 × 35</td><td>horn 4 × M2, PCD 14</td><td>cradle in tool plate</td></tr>
+      </tbody></table>
+      <p class="small">* Inferred from the drawing. Check it with the coupon before printing the wrist.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:28px">Printed parts</h3>
+  <p class="small">Masses are 80% of solid volume (heavy walls plus gyroid), ±15% in practice. Total about 2.2 kg, of which about 1.9 kg is PETG‑CF.</p>
+  <table class="stack"><thead><tr><th>Part</th><th>Qty</th><th>Material</th><th>Infill</th><th>Walls</th><th>Size, mm</th><th class="n">g</th><th>Orientation</th></tr></thead><tbody id="cadRows"></tbody></table>
+  <div class="g2" style="margin-top:28px">
+    <div class="panel">
+      <h3>Print the fit coupons first</h3>
+      <p>Nine coupons of about 10 g each test every interface against the real part before you spend 120 hours on the arm:</p>
+      <ul>
+        <li><b>RS03, RS02, DM4310 output</b>: bolts and dowels go in without force</li>
+        <li><b>RS03, RS02, DM4310 mount</b>: the stator bolt pattern and spigot</li>
+        <li><b>6808 bearing seat</b>: presses in by hand; adjust <code>BRG_FIT</code></li>
+        <li><b>Tube socket</b>: snug slide on your tube; adjust <code>FIT</code></li>
+        <li><b>30T pulley</b>: the belt seats and doesn’t skip</li>
+      </ul>
+    </div>
+    <div class="panel">
+      <h3>Assembly order</h3>
+      <ol>
+        <li>Housing to plywood; hang J1 from the deck by its ears.</li>
+        <li>Cheeks to turret first, then turret onto the J1 output through the deck.</li>
+        <li>RS02 onto cheek B; drive shaft onto it, bolted from inside the bore.</li>
+        <li>Bearings into the shoulder plates; insert plate A’s J2 bolts <b>before</b> pressing its bearing; J2 onto cheek A.</li>
+        <li>Tubes, mid spacer, elbow plates, belt; tension with the idler to 3–4 mm deflection.</li>
+        <li>Elbow hub, J4, forearm flange and socket, tube, yoke, J5, tool plate, servo, cup, lip.</li>
+        <li>Swing every joint by hand, power off, through its full range.</li>
+      </ol>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="plan">
+<div class="wrap">
+  <h2>Build plan: six stages, each with a working result</h2>
+  <p>You spend money a stage at a time, and each stage proves the riskiest assumption before the next purchase.</p>
+  <div class="steps" id="steps"></div>
+  <h3 id="stage1" style="margin-top:32px">Stage 1 shopping list</h3>
+  <p>Everything for the one‑joint bench, which becomes the arm’s J3 motor, power chain and control setup. Prices are single‑unit, checked December 2026, before shipping and tax. Items marked ≈ are typical prices, not quotes.</p>
+  <p><b>Shopping with it?</b> The same list, with buy links and tick boxes that remember what you have bought, is here: <a href="https://claude.ai/artifact/23a35B1hnQxiog72Fce85a">Catcher phase 1 shopping list</a>.</p>
+  <table class="stack"><thead><tr><th>Item</th><th>Qty</th><th class="n">USD</th><th>Why, and what to check</th></tr></thead><tbody id="s1Rows"></tbody></table>
+  <h3 id="wiring" style="margin-top:32px">Stage 1 wiring</h3>
+  <figure class="draw" style="margin-top:12px;background:var(--card);color:var(--ink);overflow-x:auto"><svg viewBox="0 0 1100 520" role="img" aria-label="Stage 1 wiring: mains through a fused IEC inlet to the 48 V supply, then a 58 V 25 A fuse and the contactor to the regen clamp, whose output feeds the RobStride 02. The e-stop's NC contact feeds the contactor coil from the supply side. The PC reaches the motor over CAN through a USB isolator and a CANable, with the CAN ground tied to 0 V at the motor." style="width:100%;min-width:780px;height:auto;display:block;font:13px Inter,system-ui,sans-serif;color:inherit">
+  <defs>
+    <marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+  </defs>
+  <g font-weight="600">
+    <line x1="14" y1="30" x2="44" y2="30" stroke="#e0362b" stroke-width="3"/><text x="50" y="35" fill="currentColor">+48 V</text>
+    <line x1="110" y1="30" x2="140" y2="30" stroke="currentColor" stroke-width="3"/><text x="146" y="35" fill="currentColor">0 V</text>
+    <line x1="190" y1="30" x2="220" y2="30" stroke="#3b6bff" stroke-width="3"/><text x="226" y="35" fill="currentColor">CAN</text>
+    <line x1="280" y1="30" x2="310" y2="30" stroke="currentColor" stroke-width="2" opacity=".55"/><text x="316" y="35" fill="currentColor">mains</text>
+  </g>
+
+  <!-- power row -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="10" y="70" width="90" height="80" rx="8"/>
+    <rect x="135" y="70" width="125" height="80" rx="8"/>
+    <rect x="295" y="70" width="150" height="80" rx="8"/>
+    <rect x="480" y="70" width="80" height="80" rx="8"/>
+    <rect x="595" y="70" width="130" height="80" rx="8"/>
+    <rect x="760" y="70" width="150" height="80" rx="8"/>
+    <rect x="945" y="70" width="145" height="250" rx="10" stroke-width="2"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="55" y="105" font-weight="600">Mains</text><text x="55" y="124" font-size="12">120/230 V AC</text>
+    <text x="197" y="105" font-weight="600">IEC inlet</text><text x="197" y="124" font-size="12">switch + fuse</text>
+    <text x="370" y="100" font-weight="600">48 V supply</text><text x="370" y="119" font-size="12">LRS‑600N2‑48</text><text x="370" y="136" font-size="12">FG to earth</text>
+    <text x="520" y="100" font-weight="600">Fuse</text><text x="520" y="119" font-size="12">25 A</text><text x="520" y="136" font-size="12">58 V rated</text>
+    <text x="660" y="100" font-weight="600">Contactor</text><text x="660" y="119" font-size="12">100 A</text><text x="660" y="136" font-size="12">+A1 to supply</text>
+    <text x="835" y="100" font-weight="600">Regen clamp</text><text x="835" y="119" font-size="12">IN → OUT</text><text x="835" y="136" font-size="12">on alu plate</text>
+    <text x="1017" y="100" font-weight="600">RobStride 02</text><text x="1017" y="119" font-size="12">XT30(2+2)</text>
+    <text x="1017" y="152" font-size="12">1  +48 V</text><text x="1017" y="170" font-size="12">2  0 V</text>
+    <text x="1017" y="188" font-size="12">3  CAN_L</text><text x="1017" y="206" font-size="12">4  CAN_H</text>
+    <text x="1017" y="240" font-size="12">no terminator inside:</text><text x="1017" y="257" font-size="12">120 Ω across 3–4</text><text x="1017" y="274" font-size="12">in the lead</text>
+  </g>
+  <g stroke="currentColor" stroke-width="2" opacity=".55" fill="none"><line x1="100" y1="110" x2="135" y2="110"/><line x1="260" y1="110" x2="295" y2="110"/></g>
+  <g stroke="#e0362b" stroke-width="3" fill="none">
+    <line x1="445" y1="88" x2="480" y2="88"/><line x1="560" y1="88" x2="595" y2="88"/>
+    <line x1="725" y1="88" x2="760" y2="88"/><line x1="910" y1="88" x2="945" y2="88"/>
+  </g>
+  <g stroke="currentColor" stroke-width="3" fill="none">
+    <polyline points="370,150 370,180 835,180 835,150"/>
+    <polyline points="855,150 855,170 945,170"/>
+  </g>
+  <text x="600" y="198" font-size="12" text-anchor="middle" fill="currentColor">0 V, 14 AWG: supply → clamp IN−; clamp OUT− → motor</text>
+
+  <!-- brake resistor -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="790,150 790,228 805,228"/><polyline points="880,150 880,160 920,160 920,228 905,228"/>
+    <rect x="805" y="212" width="100" height="32" rx="6"/></g>
+  <text x="855" y="233" font-size="12" text-anchor="middle" fill="currentColor">2 Ω 50 W</text>
+
+  <!-- e-stop and coil -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="440" y="270" width="140" height="60" rx="8"/>
+    <rect x="595" y="270" width="130" height="60" rx="8"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="510" y="296" font-weight="600">E‑stop</text><text x="510" y="315" font-size="12">NC, latching</text>
+    <text x="660" y="294" font-weight="600">Coil, 48 V</text><text x="660" y="313" font-size="12">diode + 24 V zener</text>
+  </g>
+  <line x1="572" y1="88" x2="572" y2="270" stroke="#e0362b" stroke-width="1.5"/><circle cx="572" cy="88" r="3.5" fill="#e0362b"/>
+  <line x1="580" y1="300" x2="595" y2="300" stroke="#e0362b" stroke-width="1.5"/>
+  <polyline points="725,300 745,300 745,180" fill="none" stroke="currentColor" stroke-width="1.5"/>
+  <line x1="660" y1="270" x2="660" y2="152" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#wa)"/>
+  <text x="667" y="232" font-size="12" fill="currentColor">closes</text>
+
+  <!-- CAN -->
+  <g fill="none" stroke="currentColor" stroke-width="1.5">
+    <rect x="10" y="400" width="120" height="70" rx="8"/>
+    <rect x="160" y="400" width="110" height="70" rx="8"/>
+    <rect x="295" y="400" width="150" height="70" rx="8"/>
+    <rect x="640" y="400" width="200" height="56" rx="8" stroke-dasharray="5 4"/>
+  </g>
+  <g fill="currentColor" text-anchor="middle">
+    <text x="70" y="430" font-weight="600">Linux PC</text><text x="70" y="449" font-size="12">stage1_bench.py</text>
+    <text x="215" y="430" font-weight="600">USB isolator</text><text x="215" y="449" font-size="12">full speed</text>
+    <text x="370" y="427" font-weight="600">CANable 2.0</text><text x="370" y="445" font-size="12">candleLight, 1 Mbps</text><text x="370" y="461" font-size="12">120 Ω on</text>
+    <text x="740" y="424" font-weight="600">RobStride USB‑CAN</text><text x="740" y="442" font-size="12">setup only; DIP 2 ON</text>
+  </g>
+  <g stroke="currentColor" stroke-width="1.5"><line x1="130" y1="435" x2="160" y2="435"/><line x1="270" y1="435" x2="295" y2="435"/></g>
+  <g stroke="#3b6bff" stroke-width="2.5" fill="none">
+    <polyline points="445,418 540,418 540,360 1029,360 1029,320"/>
+    <polyline points="445,432 552,432 552,374 1005,374 1005,320"/>
+  </g>
+  <text x="790" y="352" font-size="12" text-anchor="middle" fill="#3b6bff">CAN_H / CAN_L, twisted together</text>
+  <polyline points="420,470 420,505 935,505 935,170" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 3"/>
+  <text x="680" y="498" font-size="12" text-anchor="middle" fill="currentColor">CAN GND → 0 V, one point near the motor</text>
+  <line x1="740" y1="400" x2="740" y2="374" stroke="#3b6bff" stroke-width="1.5" stroke-dasharray="4 3"/>
+</svg><figcaption style="color:var(--mute)">The e‑stop never carries motor current: it drops the contactor’s 122 mA coil, and the contactor breaks the 48 V line. The contactor sits <b>before</b> the regen clamp, so the brake resistor stays connected to the motor when it opens.</figcaption></figure>
+  <ul class="small" style="margin-top:12px">
+    <li><b>Reset sequence:</b> switch mains off, release the e‑stop, switch mains on. The supply’s soft start then charges the clamp’s 800 µF gently instead of across the contactor.</li>
+    <li><b>Polarity:</b> the clamp has no reverse‑polarity protection, and the contactor’s main terminals are marked: +A1 to the supply side. Wire the clamp with mains off.</li>
+    <li><b>Fuses:</b> use 58 V‑rated fuses (Littelfuse MINI 997 series; the TAC line is discontinued). Ordinary blade fuses are rated 32 V DC.</li>
+    <li><b>CAN:</b> twist CAN_H with CAN_L, put 120 Ω at both ends (the CANable’s switch, and a resistor in the motor lead), and join the CANable’s ground to 0 V at one point near the motor. The USB isolator keeps that return out of your PC.</li>
+    <li><b>Keep the supply at 48 V.</b> Its adjust pot goes to 52.8 V, but the contactor coil is rated to 52 V and the motor to 60 V.</li>
+    <li>Verify the brake still works with the contactor open: during the speed test, press the e‑stop on the ramp‑down and watch the clamp’s blue LED.</li>
+  </ul>
+
+  <h3 id="stand" style="margin-top:32px">Test stand</h3>
+  <div class="g2" style="align-items:center">
+    <figure class="draw"><img src="bench_stand.png" alt="Printed test stand clamped at the table edge: an orange upright holds the RobStride 02 by its front face, a white hub on the output clamps an aluminium flat bar, and a 2 kg weight hangs 300 mm from the axis beyond the table edge." loading="lazy"><figcaption>Two prints, about 430 g of PETG‑CF. The bar swings 36 mm beyond the table edge, so the weight clears the table through a full turn.</figcaption></figure>
+    <div>
+      <p>The stand uses the same RS02 interfaces as the arm’s cheek, so it doubles as a test of those prints. The motor’s axis sits 62 mm above the table. Clamp the base with its front face flush with the table edge, using two F‑clamps or 4 × M6.</p>
+      <ul>
+        <li><b>Motor:</b> 9 × M3 × 12 from the front of the upright</li>
+        <li><b>Hub:</b> 6 × M4 × 12 and 3 dowels into the output. Bolt it on before fitting the bar, and press the two M5 nuts into the back of the hub first.</li>
+        <li><b>Bar:</b> 25 × 3 mm aluminium, 340 mm. Drill Ø5.5 holes 30 and 55 mm from one end for 2 × M5 × 45, and a hanging hole 290 mm from that end, 300 mm from the axis, for a 2.00 kg weight. For any other weight, drill it 600 ÷ mass(kg) mm from the axis instead: 265 mm (255 mm from the bar end) for a 5 lb plate.</li>
+      </ul>
+      <p class="small">The CAD checks find no interference between the stand, hub, bar and motor, and no collision through a full 360° swing.</p>
+    </div>
+  </div>
+
+  <h3 id="procedure" style="margin-top:32px">Stage 1 test procedure</h3>
+  <p>Fourteen steps, each with a pass target. The commands belong to <code>stage1_bench.py</code>, which talks to the motor through python‑can. Every test logs to CSV, stops at a soft travel limit, 80 °C or a motor fault, and ends by damping before torque off. Add <code>--sim</code> to rehearse any test without hardware. Wear safety glasses whenever the motor is enabled.</p>
+  <table class="stack"><thead><tr><th class="n">#</th><th>Step</th><th>Command</th><th>Pass target</th></tr></thead><tbody><tr><td class="n">1</td><td><b>Print</b><br><span class="small">Fit coupons RS02_output and RS02_mount, then the stand and hub (PETG‑CF, 6 walls, 50% gyroid; stand on its base, hub flange down, about 6 h).</span></td><td>—</td><td class="small">Bolts and dowels go in by hand; the motor’s spigot slides into the stand.</td></tr><tr><td class="n">2</td><td><b>Wiring, power off</b><br><span class="small">Check polarity on every lead, earth the supply’s FG terminal, set nothing on the bench that can short the open terminals.</span></td><td>—</td><td class="small">No short between +48 V and 0 V; FG to earth.</td></tr><tr><td class="n">3</td><td><b>Power, motor unplugged</b><br><span class="small">Switch on. Press the e‑stop; release it with mains off, then switch on again (the supply’s soft start charges the clamp gently).</span></td><td>—</td><td class="small">48 V at the clamp output; 0 V within a blink of pressing the e‑stop, every time.</td></tr><tr><td class="n">4</td><td><b>Meet the motor</b><br><span class="small">Plug in the motor with the RobStride adapter (its DIP 2 on). In Motor Studio: detect it (new motors are often ID 127), update firmware, set ID 3, leave the private protocol.</span></td><td>Motor Studio</td><td class="small">Detected, blue LED blinking, no faults.</td></tr><tr><td class="n">5</td><td><b>Switch to the CANable</b><br><span class="small">Flash candleLight, bring up can0 at 1 Mbps, find and read the motor.</span></td><td><code>scan, then info --id 3</code></td><td class="small">Found at ID 3; about 48 V; mode reset; no flags.</td></tr><tr><td class="n">6</td><td><b>Zero</b><br><span class="small">Hub on, bar off. Zero, then power‑cycle the motor and read it again.</span></td><td><code>zero, then info</code></td><td class="small">mechPos still near 0 after the power cycle. If not, zero in Motor Studio.</td></tr><tr><td class="n">7</td><td><b>Feel it</b><br><span class="small">Move the hub by hand while the motor damps. Press Ctrl‑C once to stop.</span></td><td><code>damp</code></td><td class="small">Smooth, like thick oil; never pushes back.</td></tr><tr><td class="n">8</td><td><b>Tune, bar off</b><br><span class="small">Start at kp 20, kd 1. Raise kp toward 40–80 until the step just overshoots, then add kd.</span></td><td><code>step, sweep</code></td><td class="small">Target: overshoot under 10%, 1 Hz sweep error under 1–2° RMS. Note the gains.</td></tr><tr><td class="n">9</td><td><b>Speed and regen</b><br><span class="small">Bar off, regen clamp fitted.</span></td><td><code>speed --vmax 40</code></td><td class="small">Peak 39–45 rad/s; the clamp’s blue LED flashes on the ramp‑down; no faults.</td></tr><tr><td class="n">10</td><td><b>Torque cap</b><br><span class="small">Fit the bar without the weight and hold or block it.</span></td><td><code>limitcheck</code></td><td class="small">Torque stops near 6 N·m. If it climbs past 7, limit_torque doesn’t cap MIT mode: keep kp low.</td></tr><tr><td class="n">11</td><td><b>Load</b><br><span class="small">Hang the weight from its hole (5.9 N·m) with the bar level. Then a constant 3 N·m with the luggage scale at 300 mm.</span></td><td><code>hold, then torque --nm 3</code></td><td class="small">Hold reads 5.9 N·m ±10%; the scale reads about 1.02 kg ±10%.</td></tr><tr><td class="n">12</td><td><b>Loaded tracking</b><br><span class="small">Use the holding torque from the last step as gravity feed‑forward.</span></td><td><code>sweep --hz 0.5 --load-nm 5.9</code></td><td class="small">Target: under 2° RMS. At 1 Hz the 6 N·m cap saturates: 5.9 for gravity plus 3.9 to accelerate.</td></tr><tr><td class="n">13</td><td><b>Heat</b><br><span class="small">Ten minutes holding 5.9 N·m. The script stops at 80 °C.</span></td><td><code>heat --minutes 10</code></td><td class="small">Record the rise. The 6 N·m rating assumes a large heat sink; on a printed stand expect it to run warm.</td></tr><tr><td class="n">14</td><td><b>Stops</b><br><span class="small">During hold, kill the script hard (kill -9 or pull the USB), then press the e‑stop during a sweep. Stand clear of the swing.</span></td><td>—</td><td class="small">Both go limp at once: the 50 ms CAN timeout and the contactor work.</td></tr></tbody></table>
+  <p class="small" style="margin-top:10px">What stage 1 gives you: tuned gains, measured speed, a torque‑constant check, a thermal curve and a proven stop chain. Feed the numbers into the MuJoCo model before you buy the other four actuators. The targets are starting points from the data sheet, not RobStride figures.</p>
+
+  <h3 id="vision-rig" style="margin-top:40px">Stage 2 vision rig</h3>
+  <p>Two colour global‑shutter cameras on one aluminium bar, on a floor light stand 1.2 m behind the arm, so the arm’s reaction forces can’t shake them. Seven small printed parts, all under 80 mm. The tracking code runs today in a simulator, so you can rehearse the whole pipeline before the cameras arrive.</p>
+  <figure class="draw" style="margin-top:12px"><a href="v_mount.png" target="_blank"><img src="v_mount.png" alt="Rendered CAD of the stereo camera bar: a 500 mm 2020 aluminium extrusion with a printed camera cradle at each end, 450 mm apart, a central saddle and stand adapter, and the printed parts laid out separately." loading="lazy" style="width:100%;height:auto"></a><figcaption>Camera bar: 45 cm between the cameras on a 500 mm 2020 extrusion. Each cradle pivots for toe‑in; the saddle and stand adapter set the tilt.</figcaption></figure>
+  <div class="g2" style="margin-top:20px">
+    <div>
+      <h3>What changed from the first plan</h3>
+      <ul>
+        <li><b>Colour, not mono:</b> Arducam OV9782 (B0385), same board and lens as the OV9281, $10 more. In simulation the mono detector locked onto windows, hands and the thrower.</li>
+        <li><b>100 fps, not 120:</b> Arducam now lists both boards at 100 fps over USB. The simulation shows no measurable difference.</li>
+        <li><b>45 cm baseline, not 30:</b> at 30 cm the prediction error 200 ms before the catch nearly doubles, from 0.6 to 1.1 cm.</li>
+        <li><b>No hardware trigger:</b> the cameras run free, and the fit uses each frame’s own timestamp. Simulated hardware sync gained nothing.</li>
+      </ul>
+      <h3>Placement</h3>
+      <p>Cameras 1.20 m behind J1 and 1.00 m above the plywood (about 1.77 m off the floor), tilted 6° down and each turned 5° inward. The stock 2.8 mm lens sees 69° × 46°; every simulated throw stayed in view of both cameras the whole way.</p>
+    </div>
+    <div>
+      <h3>What the simulation says</h3>
+      <ul>
+        <li><b>Catch‑point error 200 ms before arrival:</b> 0.6 cm median, 1.3 cm for 9 throws in 10, and no throw over 5 cm. Arrival time is right to 2.3 ms.</li>
+        <li><b>Latency from light to motor command:</b> about 20 ms (15–30 ms), 12 ms of it camera, USB and decoding. Detection and fitting measured 5.7 ms per frame here.</li>
+        <li><b>Lighting matters most:</b> at 1 px of centroid noise, the error 350 ms out grows from 1.4 to 3.5 cm. Aim for 1,500–3,000 lux of flicker‑free light at a 1 ms exposure.</li>
+        <li>The simulated throws deliberately differ from the tracker’s model: random drag, spin, hand motion, calibration error and dropped frames.</li>
+      </ul>
+      <p class="small">Not yet checked on real cameras: the frame rate with both running, OpenCV’s timestamps, the 12 ms camera latency (an LED test is in the design notes), and centroid noise on a real ball.</p>
+    </div>
+  </div>
+  <figure class="draw" style="margin-top:16px"><a href="v_pred.png" target="_blank"><img src="v_pred.png" alt="Two charts from 60 simulated throws. Left: 3-D error of the predicted catch point falls from about 2.6 cm median 450 ms before arrival to under 1 cm by 250 ms, inside the 5 cm target. Right: arrival-time error falls from about 6.5 ms to under 1 ms." loading="lazy" style="width:100%;height:auto"></a><figcaption>Simulated tracking, 60 throws at 100 fps with a 1 ms exposure. Thin lines are single throws.</figcaption></figure>
+  <h3 style="margin-top:24px">Stage 2 shopping</h3>
+  <table class="stack"><thead><tr><th>Tier</th><th>What it buys</th><th class="n">USD</th></tr></thead><tbody>
+    <tr><td><b>Core</b></td><td>2 × Arducam B0385 ($60 each), a 500 mm 2020 extrusion, a floor light stand, USB extensions, screws, a ChArUco board printed on foam board, 12 tennis balls. The prints use about 200 g of the stage 1 spool.</td><td class="n">≈$266</td></tr>
+    <tr><td><b>Recommended</b></td><td>Core, plus a Neewer CB60B 70 W flicker‑free light on its own stand and a black backdrop behind the thrower. Skip these at first if you test in daylight.</td><td class="n">≈$517</td></tr>
+    <tr><td>With two lights</td><td>A second light and stand, for even light without shadows</td><td class="n">≈$708</td></tr>
+  </tbody></table>
+  <p class="small" style="margin-top:8px">Plug each camera straight into its own USB port on the PC, not into a hub: USB 2.0 reserves bandwidth per camera. The full list with links, the design notes, the calibration tool and the tracker are in the <code>vision/</code> folder of the CAD package.</p>
+
+  <h3 id="sim" style="margin-top:40px">Simulation: does it catch?</h3>
+  <p>A MuJoCo model of the whole arm, built from the CAD masses, the real motor torque and speed limits, the joint stops and the 2:1 elbow belt, was thrown 200 simulated balls at a time. The vision rig was modelled at 100 fps with 20 ms of latency and the noise the stage 2 simulation predicts. <b>It caught 98% of ordinary tosses</b> (4.4–8.2 m/s, thrown from about 3 m), and 99.5% with the recommended cup tilt.</p>
+  <figure class="draw" style="margin-top:12px"><a href="s_film.png" target="_blank"><img src="s_film.png" alt="Six rendered frames of a simulated catch, from 0.30 s before contact to 0.45 s after: the arm swings the cone-shaped cup into the ball's path, meets it moving away from the ball, slows down and tilts the cup mouth up with the ball inside." loading="lazy" style="width:100%;height:auto"></a><figcaption>One simulated catch. The cup is already moving away from the ball when they meet, then slows over 100 mm and tilts up.</figcaption></figure>
+  <div class="g2" style="margin-top:20px">
+    <div>
+      <h3>What decides a catch</h3>
+      <ul>
+        <li><b>The bounce, not the aim.</b> The ball passes a median 2.4 mm from the planned catch point. Almost every miss is the ball bouncing back out of the cup.</li>
+        <li><b>The cup must give way.</b> A cup that waits still catches nothing. Meeting the ball at 0.4× its speed and slowing over 100 mm works best; a longer, gentler 150 mm slow‑down drops to 86%.</li>
+        <li><b>The foam liner is the biggest unknown.</b> At a bounce coefficient of 0.5 the arm catches 97%; at 0.7 it catches 39%. Drop‑test the liner before trusting any of these numbers.</li>
+        <li><b>Vision is not the limit.</b> Up to 80 ms of latency or 15 mm of noise, the catch rate stays at 96–99%.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Motor margins</h3>
+      <ul>
+        <li><b>Tosses:</b> at the 95th percentile no motor uses more than 58% of its peak torque, a margin of at least 1.7×. RMS torque stays under every motor’s rating.</li>
+        <li><b>Fast, flat throws (5–9 m/s):</b> 76% caught, 92% with the cup tilt. Above about 7.5 m/s the shoulder motor (J2) hits its 60 N·m peak first, then the base (J1). Upgrade J2 first if you want faster throws.</li>
+        <li><b>The elbow RS02</b> is closer to its speed limit (about half of no‑load speed) than to its torque limit.</li>
+        <li><b>Throwing back:</b> a 3 m return needs 5.8 m/s at 36°, using 81–85% of J1 and J2 peak torque. The longest clean throw was 7.1 m/s, about 4.8 m. It works as a sidearm throw; the wind‑up and release poses in the 3D view above are illustrations, and can’t lob.</li>
+      </ul>
+    </div>
+  </div>
+  <div style="display:grid;gap:16px;margin-top:16px">
+  <figure class="draw"><a href="s_out.png" target="_blank"><img src="s_out.png" style="width:100%;max-width:900px;height:auto;display:block;margin:auto" alt="Left: catch rate on fast throws falls from 94% at 5–6 m/s to 62% at 8–9 m/s. Right: 95th-percentile motor use on tosses, with J2 highest at about 58% of peak torque and every joint below 60%." loading="lazy"></a><figcaption>Catch rate against throw speed on the fast set, and how hard each motor works on ordinary tosses.</figcaption></figure>
+  <figure class="draw"><a href="s_sens.png" target="_blank"><img src="s_sens.png" style="width:100%;height:auto" alt="Five small charts of catch rate: flat against vision latency and position noise; 0% with a still cup rising to 97% at 0.4 times ball speed; best at 100 mm of cushion travel; falling from 97% to 39% as cup restitution rises from 0.5 to 0.7." loading="lazy"></a><figcaption>What the catch rate is sensitive to. Latency and noise barely matter; cup speed and cup bounciness matter a lot.</figcaption></figure>
+  </div>
+  <p class="small" style="margin-top:8px">What a simulation can’t tell you: how a real foam‑lined cup bounces, belt stretch at the elbow, flex in the printed parts, real CAN timing (about 65% bus load at 500 Hz) and ball spin. The model, scripts and full write‑up are in the <code>sim/</code> folder of the CAD package.</p>
+
+  <h3 id="stage3" style="margin-top:40px">Stage 3: the catcher core</h3>
+  <p>Stage 3 is the first time the whole arm stands up and catches. The plan used to fix the cup to the forearm and leave the wrist for later. A 3‑axis simulation of that build, run for this stage, says it isn’t good enough. Three axes can put the cup anywhere, but they can’t tip its mouth to face the ball, so most balls glance off the rim. Buying one wrist motor now, J5 (pitch), fixes most of that. J4 and J6 stay printed stand‑ins until stage 4, so nothing gets reprinted later.</p>
+  <figure class="draw" style="margin-top:12px"><a href="s3_sim.png" target="_blank"><img src="s3_sim.png" style="width:100%;max-width:900px;height:auto;display:block;margin:auto" alt="Left: with the cup fixed to the forearm, the best catch rate rises from 3% at 0 degrees to 54% of tosses at 75 degrees mouth-up, then falls to 43% at 90; fast throws peak at 25%. Right: bars for three builds. Fixed cup at its best angle, 54% of tosses and 25% of fast throws. Adding J5 wrist pitch, 76% and 57%. The full six-axis arm, 99.5% and 92%." loading="lazy"></a><figcaption>Stage 3 options in the MuJoCo model: 100 throws per fixed‑cup point, 200 for the J5 build. The fixed‑cup curve is the best cup speed at each angle. The simulation still carries the J4 and J6 motors’ mass, so its torque figures are on the safe side.</figcaption></figure>
+  <ul style="margin-top:12px">
+    <li><b>The fixed cup peaks at 75° mouth‑up:</b> 54% of tosses and 25% of fast throws. Nearly every miss is a bounce off the rim.</li>
+    <li><b>J5 adds 22 points on tosses and 32 on fast throws</b> (76% and 57%), for about $150. With the cup tilting toward the ball, J2 peaks at 73% of its torque on tosses, against 100% with the fixed cup.</li>
+    <li><b>J4 and J6 add the last 24 points</b> (99.5% in the full model). J6 spins the cup about its own axis; the cup is round, so J6 only matters for the release latch.</li>
+  </ul>
+
+  <h4 style="margin-top:24px">Stage 3 shopping list</h4>
+  <p>What stage 3 adds to the stage 1 bench, which already gave you the RS02 (J3), power chain, e‑stop and one CANable. Prices are single‑unit, checked December 2026, before shipping and tax. The same list with buy links and tick boxes is in the <a href="https://claude.ai/artifact/23a35B1hnQxiog72Fce85a#stage3">shopping checklist</a>, on its Stage 3 tab.</p>
+  <table class="stack"><thead><tr><th>Item</th><th>Qty</th><th class="n">USD</th><th>Why, and what to check</th></tr></thead><tbody id="s3Rows"></tbody></table>
+  <p class="small" style="margin-top:8px">Not needed yet: the second DM4310 (J4), the STS3215 servo (J6), the latch and the net. A tennis ball can’t hurt anyone; the arm can, so mark a 1 m circle around the base and stay outside it while the motors are enabled.</p>
+
+  <h4 style="margin-top:24px">The stand‑in parts</h4>
+  <p>Three new printed parts from <code>cad/stage3_parts.py</code>; STL and STEP are in <code>cad/out/stage3/</code>. Each was checked against the parts it bolts to: zero overlap, and the J4 blank’s pins seat in the forearm flange’s dowel holes.</p>
+  <figure class="draw" style="margin-top:8px"><a href="s3_parts.png" target="_blank"><img src="s3_parts.png" style="width:100%;height:auto" alt="Three renders. The J4 blank, an orange cylinder 57 mm across and 46 mm long, between the grey elbow-hub pad and forearm flange, with nut slots in its side. The fixed tool plate, orange, bolted to the blue J5 motor with the grey cup moved forward. The base drilling template, an orange 172 mm disc with six pilot holes, six viewing windows, a centre hole and a notch." loading="lazy"></a><figcaption>Orange: the new parts. Grey: the parts they bolt to, pulled apart. Blue: the J5 motor stand‑in.</figcaption></figure>
+  <table class="stack" style="margin-top:12px"><thead><tr><th>Part</th><th>Replaces</th><th>Print</th><th>Hardware</th></tr></thead><tbody>
+    <tr><td><b>J4 blank</b><br><span class="small">≈140 g</span></td><td class="small">The J4 DM4310 between the elbow hub and the forearm flange. Same 46 mm length and both bolt patterns, so the forearm is in its final place.</td><td class="small">PETG‑CF, 100% infill, standing on its back face, pins up. No supports.</td><td class="small">10 × M3 × 16 and 10 × M3 nuts. Slide each nut into its side slot and hold it with a small hex key while you tighten. Three printed pins replace the dowels.</td></tr>
+    <tr><td><b>Fixed tool plate</b><br><span class="small">≈50 g</span></td><td class="small">The tool plate and the J6 servo. The servo pocket is printed solid and a boss sits where the horn was, so the cup bolts on in the same place.</td><td class="small">PETG‑CF, 20% gyroid, J5 flange face down, tree supports.</td><td class="small">The J5 output bolts, as for the real plate. 4 × M2 × 10 self‑tap into the boss for the cup.</td></tr>
+    <tr><td><b>Base drilling template</b><br><span class="small">≈55 g</span></td><td class="small">Measuring. A 2 mm disc with the six M6 holes on their 150 mm circle.</td><td class="small">PETG, flat.</td><td class="small">None. Draw the board’s diagonals, put the centre hole on the crossing, point the notch at the front edge, and drill 3 mm pilots through it.</td></tr>
+  </tbody></table>
+
+  <h4 style="margin-top:24px">Assembly order</h4>
+  <ol>
+    <li><b>Coupons first.</b> Print the RS03 output and mount coupons and bolt them to a motor you received. Seeed’s RS03 datasheet drawing shows a different bolt pattern from RobStride’s own CAD, which these parts follow, so check before printing the base housing, turret and cheek A. Then the DM4310, 6808 bearing, tube‑socket and 30T pulley coupons.</li>
+    <li><b>Print the arm:</b> base housing, turret, cheeks A and B, shoulder plates A and B, drive shaft, elbow plates A and B, elbow hub, mid spacer, idler roller, J4 blank, forearm flange, forearm socket, wrist yoke, fixed tool plate, cup and lip ring, about 2.1 kg in all. Use 100% infill for the drive shaft, forearm flange and J4 blank.</li>
+    <li><b>Base board.</b> Cut the plywood to 450 mm square. Drill through the template, open the six holes from below to your T‑nuts’ barrel size (usually 8 mm) and hammer the T‑nuts in from below. Bolt the base housing down with 6 × M6 × 30. Clamp the board to a heavy bench.</li>
+    <li><b>J1 and turret.</b> Hang J1 from the deck with 8 × M4 × 12 into its ears and route its cable out of the side slot. Bolt both cheeks to the turret (M5 × 25, nuts in the feet) <i>before</i> the turret goes on J1. Then bolt the turret to the J1 output with 6 × M4 × 22 and 3 dowels.</li>
+    <li><b>J3 side.</b> Bolt the RS02 to cheek B with 9 × M3 × 12 from the inside. Bolt the drive shaft to its output from inside the hollow shaft (6 × M4 × 12, 3 dowels, the long ball‑end key).</li>
+    <li><b>Shoulder.</b> Press the 6808s into both shoulder plates. Slide plate B over the shaft journal and plate A over the shaft tip. Put plate A’s bolts through to the J2 output <i>before</i> pressing its bearing, which covers their heads. Bolt the RS03 (J2) to cheek A.</li>
+    <li><b>Upper arm and belt.</b> Clamp the two 162 mm tubes, the mid spacer, then the elbow plates with their bearings. Fit the belt and set the idler so it deflects 3–4 mm under firm thumb pressure mid‑span.</li>
+    <li><b>Forearm.</b> Elbow hub into the elbow plates, J4 blank onto the hub pad, forearm flange onto the blank, then socket, 90 mm tube, wrist yoke, the J5 motor, fixed tool plate, cup and lip ring.</li>
+    <li><b>Hand check, power off.</b> Swing every joint through its full range. Nothing should rub, and the J5 lead should never be pulled tight.</li>
+  </ol>
+
+  <h4 style="margin-top:24px">Wiring changes</h4>
+  <ul>
+    <li><b>Two CAN buses at 1 Mbps.</b> Bus A: CANable A → J1 (ID 1) → J2 (ID 2) → J3 (ID 3). Bus B: CANable B → J5 (CAN ID 5, master ID 0x15). Each CANable sits behind its own USB isolator. With power off, measure 60 Ω between CAN_H and CAN_L on each bus: that means it’s terminated at both ends. 120 Ω means one terminator is missing; 40 Ω means there’s one too many.</li>
+    <li><b>Power.</b> PSU → 25 A main fuse → contactor → regen clamp → distribution block → one fused drop per motor: 15 A for each RS03, 10 A for the RS02 and the DM4310.</li>
+    <li><b>Strain relief.</b> Sleeve the J5 lead and tie it to the tubes. Leave a loop at J1 for ±170° of base turn and one at the shoulder.</li>
+  </ul>
+
+  <h4 style="margin-top:24px">Bring‑up tests</h4>
+  <p>Twelve steps, in order, each with a pass target. Steps 2 and 3 reuse the stage 1 bench; the rest happen on the arm. Wear safety glasses; a second person holds the e‑stop from step 7 on.</p>
+  <table class="stack"><thead><tr><th class="n">#</th><th>Step</th><th>Pass target</th></tr></thead><tbody>
+    <tr><td class="n">1</td><td><b>RS03 coupons</b><br><span class="small">Output and mount coupons on each new RS03.</span></td><td class="small">Bolts and dowels go in by hand. If not, stop: the RS03 interface in the CAD needs changing before the big prints.</td></tr>
+    <tr><td class="n">2</td><td><b>IDs and firmware</b><br><span class="small">RS03s in Motor Studio: ID 1 and 2, latest firmware. DM4310 through its serial port and Damiao’s assistant: CAN ID 5, master ID 0x15, MIT mode, 1 Mbps.</span></td><td class="small">Bus A finds IDs 1, 2 and 3; bus B finds 5. No fault flags.</td></tr>
+    <tr><td class="n">3</td><td><b>Each new motor on the stand</b><br><span class="small">Stage 1 steps 6–9 (zero, damp, step, speed) with the bar off.</span></td><td class="small">The same behaviour as the RS02. Note each motor’s gains.</td></tr>
+    <tr><td class="n">4</td><td><b>Read only</b><br><span class="small">Arm built, motors powered but not enabled. Stream all four positions and move each joint by hand. J3’s motor turns q2 + 2·q3, so the elbow angle is (J3 reading − q2) ÷ 2.</span></td><td class="small">Every joint moves the right way and agrees with a phone inclinometer within 2°.</td></tr>
+    <tr><td class="n">5</td><td><b>Zero</b><br><span class="small">Upper arm vertical, forearm level, cup pointing straight along the forearm, base facing the thrower. Zero each motor, power‑cycle, read again. Then power up with the elbow folded 90°.</span></td><td class="small">Within 1° after the power cycle. If J3 reads a whole motor turn out after the folded start, its encoder only counts one turn: always power up from the same parked pose.</td></tr>
+    <tr><td class="n">6</td><td><b>Soft limits</b><br><span class="small">Software limits 5° inside the hard ones: J2 ±110°, J3 +55° to −175°, J5 ±100°, and J3 at most +35° while J5 is past +85°. Jog each joint into them at low gain.</span></td><td class="small">Stops at the limit every time.</td></tr>
+    <tr><td class="n">7</td><td><b>Stops</b><br><span class="small">Hold a pose, then pull the USB, then press the e‑stop.</span></td><td class="small">All four go limp at once, both times. The arm folds onto its stops slowly, not with a crash; if it crashes, add damping on timeout.</td></tr>
+    <tr><td class="n">8</td><td><b>Gravity compensation</b><br><span class="small">Kp 0, small Kd, the model’s gravity torque fed forward.</span></td><td class="small">The arm floats and drifts slowly in any pose. If it sags, weigh the parts and correct the model’s masses.</td></tr>
+    <tr><td class="n">9</td><td><b>Dry runs</b><br><span class="small">Replay catch trajectories from the simulation, no ball, at 25%, 50% and 100% speed.</span></td><td class="small">Under 2° tracking error when the cup arrives; under 80% of peak torque; no motor over 60 °C after 20 runs.</td></tr>
+    <tr><td class="n">10</td><td><b>Liner drop test</b><br><span class="small">Drop a tennis ball 1 m into the cup and film it with a phone’s slow‑motion mode. Try each foam.</span></td><td class="small">Rebound under 25 cm (restitution 0.5 or less). At 50 cm (0.7) the simulated catch rate falls to 39%.</td></tr>
+    <tr><td class="n">11</td><td><b>Vision hand‑off</b><br><span class="small">Hang a ball on a string and send the cup to it. Then toss balls with the motors disabled and log predicted against actual catch points.</span></td><td class="small">The cup reaches a hanging ball within 2 cm; predictions land within 5 cm with 250 ms to go.</td></tr>
+    <tr><td class="n">12</td><td><b>First catches</b><br><span class="small">Thrower 2 m away, gentle underarm tosses into a 30 cm window, then 3 m. Log every attempt.</span></td><td class="small">50% over 50 tosses, then 75%, which is what the simulation predicts.</td></tr>
+  </tbody></table>
+
+</div>
+</section>
+
+<section class="band pale" id="risks">
+<div class="wrap g2">
+  <div>
+    <h2>Risks, and what to do about them</h2>
+    <ul id="riskList"></ul>
+  </div>
+  <div class="panel" style="border-color:#d8261c">
+    <h3 style="color:#d8261c">Safety is not optional at these speeds</h3>
+    <p>A 1 kg cup assembly moving at 5 m/s hits like a thrown brick. Treat the arm like a power tool.</p>
+    <ul style="margin:0">
+      <li>Net or polycarbonate cage, with an interlocked door wired into the e‑stop chain</li>
+      <li>Torque limits set in each motor's firmware, not just in your code</li>
+      <li>Soft joint limits plus printed hard stops with TPU bumpers on J1–J3</li>
+      <li>Stand at least 1 m beyond full reach and wear eye protection during throws</li>
+      <li>Test every new motion slowly first; scale speed up only after it's right in simulation</li>
+    </ul>
+  </div>
+</div>
+</section>
+
+<section class="band" id="videos">
+<div class="wrap">
+  <h2>What your three videos teach</h2>
+  <div class="vid">
+    <div class="panel">
+      <h3><a href="https://www.youtube.com/watch?v=EXDZLiHUs_E">myArm 300 Pi</a></h3>
+      <p class="small">How To Electronics · Elephant Robotics, 7 axes</p>
+      <p style="margin:0">About $1,499 for 300 mm reach and roughly 200 g payload, driven by a Raspberry Pi 4B. It shows how dexterous 7 axes can be. Catcher costs about the same, with more than twice the reach, far more payload, and the speed to throw. You give up the 7th axis and the polish of a commercial product.</p>
+    </div>
+    <div class="panel">
+      <h3><a href="https://www.youtube.com/watch?v=_5KeGOTaCFo">3D printed tracked rover with robot arm</a></h3>
+      <p class="small">Emre Kalem · 6‑DOF arm on a tracked chassis, files on MakerWorld</p>
+      <p style="margin:0">This is the proof that mobility is very achievable with a hobby printer. It is also why mobility makes a better stage 6 than the headline: it's well trodden. A Catcher on wheels that drives to where the ball will land is the ultimate stretch goal.</p>
+    </div>
+    <div class="panel">
+      <h3><a href="https://www.youtube.com/watch?v=59JTCvpG_Ec">This $150 robot arm…</a></h3>
+      <p class="small">Nikodem Bartnik · an SO‑101 (LeRobot) arm</p>
+      <p style="margin:0">Excellent for AI imitation learning, but its 1:345 servos reach about 270°/s, roughly a quarter of what a throw needs. Optional: build one ($120–150) as a <b>teleoperation leader</b> for Catcher and teach it moves by hand.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer class="band pale" id="sources">
+<div class="wrap">
+  <h2 style="color:var(--ink)">Sources</h2>
+  <p>Specs and prices were checked in December 2026 through web search, and several vendor pages couldn't be opened directly. Torque, inertia and timing numbers are first‑order engineering estimates. Validate them in MuJoCo with your final CAD masses before buying the full set of actuators.</p>
+  <ul id="srcList"></ul>
+</div>
+</footer>
+
+<script>
+{
+const PARTS = [
+  {id:'plate',link:0,n:'Base plate',c:'#c9a46b',f:{plywood:[0,0,-150]},m:'18 mm plywood, 450 × 450',cost:40,s:'Clamped to the bench with about 10 kg of steel ballast. Reaction torque from a fast swing will walk a light base across the table. The housing flange bolts through it with 6 × M6.'},
+  {id:'housing',link:0,n:'Base housing',c:'#ff6a1a',f:{base_housing:[0,0,-90]},m:'PETG‑CF, 293 g, Ø168 × 70',cost:9,s:'Prints whole on the A1 (Ø168 flange). Its 8 mm top deck carries J1, which hangs from the deck by its front mounting ears: 8 × M4 on a 98 mm circle, with the Ø70 spigot centring it. A cable exit and hard stops keep J1 within ±170° (no slip ring).'},
+  {id:'j1',link:0,n:'J1 base yaw: RobStride 03',c:'#1b1d22',f:{J1_RS03:[0,0,-5]},m:'Integrated actuator, 880 g',cost:225,s:'60 Nm peak, 20 rad/s, Ø99 × 56.6 mm. There is no separate turntable bearing: the turret bolts straight to the RS03 output (6 × M4 + 3 dowels on a 30.36 mm circle) and its crossed output bearing takes the tipping moment. The model needs about 20 Nm to swing the arm 1 rad in 0.3 s.'},
+  {id:'turret',link:1,n:'Turret',c:'#ff6a1a',f:{turret:[0,0,0]},m:'PETG‑CF, 269 g, 158 × 152 × 14',cost:8,s:'The 14 mm disc on the J1 output. The two shoulder cheeks bolt to it with 4 × M5 each through captive nuts. Print top face down; no supports.'},
+  {id:'cheeks',link:1,n:'Shoulder cheeks',c:'#f2f2ee',f:{cheek_A_J2:[0,45,0],cheek_B_J3:[0,-45,0]},m:'PETG‑CF, 130 g + 161 g',cost:9,s:'Two 12 mm uprights 76 mm apart that carry the shoulder axis 147 mm above the table. Each motor hangs outboard on its cheek by its front ears, so the bolt heads stay reachable. Print standing on the foot with a 3 mm brim.'},
+  {id:'j2',link:1,n:'J2 shoulder: RobStride 03',c:'#1b1d22',f:{J2_RS03:[0,130,0]},m:'Integrated actuator, 880 g',cost:225,s:'60 Nm peak against about 31 Nm needed. It bolts to cheek A; its output drives shoulder plate A through a boss that passes through the cheek. Holding the arm horizontal takes about 9 Nm, well under its 20 Nm rating.'},
+  {id:'j3',link:1,n:'J3 elbow drive: RobStride 02',c:'#1b1d22',f:{J3_RS02:[0,-130,0]},m:'Integrated actuator, 380 g',cost:145,s:'17 Nm and 43 rad/s, mounted on cheek B at the shoulder rather than at the elbow (9 × M3 on a 73 mm circle). It turns the hollow 30‑tooth drive shaft; through the 2:1 belt that gives about 34 Nm and 21 rad/s at the elbow.'},
+  {id:'splates',link:2,n:'Shoulder plates + 6808 bearings',c:'#ff6a1a',f:{shoulder_plate_A:[0,30,0],shoulder_plate_B:[0,-30,0],brg_shoulder_A:[0,12,0],brg_shoulder_B:[0,-12,0]},m:'PETG‑CF 167 g + 122 g, 2 × 6808',cost:16,s:'The root of the upper arm. Plate A is driven by J2; plate B turns on a 6808 bearing (40 × 52 × 7) on the drive shaft. Each has a 42 mm clamp socket for one carbon tube, 60 mm apart.'},
+  {id:'shaft',link:2,n:'Drive shaft, 30T',c:'#f2f2ee',f:{drive_shaft_30T:[0,0,0]},m:'PETG‑CF 100%, 54 g',cost:2,s:'Hollow 40/32 mm shaft with a printed HTD‑5M 30‑tooth pulley (47.75 mm pitch diameter, 28 mm wide). The J3 flange bolts go in from inside the bore. It journals in 6808 bearings in both plates.'},
+  {id:'tubes',link:2,n:'Upper‑arm tubes',c:'#2b2e35',f:{tube_upper_A:[0,30,45],tube_upper_B:[0,-30,45]},m:'25 × 21 mm carbon, 162 mm × 2',cost:20,s:'The shoulder‑to‑elbow distance is 311.6 mm, solved so the belt is a stock 850‑5M size. Each tube is pinched in 42 mm split sockets with 2 × M4 at each end.'},
+  {id:'spacer',link:2,n:'Mid spacer and idler',c:'#f2f2ee',f:{mid_spacer:[-70,0,45],idler_roller:[-110,0,45]},m:'PETG‑CF 39 g, PETG 9 g',cost:2,s:'Ties the two tubes together halfway up and carries the belt idler on an M10 axle in a ±5 mm slot, which is how the belt is tensioned.'},
+  {id:'belt',link:2,n:'HTD 850‑5M‑25 belt',c:'#111214',f:{belt:[0,0,45]},m:'Bought, fibreglass or steel cord',cost:18,s:'170 teeth, 25 mm wide, 2:1 from the 30T shaft to the 60T elbow pulley. Shown as its pitch line. Use a fibreglass‑ or steel‑cord belt; a stretchy belt adds compliance exactly where a catch needs stiffness.'},
+  {id:'eplates',link:2,n:'Elbow plates + 6808 bearings',c:'#ff6a1a',f:{elbow_plate_A:[0,30,90],elbow_plate_B:[0,-30,90],brg_elbow_A:[0,12,90],brg_elbow_B:[0,-12,90]},m:'PETG‑CF 93 g × 2, 2 × 6808',cost:12,s:'Clamp the top of the tubes and carry the elbow axis 458.6 mm above the table in two 6808 bearings.'},
+  {id:'ehub',link:3,n:'Elbow hub, 60T',c:'#f2f2ee',f:{elbow_hub_60T:[0,0,0]},m:'PETG‑CF 60%, 304 g',cost:9,s:'A printed 60‑tooth pulley (95.49 mm pitch diameter) with webs out to the pad that carries J4. The elbow folds +60° until J4 meets the tubes, and −180° the other way.'},
+  {id:'j4',link:3,n:'J4 forearm roll: Damiao DM‑J4310‑2EC',c:'#1b1d22',f:{J4_DM4310:[45,0,0]},m:'Integrated actuator, 300 g',cost:125,s:'48 V variant, 7–12.5 Nm peak, Ø57 × 46 mm. It mounts by its back face (4 × M3 on a 38 mm circle) to the hub pad and rolls the whole forearm so the cup can face the ball.'},
+  {id:'fflange',link:4,n:'Forearm flange and socket',c:'#ff6a1a',f:{forearm_flange:[0,0,0],forearm_socket:[25,0,0]},m:'PETG‑CF 14 g + 35 g',cost:2,s:'A 6 mm flange on the J4 output (6 × M3 + dowels) joined to the tube socket with 4 × M4 on a 47 mm circle into nut traps. Splitting them is what lets you reach the J4 output bolts.'},
+  {id:'ftube',link:4,n:'Forearm tube',c:'#2b2e35',f:{tube_forearm:[75,0,0]},m:'25 × 21 mm carbon, 90 mm',cost:5,s:'Elbow axis to wrist axis is 260 mm. The CAN and 48 V lines run inside the tube to J5.'},
+  {id:'yoke',link:4,n:'Wrist yoke',c:'#f2f2ee',f:{wrist_yoke:[130,0,0]},m:'PETG‑CF, 78 g',cost:3,s:'Clamps the forearm tube and holds J5 on one arm by its back face, with its axis across the forearm.'},
+  {id:'j5',link:4,n:'J5 wrist pitch: DM‑J4310‑2EC',c:'#1b1d22',f:{J5_DM4310:[130,90,0]},m:'Integrated actuator, 300 g',cost:125,s:'Tilts the cup toward the incoming ball and gives the final flick in a throw. It needs only 2–5 Nm.'},
+  {id:'tool',link:5,n:'Tool plate',c:'#ff6a1a',f:{tool_plate:[0,0,0]},m:'PETG‑CF, 46 g',cost:2,s:'Bolts to the J5 output and cradles the J6 servo on the forearm line.'},
+  {id:'j6',link:5,n:'J6 tool roll: Feetech STS3215',c:'#1b1d22',f:{J6_STS3215:[40,0,0]},m:'Serial‑bus servo, 60 g',cost:30,s:'A 12 V, 30 kg·cm servo (shown as its body block). A cup barely needs roll, so it saves about 250 g at the wrist compared with a third Damiao. The cup bolts to its horn with 4 × M2 on a 14 mm circle.'},
+  {id:'cup',link:6,n:'Catching cup, 130 mm',c:'#ff6a1a',f:{cup:[0,0,0]},m:'PETG 99 g + EVA foam liner',cost:5,s:'A cone with a 130 mm mouth, 60 mm base and 75 mm depth, centred on the roll axis. It tolerates about ±3–4 cm of prediction error. Print mouth down; the base bridges 54 mm. Its centre is 692 mm from the J1 axis at full reach.'},
+  {id:'lip',link:6,n:'TPU lip ring',c:'#2f7de1',f:{lip_ring:[50,0,0]},m:'TPU 95A, 34 g',cost:2,s:'A soft rim, cut to the cup cone, that stops the ball bouncing back out — the trick Disney Research used on its humanoid catcher.'},
+];
+const CADP=[["base_housing", 1, "PETG-CF", "35% gyroid", 6, "168×168×70", 293, "deck face down; tree supports under the flange ring"], ["turret", 1, "PETG-CF", "45% gyroid", 6, "158×152×28", 269, "top face down; no supports"], ["cheek_A_J2", 1, "PETG-CF", "45% gyroid", 6, "123×48×123.5", 130, "standing on its foot; 3 mm brim; no supports"], ["cheek_B_J3", 1, "PETG-CF", "45% gyroid", 6, "123×48×123.5", 161, "standing on its foot; 3 mm brim; no supports"], ["shoulder_plate_A", 1, "PETG-CF", "50% gyroid", 6, "96×35.3×157.5", 167, "outer (boss) face down; tree supports"], ["shoulder_plate_B", 1, "PETG-CF", "50% gyroid", 6, "96×35.3×157.5", 122, "outer face down; tree supports"], ["drive_shaft_30T", 1, "PETG-CF", "100%", 4, "52.6×76×52.6", 54, "flange down, axis vertical; tree supports under the lower pulley flange"], ["elbow_plate_A", 1, "PETG-CF", "50% gyroid", 6, "82×35.3×160", 93, "outer face down; tree supports"], ["elbow_plate_B", 1, "PETG-CF", "50% gyroid", 6, "82×35.3×160", 93, "outer face down; tree supports"], ["elbow_hub_60T", 1, "PETG-CF", "60% gyroid", 6, "121.3×74×100.3", 304, "pulley axis vertical; tree supports under the J4 pad"], ["mid_spacer", 1, "PETG-CF", "45% gyroid", 5, "32×97.3×36", 39, "tube bores vertical; no supports"], ["idler_roller", 1, "PETG", "100%", 4, "28×26×28", 9, "flat"], ["forearm_flange", 1, "PETG-CF", "100%", 5, "6×58×58", 14, "flat, nut-trap face up"], ["forearm_socket", 1, "PETG-CF", "50% gyroid", 6, "48×58×58", 35, "flange down; no supports"], ["wrist_yoke", 1, "PETG-CF", "50% gyroid", 6, "111×77×65", 78, "J5 arm outer face down; tree supports"], ["tool_plate", 1, "PETG-CF", "50% gyroid", 6, "91×37.9×53.2", 46, "J5 flange face down; tree supports under the cradle"], ["cup", 1, "PETG", "20% gyroid", 4, "75×130×130", 99, "mouth down; no supports (the base bridges 54 mm)"], ["lip_ring", 1, "TPU 95A", "30%", 3, "13×136×136", 34, "flat"], ["camera_clamp", 2, "PETG", "30%", 4, "44×70×26", 58, "plate down; supports in the bar channel"]];
+document.getElementById('cadRows').innerHTML=CADP.map(r=>`<tr><td><b>${r[0].replace(/_/g,' ')}</b></td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td class="n">${r[6]}</td><td class="small">${r[7]}</td></tr>`).join('');
+const pl = document.getElementById('plist'), info = document.getElementById('info');
+pl.innerHTML = PARTS.map((p,i)=>`<button data-i="${i}"><i style="background:${p.c}"></i>${p.n}</button>`).join('');
+function show(i){
+  if(i<0){info.innerHTML='<span class="tag">Exploded view</span><h3>Click any part</h3><p class="small">Drag to orbit, scroll or pinch to zoom.</p>';return;}
+  const p=PARTS[i];
+  info.innerHTML=`<span class="tag">${p.m}</span><h3>${p.n}</h3><p style="font-size:15px">${p.s}</p><div class="cost">$${p.cost}</div>`;
+}
+
+// bars
+const bars=(el,rows,max,fmt)=>{document.getElementById(el).innerHTML=rows.map(r=>`<div class="bar ${r.k||''}"><span>${r.l}</span><div class="t"><i style="width:${Math.max(1.5,r.v/max*100)}%"></i></div><b>${fmt(r.v)}</b></div>`).join('');};
+bars('speedBars',[
+  {l:'Thor, Arctos, Faze4 (steppers)',v:180},
+  {l:'SO‑101 servos, no load',v:270},
+  {l:'PAROL6, AR4 (best case)',v:300},
+  {l:'Catching needs, loaded',v:460,k:'need'},
+  {l:'3 m throw needs, 0.4 m lever',v:770,k:'need'},
+  {l:'Catcher J2, Robstride 03',v:1146,k:'us'},
+  {l:'Catcher J3 via 2:1 belt',v:1230,k:'us'},
+],1250,v=>v+'°/s');
+bars('predBars',[
+  {l:'350 ms left',v:1.4,k:'us'},{l:'250 ms left',v:0.8,k:'us'},{l:'200 ms left',v:0.6,k:'us'},{l:'100 ms left',v:0.4,k:'us'},
+  {l:'350 ms, dim light (1 px noise)',v:3.5},
+],4,v=>v+' cm');
+
+const JOINTS=[
+  ['J1 base yaw','Robstride 03','60 Nm','≈20 Nm','20 rad/s','$225'],
+  ['J2 shoulder','Robstride 03','60 Nm','≈31 Nm','20 rad/s','$225'],
+  ['J3 elbow','Robstride 02 + 2:1 belt','≈34 Nm','≈8–15 Nm','≈21 rad/s','$145'],
+  ['J4 forearm roll','Damiao DM‑J4310‑2EC 48 V','7–12.5 Nm','2–5 Nm','21 rad/s','$125'],
+  ['J5 wrist pitch','Damiao DM‑J4310‑2EC 48 V','7–12.5 Nm','2–5 Nm','21 rad/s','$125'],
+  ['J6 tool roll','Feetech STS3215 servo','2.9 Nm','<1 Nm','4.7 rad/s','$30'],
+];
+document.getElementById('jointRows').innerHTML=JOINTS.map(r=>`<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="n">${r[2]}</td><td class="n">${r[3]}</td><td class="n">${r[4]}</td><td class="n">${r[5]}</td></tr>`).join('');
+
+const BOM=[
+  ['Actuators','Robstride 03 (J1, J2)',2,450],['Actuators','Robstride 02 (J3)',1,145],['Actuators','Damiao DM‑J4310‑2EC 48 V (J4, J5)',2,300],['Actuators','Feetech STS3215 + bus adapter (J6)',1,30],
+  ['Power & control','Mean Well LRS‑600N2‑48 supply, fused IEC inlet',1,110],['Power & control','ODrive Regen Clamp with 2 Ω 50 W resistor',1,89],['Power & control','E‑stop, DC contactor, fuses, XT30/XT60, wire',1,200],['Power & control','CANable 2.0 USB‑CAN adapters',2,60],['Power & control','RobStride USB‑CAN debug adapter (setup tool)',1,15],['Power & control','12 V / 5 V logic supply',1,15],
+  ['Vision','Arducam OV9782 (B0385) colour global‑shutter USB cameras',2,120],['Vision','2020 extrusion bar, floor light stand, USB extensions, hardware',1,98],['Vision','ChArUco calibration board on foam board',1,26],['Vision','Tennis balls, 12',1,22],
+  ['Mechanical','25 × 21 mm carbon tube, 1 m',1,30],['Mechanical','Bearings: 6808 ×4, 6800 ×2',1,50],['Mechanical','HTD 850‑5M‑25 belt (pulleys are printed), idler hardware',1,30],['Mechanical','Fasteners M2–M10, nuts, Ø4 dowels',1,55],['Mechanical','Plywood base and ballast',1,40],
+  ['Filament','PETG‑CF 1 kg',3,90],['Filament','PETG 1 kg',1,17],['Filament','TPU 95A 0.5 kg',1,15],['Filament','A1 hotend with hardened‑steel 0.4 mm nozzle',1,15],
+  ['End effector','EVA foam, 12 V solenoid, MOSFET',1,25],
+  ['Safety','Net cage (sports net on an EMT or PVC frame)',1,120],['Safety','Safety glasses',1,10],
+];
+const groups={};BOM.forEach(r=>groups[r[0]]=(groups[r[0]]||0)+r[3]);
+const total=Object.values(groups).reduce((a,b)=>a+b,0);
+const gRows=Object.entries(groups).map(([l,v])=>({l,v}));gRows.push({l:'Contingency 12%',v:Math.round(total*0.12),k:'need'});
+gRows.push({l:'Total',v:total+Math.round(total*0.12),k:'us'});
+bars('bomBars',gRows,total+Math.round(total*0.12),v=>'$'+v.toLocaleString());
+document.getElementById('bomRows').innerHTML=BOM.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td class="n">$${r[3]}</td></tr>`).join('')+`<tr><td></td><td><b>Parts total</b></td><td></td><td class="n"><b>$${total.toLocaleString()}</b></td></tr>`;
+
+const STEPS=[
+  ['Design and simulate','Adapt the CAD to your actual motors in Onshape. Export with onshape‑to‑robot and simulate a catch in MuJoCo, using real part masses to confirm the joint torques before you buy.','$0','3–6 weeks'],
+  ['One‑joint test bench','Buy one Robstride 02, a CANable, the PSU, the regen clamp and the e‑stop chain, and print the fit coupons and the test stand. Learn MIT mode, tune Kp/Kd, measure loaded speed and heat. This proves the control stack and the safety wiring. About $645 of the $690 carries straight into the arm; the shopping list, wiring and test procedure are below.','≈$690','2–3 weeks'],
+  ['Vision rig, in parallel','Mount two colour OV9782s 45 cm apart on a floor stand, calibrate with a ChArUco board, track tennis balls and log predicted against actual catch points. Target ±5 cm with 250 ms to go; simulation says about 1 cm. Add about $250 for a flicker‑free light and backdrop if daylight isn’t enough.','≈$270','3–5 weeks'],
+  ['Catcher core: J1–J3 plus wrist pitch','Print and build the arm with J1–J3 and the J5 wrist‑pitch motor, using a printed blank for J4 and a fixed plate for J6. Simulation says a cup fixed to the forearm catches at most 54% of tosses, while adding J5 gets 76%. First catches: gentle 1.5–2 m tosses into a 30 cm window, then full 3 m tosses. Target 50%, then 75%. The shopping list, assembly and bring‑up tests are below.','≈$970','6–10 weeks'],
+  ['Wrist and throwing','Swap the printed J4 blank and fixed plate for the second DM4310 and the J6 servo, add the release latch and the net. Six axes take simulated catches to 99.5% of tosses. Then throw: start at 1.5 m and work up to 3 m at a 5.8 m/s release. The cameras measure where each throw lands, which closes the loop.','≈$330','4–8 weeks'],
+  ['Stretch goals','Catch‑and‑return rallies with a person, juggling with a partner as Disney did, or Catcher on a wheeled base that drives under the ball (+$300–400).','$0–400','open‑ended'],
+];
+document.getElementById('steps').innerHTML=STEPS.map((s,i)=>`<div class="step"><div class="num">${i}</div><div><h3>${s[0]}</h3><p style="margin:0">${s[1]}</p></div><div class="meta"><b>${s[2]}</b>${s[3]}</div></div>`).join('');
+
+const S1=[
+  ['Motor and control','RobStride 02 actuator (becomes J3)',1,145,'Seeed (ships from China); OpenELAB in the US is $195. Stock comes and goes, so order first. It comes with one XT30(2+2) cable.'],
+  ['Motor and control','RobStride USB‑CAN debug adapter (Seeed 100012096)',1,15,'Needed by RobStride Motor Studio to set the CAN ID, zero, encoder calibration and firmware. It is a serial device, not SocketCAN.'],
+  ['Motor and control','CANable 2.0 USB‑CAN adapter',1,19,'Makerbase, about 2 weeks from China; Openlight’s US‑made one is $35. The real control link (SocketCAN, 1 Mbps). Flash candleLight firmware. The arm needs a second one at stage 3.'],
+  ['Motor and control','USB isolator, full speed (ADuM3160 type)',1,14,'The CANable isn’t isolated, and its ground must join the motor’s 0 V. The isolator keeps motor current out of your PC’s USB if a 0 V lead ever comes loose.'],
+  ['Motor and control','XT30(2+2) female‑to‑female cable, 300 mm (Seeed)',1,8,'Cut in half for two pigtails: power plus CAN_H/CAN_L in one plug, to match the motor.'],
+  ['Power','Mean Well LRS‑600N2‑48 power supply',1,75,'In stock at ODrive’s shop. 600 W; peak 960 W for 5 s on 120 V mains (1,200 W on 230 V). The supply for the whole arm.'],
+  ['Power','Fused, switched IEC inlet (Schurter 4304.6090), T10A fuses and mains cord',1,35,'Mains in a box, not on bare terminals.'],
+  ['Power','ODrive Regen Clamp (includes 2 Ω 50 W resistor)',1,89,'Sold out in December 2026: join the restock list now. Stops a hard stop pushing the bus past the motor’s 60 V limit. Until it arrives, skip the fast‑stop tests. The in‑stock Applied Motion RC880 ($108) uses the same principle but brakes through 10 Ω, about 5 A: enough for one RS02, too little for the whole arm.'],
+  ['Safety','Latching mushroom e‑stop, NC contact, in a box (AutomationDirect GCX3131 + SA101SL)',1,22,'Turn‑to‑release type.'],
+  ['Safety','100 A DC contactor, 48 V coil (Altran ALEV100‑EAH), plus a 1N4007 diode and a 1N5359B 24 V zener',1,46,'Breaks the 48 V line. An e‑stop contact can’t break DC motor current, but it easily switches the 122 mA coil. The plain ALEV100‑E is out of stock until March; ‑EAH is the same 48 V coil with an auxiliary contact and a 1,000 V rating. Main contacts are polarised: +A1 to the supply. Buy two M5 × 10 screws for the terminals.'],
+  ['Safety','Littelfuse MINI 58 V fuses (0997025.WXN 25 A ×2, 0997010.WXN 10 A ×2) and a MINI inline holder (0FHM0002SXJ)',1,13,'Ordinary blade fuses are rated 32 V DC and may not clear a 48 V fault. The 58 V TAC fuses first planned are discontinued. 25 A for the main line; 10 A per motor drop later.'],
+  ['Wiring','14 AWG silicone wire (red, black), 22 AWG twisted pair, XT30 and XT60 pairs, Wago 221 lever connectors, ring terminals, two 120 Ω resistors, a 6 mm aluminium plate',1,100,'About $60 if you already have Wagos and scrap aluminium. The RS02 has no CAN terminator inside, so one 120 Ω goes across CAN_H/CAN_L in its lead. The plate heat‑sinks the regen clamp and its resistor: 24 A brake pulses exceed the board’s 20 A free‑air rating.'],
+  ['Printing','Bambu A1 hotend, 0.4 mm hardened steel (FAH019)',1,15,'PETG‑CF wears out the A1’s stock stainless nozzle. Bambu’s store lists it from about $11–15.'],
+  ['Printing','Elegoo PETG‑CF, 1 kg',1,19,'The first of about 3 kg. Prints the coupons, the test stand and the J3 cheek. Any brand works; Bambu’s own has a ready A1 profile. Dry it first (60 °C, 8 h).'],
+  ['Printing','M3/M4/M5 socket‑head and nut assortment, M5 × 45 bolts, Ø4 × 12 mm dowel pins',1,32,'The stand needs 9 × M3 × 12, 6 × M4 × 12, 3 dowels and 2 × M5 × 45 with nuts. General kits stop at 20 mm, so the M5 × 45s are a separate pack. The full arm list is in the CAD README.'],
+  ['Test rig','5 lb (2.27 kg) cast‑iron weight plate; 1 × ⅛ in (25 × 3 mm) aluminium flat bar, 3 ft',1,20,'No 2 kg plate is sold singly in the US, so weigh the plate and drill its hanging hole 600 ÷ mass(kg) mm from the axis: 265 mm for 2.27 kg. That keeps the load at 5.9 N·m, the RS02’s rating.'],
+  ['Test rig','Digital luggage scale, 10 g steps',1,12,'Pull on the bar to measure held torque.'],
+  ['Test rig','Safety glasses (ANSI Z87.1)',1,9,'Wear them whenever the motor is enabled.'],
+];
+const s1t=S1.reduce((a,r)=>a+r[3],0);
+document.getElementById('s1Rows').innerHTML=S1.map(r=>`<tr><td><span class="small">${r[0]}</span><br><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">$${r[3]}</td><td class="small">${r[4]}</td></tr>`).join('')+`<tr><td><b>Stage 1 total</b></td><td></td><td class="n"><b>$${s1t}</b></td><td class="small">Not included: a multimeter (≈$25) and a Linux PC (Ubuntu 24.04), which you probably have.</td></tr>`;
+const S3=[
+  ['Motor and control','RobStride 03 actuator (J1 base, J2 shoulder)',2,450,'Seeed $225 each; Robotics Center is the same. Each should come with an XT30(2+2) lead. Bolt the RS03 coupons to the first one that arrives before printing the base, turret and cheek A.'],
+  ['Motor and control','Damiao DM‑J4310‑2EC V1.1, 48 V version (J5 wrist pitch)',1,150,'Robotics Center has the 48 V version in stock. Foxtech lists it from about $116, but check it’s the 48 V one; the standard version is rated 24 V. Comes with its power/CAN lead and a 3‑pin serial lead.'],
+  ['Motor and control','USB‑to‑serial adapter, 3.3 V (CP2102)',1,8,'Damiao motors are set up (CAN ID, mode, firmware) through their 3‑pin serial port with Damiao’s Windows debugging assistant.'],
+  ['Motor and control','Second CANable 2.0 and USB isolator',1,33,'J5 gets its own bus, so the three RobStrides keep bus A to themselves and the loop can run at 500 Hz–1 kHz.'],
+  ['Power','3 more MINI fuse holders and 2 × 15 A 58 V fuses (0997015.WXN)',1,30,'One fused drop per motor: 15 A for each RS03; the 10 A fuses from stage 1 go to the RS02 and DM4310.'],
+  ['Wiring','2 × XT30(2+2) 300 mm cables, braided sleeve, zip ties',1,28,'Pigtails for the distribution block. The J5 lead must reach about 1 m from the base to the wrist; extend it with the stage 1 14 AWG wire and CAN pair.'],
+  ['Mechanical','6808‑2RS bearings, 40 × 52 × 7 mm',4,40,'Shoulder and elbow plates. About $10 each (Uxcell at Walmart, Zoro). Print the bearing coupon first: it should press in by hand with firm pressure.'],
+  ['Mechanical','6800 bearings, 10 × 19 × 5 mm, 10‑pack',1,10,'Two run the belt idler. Shielded (ZZ) are fine here.'],
+  ['Mechanical','HTD 850‑5M‑25 timing belt',1,29,'Elbow drive at 2:1. V‑Belt Supply $28.56; Gates through Zoro about $59. Check it meshes with the 30T pulley coupon.'],
+  ['Mechanical','Carbon tube 25 mm OD × 1 m (25 × 21 or 25 × 22)',1,35,'Cut 2 × 162 mm and 1 × 90 mm with a fine saw through masking tape. Only the outside diameter matters; set FIT with the tube‑socket coupon.'],
+  ['Mechanical','¾ in birch plywood, 2 × 2 ft project panel',1,16,'Cut to 450 mm square.'],
+  ['Mechanical','Fasteners for the arm',1,50,'M4 × 40 ×14 with nylocs; M4 × 16, 18 and 22; M5 × 25 ×8 with nuts; M6 × 30 ×6 with T‑nuts; M3 × 16 ×10 with nuts for the J4 blank; M2 × 10 ×4; an M10 × 40 with nyloc and washers; a long 3 mm ball‑end hex key. Count your Ø4 dowels: the arm needs 12. Full list in the CAD README.'],
+  ['Printing','PETG‑CF, 1 kg',2,42,'With the spool left from stage 1, enough for the 2.1 kg of arm parts plus brims and supports.'],
+  ['Printing','PETG 1 kg and TPU 95A',1,35,'PETG for the cup, idler roller and drilling template; TPU for the lip ring.'],
+  ['Printing','Liner foams to test',1,15,'A 6 mm EVA sheet and any slow‑rebound memory‑foam offcut. Drop‑test them (step 10) before gluing one into the cup.'],
+];
+const s3t=S3.reduce((a,r)=>a+r[3],0);
+document.getElementById('s3Rows').innerHTML=S3.map(r=>`<tr><td><span class="small">${r[0]}</span><br><b>${r[1]}</b></td><td>${r[2]}</td><td class="n">$${r[3]}</td><td class="small">${r[4]}</td></tr>`).join('')+`<tr><td><b>Stage 3 total</b></td><td></td><td class="n"><b>$${s3t}</b></td><td class="small">On top of stage 1’s $690. Stage 4 adds about $330: the second DM4310, the J6 servo, the latch and the net.</td></tr>`;
+
+const RISKS=[
+  ['Ball bouncing out of the cup','In simulation almost every miss is a bounce‑out, and the catch rate falls from 97% to 39% as the liner gets bouncier. Drop‑test liner foams early (aim for a rebound under a quarter of the drop height, a restitution of 0.5) and make the cup move with the ball at contact.'],
+  ['Actuator stock','Most Robstride and Damiao listings were backordered in December 2026. Order the stage 1 motor early, and keep the Steadywin GIM8108 as plan B.'],
+  ['Mixing two motor brands','The two brands have different MIT‑mode scalings and IDs. The two buses keep them separate. Check every frame layout against the manual before writing the driver.'],
+  ['Belt compliance at the elbow','A rubber belt makes the elbow springy. Use a steel‑ or fibreglass‑cord HTD belt, tension it properly, and print the tensioner in PETG‑CF.'],
+  ['Vision latency and lighting','A 1 ms exposure needs at least 1,500 lux, ideally 3,000. Use a bright ball, a matte black backdrop behind the thrower and flicker‑free DC lighting; mains‑flicker lights and PWM‑dimmed LEDs stripe the frames. Each camera needs its own USB port, not a hub.'],
+  ['Prints creeping under load','PETG‑CF still creeps a little. Use metal bolts through every load path and treat the plastic as a spacer and clamp, not a thread.'],
+  ['Regen overvoltage','A hard stop at several m/s pumps the bus past 48 V and can kill a power supply. The brake chopper isn’t optional.'],
+  ['Scope creep','Hold off on the wrist until the 3‑axis catcher works. Most abandoned arm builds stall on trying everything at once.'],
+];
+document.getElementById('riskList').innerHTML=RISKS.map(r=>`<li><b>${r[0]}.</b> ${r[1]}</li>`).join('');
+
+const SRC=[
+  ['Robstride 02 datasheet (Seeed)','https://files.seeedstudio.com/Bazaar/product_pdf/100064875.pdf'],
+  ['Robstride 03 (Seeed)','https://www.seeedstudio.com/Robostride-03-Actuator-p-6774.html'],
+  ['Damiao DM‑J4310‑2EC','https://aifitlab.com/products/damiao-dm-j4310-2ec-v1-1-servo-motor'],
+  ['Steadywin GIM8108‑8','https://rcdrone.top/products/steadywin-gim8108-8-planetary-reducer-servo-motor'],
+  ['OpenArm (Enactic): Damiao‑based arm and ROS 2 stack','https://github.com/enactic/openarm'],
+  ['robstride_ros2','https://index.ros.org/r/robstride_ros2/'],
+  ['openarm_hardware (Damiao ros2_control)','https://index.ros.org/p/openarm_hardware/'],
+  ['onshape‑to‑robot','https://github.com/Rhoban/onshape-to-robot'],
+  ['CANable','https://canable.io'],
+  ['Arducam OV9782 (B0385) colour global‑shutter USB camera','https://www.arducam.com/100fps-global-shutter-color-usb-camera-board-1mp-ov9782-uvc-webcam-module-with-low-distortion-m12-lens-without-microphones-for-computer-laptop-android-device-and-raspberry-pi-arducam.html'],
+  ['DLR Rollin’ Justin ball catching (Birbach 2011)','https://elib.dlr.de/74466/1/Birbach2011.pdf'],
+  ['Disney Research: playing catch and juggling with a humanoid','https://la.disneyresearch.com/wp-content/uploads/Playing-Catch-and-Juggling-with-a-Humanoid-Robot-Paper.pdf'],
+  ['TossingBot','https://arxiv.org/abs/1903.11239'],
+  ['Bambu PETG‑CF data sheet','https://cdn.shopify.com/s/files/1/0380/5149/files/Bambu_PETG-CF_Technical_Data_Sheet.pdf'],
+  ['Threaded‑insert pull‑out tests (summary)','https://www.embeddedcomputing.com/home-page/3d-printed-fasteners-part-1-inserts'],
+  ['PAROL6','https://github.com/PCrnjak/PAROL6-Desktop-robot-arm'],
+  ['CM6 compliant printed arm','https://hackaday.io/project/180588-cm6-compliant-3d-printed-robotic-arm'],
+  ['SO‑101 (LeRobot)','https://huggingface.co/docs/lerobot/so101'],
+  ['myArm 300 Pi (RobotShop)','https://www.robotshop.com/products/elephant-robotics-myarm-300-pi-the-most-portable-desktop-7-axis-robotic-arm'],
+  ['Emre Kalem RC rover with 6‑DOF arm (MakerWorld)','https://makerworld.com/en/models/1342319'],
+];
+document.getElementById('srcList').innerHTML=SRC.map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+
+// 3D
+pl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;show(i);arm&&arm.select(i);arm&&arm.stopSpin();});
+let arm=null;
+const btns={bReady:'ready',bCatch:'catch'};
+const setOn=id=>document.querySelectorAll('.ctrls button').forEach(b=>b.classList.toggle('on',b.id===id));
+function start(){
+  const v=document.getElementById('view');
+  const ld=document.getElementById('load');
+  if(!window.THREE||!THREE.OrbitControls){ld.textContent='The 3D library could not load. Everything else on the page still works.';return;}
+  const META={H_S:147,Z_EL:458.59,X_WR:260};
+  try{arm=buildArm(v,PARTS,META,show,(n,t)=>{ld.textContent=`Building CAD parts… ${n} of ${t}`;});}catch(err){ld.textContent='3D view unavailable in this browser.';return;}
+  ld.textContent='Loading CAD meshes (0.6 MB)…';
+  arm.ready.then(()=>ld.remove(),()=>{ld.textContent='The CAD meshes could not load. Everything else on the page still works.';});
+  const ex=document.getElementById('ex');
+  ex.addEventListener('input',()=>arm.setExplode(+ex.value));
+  Object.entries(btns).forEach(([id,p])=>document.getElementById(id).addEventListener('click',()=>{arm.pose(p);setOn(id);}));
+  document.getElementById('bDemo').addEventListener('click',()=>{arm.demo();ex.value=0;setOn('bDemo');});
+  document.getElementById('bAll').addEventListener('click',()=>{arm.setExplode(0);ex.value=0;arm.pose('ready');setOn('bAll');});
+}
+window.addEventListener('load',start);
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script src="arm3d.js"></script>
+</body>
+</html>

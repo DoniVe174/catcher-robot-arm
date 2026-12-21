@@ -1,0 +1,303 @@
+{
+ "toss, J1-J3 + J5, alpha 0.4, beta 0.0": {
+  "mode": "pitch",
+  "angle": 35.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.75,
+  "outcomes": {
+   "caught": 150,
+   "bounced out": 44,
+   "bounced out, arm over budget": 6
+  },
+  "peak_tau_frac_p95": [
+   0.2561103510747408,
+   0.7263250869728383,
+   0.5134396127036199,
+   0.2398219745379956,
+   0.5145558332582372,
+   0.020676725433300396
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 23,
+    "catch_rate": 0.9565217391304348,
+    "outcomes": {
+     "caught": 22,
+     "bounced out": 1
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 124,
+    "catch_rate": 0.7903225806451613,
+    "outcomes": {
+     "caught": 98,
+     "bounced out": 26
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 42,
+    "catch_rate": 0.6666666666666666,
+    "outcomes": {
+     "bounced out, arm over budget": 2,
+     "caught": 28,
+     "bounced out": 12
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 9,
+    "catch_rate": 0.2222222222222222,
+    "outcomes": {
+     "bounced out, arm over budget": 4,
+     "caught": 2,
+     "bounced out": 3
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "toss, J1-J3 + J5, alpha 0.4, beta 0.3": {
+  "mode": "pitch",
+  "angle": 35.0,
+  "set": "toss",
+  "alpha": 0.4,
+  "beta": 0.3,
+  "catch_rate": 0.76,
+  "outcomes": {
+   "caught": 152,
+   "bounced out": 44,
+   "bounced out, arm over budget": 4
+  },
+  "peak_tau_frac_p95": [
+   0.3420879569750315,
+   0.9930398211185664,
+   0.5370492533340193,
+   0.2651618274072193,
+   0.5838531719698073,
+   0.018309153324097216
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 23,
+    "catch_rate": 0.8695652173913043,
+    "outcomes": {
+     "bounced out, arm over budget": 1,
+     "caught": 20,
+     "bounced out": 2
+    }
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 124,
+    "catch_rate": 0.8064516129032258,
+    "outcomes": {
+     "bounced out, arm over budget": 1,
+     "caught": 100,
+     "bounced out": 23
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 42,
+    "catch_rate": 0.6428571428571429,
+    "outcomes": {
+     "bounced out, arm over budget": 2,
+     "caught": 27,
+     "bounced out": 13
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 9,
+    "catch_rate": 0.5555555555555556,
+    "outcomes": {
+     "caught": 5,
+     "bounced out": 4
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 2,
+    "catch_rate": 0.0,
+    "outcomes": {
+     "bounced out": 2
+    }
+   }
+  ]
+ },
+ "fast, J1-J3 + J5, alpha 0.4, beta 0.0": {
+  "mode": "pitch",
+  "angle": 35.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.0,
+  "catch_rate": 0.43,
+  "outcomes": {
+   "caught": 86,
+   "bounced out, arm over budget": 61,
+   "bounced out": 50,
+   "unreachable": 3
+  },
+  "peak_tau_frac_p95": [
+   1.0,
+   1.0,
+   1.0,
+   0.357947949966031,
+   1.0,
+   0.03995412171598561
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 35,
+    "catch_rate": 0.6285714285714286,
+    "outcomes": {
+     "bounced out, arm over budget": 1,
+     "caught": 22,
+     "bounced out": 12
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 57,
+    "catch_rate": 0.5614035087719298,
+    "outcomes": {
+     "bounced out, arm over budget": 8,
+     "caught": 32,
+     "bounced out": 17
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 50,
+    "catch_rate": 0.36,
+    "outcomes": {
+     "bounced out, arm over budget": 16,
+     "caught": 18,
+     "bounced out": 15,
+     "unreachable": 1
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 50,
+    "catch_rate": 0.24,
+    "outcomes": {
+     "bounced out, arm over budget": 31,
+     "caught": 12,
+     "bounced out": 5,
+     "unreachable": 2
+    }
+   }
+  ]
+ },
+ "fast, J1-J3 + J5, alpha 0.4, beta 0.3": {
+  "mode": "pitch",
+  "angle": 35.0,
+  "set": "fast",
+  "alpha": 0.4,
+  "beta": 0.3,
+  "catch_rate": 0.57,
+  "outcomes": {
+   "caught": 114,
+   "bounced out, arm over budget": 46,
+   "bounced out": 39,
+   "too late": 1
+  },
+  "peak_tau_frac_p95": [
+   0.9255584092952867,
+   1.0,
+   1.0,
+   0.34447048837531125,
+   0.9628599861409107,
+   0.03998733002360826
+  ],
+  "by_speed_fine": [
+   {
+    "lo": 4,
+    "hi": 5,
+    "n": 0,
+    "catch_rate": null,
+    "outcomes": {}
+   },
+   {
+    "lo": 5,
+    "hi": 6,
+    "n": 35,
+    "catch_rate": 0.8,
+    "outcomes": {
+     "caught": 28,
+     "bounced out": 7
+    }
+   },
+   {
+    "lo": 6,
+    "hi": 7,
+    "n": 57,
+    "catch_rate": 0.6842105263157895,
+    "outcomes": {
+     "bounced out, arm over budget": 2,
+     "caught": 39,
+     "bounced out": 16
+    }
+   },
+   {
+    "lo": 7,
+    "hi": 8,
+    "n": 50,
+    "catch_rate": 0.54,
+    "outcomes": {
+     "bounced out, arm over budget": 11,
+     "caught": 27,
+     "bounced out": 12
+    }
+   },
+   {
+    "lo": 8,
+    "hi": 9,
+    "n": 50,
+    "catch_rate": 0.34,
+    "outcomes": {
+     "too late": 1,
+     "bounced out, arm over budget": 28,
+     "caught": 17,
+     "bounced out": 4
+    }
+   }
+  ]
+ }
+}

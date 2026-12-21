@@ -1,0 +1,181 @@
+{
+ "summary": {
+  "n_throws": 150,
+  "by_time_before_arrival": [
+   {
+    "tba_s": 0.45,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 2.6450500621235573,
+    "err_p90_cm": 7.8496834357593235,
+    "err_mean_cm": 3.8152194407147837,
+    "dt_median_ms": 5.310357763221085,
+    "dt_p90_ms": 20.598812383164354,
+    "frac_within_5cm": 0.7133333333333334,
+    "sigma_reported_cm": 3.5073147870424024
+   },
+   {
+    "tba_s": 0.4,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 1.7413612544379606,
+    "err_p90_cm": 3.9762151230293217,
+    "err_mean_cm": 2.183175184260104,
+    "dt_median_ms": 3.2633388622021475,
+    "dt_p90_ms": 9.414760761717554,
+    "frac_within_5cm": 0.9133333333333333,
+    "sigma_reported_cm": 2.5122046587309947
+   },
+   {
+    "tba_s": 0.35,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 1.1705497319380829,
+    "err_p90_cm": 2.737311648276665,
+    "err_mean_cm": 1.3546427472330496,
+    "dt_median_ms": 2.624980342134431,
+    "dt_p90_ms": 5.701012824736995,
+    "frac_within_5cm": 0.9933333333333333,
+    "sigma_reported_cm": 1.8835654622120477
+   },
+   {
+    "tba_s": 0.3,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.8304347057817034,
+    "err_p90_cm": 2.016465330043504,
+    "err_mean_cm": 1.033141012433249,
+    "dt_median_ms": 2.3772110543396896,
+    "dt_p90_ms": 4.539427168810928,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 1.4256802173983554
+   },
+   {
+    "tba_s": 0.25,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.7068032810456373,
+    "err_p90_cm": 1.3387462422670642,
+    "err_mean_cm": 0.7628252179579489,
+    "dt_median_ms": 1.5996275510294367,
+    "dt_p90_ms": 3.6894087676341725,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 1.0986079370450874
+   },
+   {
+    "tba_s": 0.2,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.4816752220269026,
+    "err_p90_cm": 1.122187253285684,
+    "err_mean_cm": 0.6004599457880281,
+    "dt_median_ms": 1.2876216633626036,
+    "dt_p90_ms": 3.06395035904542,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 0.8138520934902544
+   },
+   {
+    "tba_s": 0.15,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.3342393282486591,
+    "err_p90_cm": 0.8119192289036378,
+    "err_mean_cm": 0.41410270471220956,
+    "dt_median_ms": 0.8468362904912041,
+    "dt_p90_ms": 2.454218166760835,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 0.5807280304794288
+   },
+   {
+    "tba_s": 0.1,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.27207053039301315,
+    "err_p90_cm": 0.6780044638703666,
+    "err_mean_cm": 0.33375622112410525,
+    "dt_median_ms": 0.870826701858729,
+    "dt_p90_ms": 2.160965816873261,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 0.3814051281608746
+   },
+   {
+    "tba_s": 0.05,
+    "n": 150,
+    "frac": 1.0,
+    "err_median_cm": 0.21572128210286926,
+    "err_p90_cm": 0.40877666178749383,
+    "err_mean_cm": 0.23025322775468626,
+    "dt_median_ms": 0.729162488295132,
+    "dt_p90_ms": 1.4660562874281964,
+    "frac_within_5cm": 1.0,
+    "sigma_reported_cm": 0.22883060489419213
+   }
+  ],
+  "config": {
+   "sim": true,
+   "probe": false,
+   "listen": false,
+   "calib": "calib/stereo.json",
+   "cams": [
+    0,
+    2
+   ],
+   "fps": 100.0,
+   "exposure_ms": 1.0,
+   "latency_ms": 12.0,
+   "detector": "hsv",
+   "fit": "ray",
+   "sig_px": 0.3,
+   "model_cd": 0.55,
+   "sig_a": 0.1,
+   "udp": false,
+   "udp_host": "127.0.0.1",
+   "udp_port": 9870,
+   "throws": 150,
+   "seed": 11,
+   "sim_level": "meas",
+   "meas_px": 0.3,
+   "baseline": null,
+   "sync": false,
+   "drop": 0.01,
+   "ts_jitter_ms": 0.3,
+   "extra_latency_ms": 1.0,
+   "jpeg_q": 85,
+   "calib_error": false,
+   "out": "out/sweeps/perfect_calib.json",
+   "plot": null,
+   "save_logs": false,
+   "verbose": false
+  },
+  "rig": {
+   "center": [
+    -1.2,
+    0.0,
+    1.0
+   ],
+   "baseline": 0.45,
+   "pitch": -6.0,
+   "converge": 2.6,
+   "f_px": 933.3333333333333,
+   "size": [
+    1280,
+    800
+   ],
+   "dist": [
+    -0.02,
+    0.005,
+    0,
+    0,
+    0
+   ],
+   "toe_in_deg": 4.945966547104157
+  },
+  "timing_ms": {
+   "pipeline": {
+    "median": 1.6477090002808836,
+    "p95": 2.304690399887477
+   }
+  }
+ },
+ "throws": null
+}

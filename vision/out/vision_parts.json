@@ -1,0 +1,137 @@
+{
+ "params": {
+  "BASELINE": 450.0,
+  "BAR_L": 500.0,
+  "BAR": 20.0,
+  "SLOT_W": 6.0,
+  "SLOT_KEY_H": 1.6,
+  "BOARD": 38.0,
+  "HOLE_PITCH": 34.0,
+  "HOLE_PITCH_ALT": 28.0,
+  "STANDOFF": 4.0,
+  "PIVOT_TO_PLATE": 6.0,
+  "TOE_RANGE": 12.0,
+  "PITCH_RANGE": 20.0,
+  "FIT": 0.25
+ },
+ "toe_in_deg_for_2p6m_convergence": 4.95,
+ "parts": {
+  "cam_cradle": {
+   "qty": 2,
+   "material": "PETG-CF",
+   "infill": "40% gyroid",
+   "walls": 4,
+   "orientation": "foot down; no supports",
+   "bbox_mm": [
+    46.0,
+    44.0,
+    51.0
+   ],
+   "solid_cm3": 23.1,
+   "approx_mass_g": 18.0
+  },
+  "bar_slider": {
+   "qty": 2,
+   "material": "PETG-CF",
+   "infill": "40% gyroid",
+   "walls": 4,
+   "orientation": "top face down (tongue up); no supports",
+   "bbox_mm": [
+    46.0,
+    40.0,
+    13.6
+   ],
+   "solid_cm3": 19.6,
+   "approx_mass_g": 15.3
+  },
+  "bar_saddle": {
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "50% gyroid",
+   "walls": 5,
+   "orientation": "on its side (a y=+/-30 end face down: plate end and knuckle are flush); no supports",
+   "bbox_mm": [
+    49.0,
+    60.0,
+    37.6
+   ],
+   "solid_cm3": 35.1,
+   "approx_mass_g": 27.3
+  },
+  "stand_adapter": {
+   "qty": 1,
+   "material": "PETG-CF",
+   "infill": "60% gyroid",
+   "walls": 5,
+   "orientation": "base down; supports only in the nut slot roof (or bridge it)",
+   "bbox_mm": [
+    49.0,
+    42.4,
+    54.7
+   ],
+   "solid_cm3": 69.2,
+   "approx_mass_g": 54.0
+  },
+  "cable_clip": {
+   "qty": 6,
+   "material": "PETG",
+   "infill": "100%",
+   "walls": 3,
+   "orientation": "on its side (ring axis vertical)",
+   "bbox_mm": [
+    12.0,
+    8.0,
+    15.9
+   ],
+   "solid_cm3": 0.7,
+   "approx_mass_g": 0.5
+  },
+  "end_cap": {
+   "qty": 2,
+   "material": "PETG",
+   "infill": "100%",
+   "walls": 3,
+   "orientation": "plate down",
+   "bbox_mm": [
+    20.0,
+    20.0,
+    11.0
+   ],
+   "solid_cm3": 1.3,
+   "approx_mass_g": 1.0
+  },
+  "cup_ball_seat": {
+   "qty": 1,
+   "material": "PETG",
+   "infill": "20% gyroid",
+   "walls": 3,
+   "orientation": "frustum down; no supports",
+   "bbox_mm": [
+    78.3,
+    78.4,
+    69.6
+   ],
+   "solid_cm3": 68.1,
+   "approx_mass_g": 51.9
+  }
+ },
+ "cup_ball_seat_ball_centre_above_cup_floor_mm": 96.9,
+ "hardware": {
+  "extrusion": "20x20 V-slot 500 mm (1)",
+  "m5_drop_in_tnuts": 6,
+  "m5x12_socket": 4,
+  "m5x10_socket_saddle": 2,
+  "m5x30_pivot": 2,
+  "m5_nut": 3,
+  "m4x16_lock": 2,
+  "m4_nut": 2,
+  "m6x50_hinge": 1,
+  "m6_nyloc": 1,
+  "m5x45_pitch_lock": 1,
+  "m5_washers": 4,
+  "m2x10_board": 8,
+  "m2_nut": 8,
+  "nut_3_8_16": 1,
+  "note": "M5x30 pivot: through cradle foot (6) + slider (12) into the trapped nut; use a washer under the head and tighten just enough to hold the angle"
+ }
+}

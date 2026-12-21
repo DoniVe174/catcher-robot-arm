@@ -1,0 +1,56 @@
+{
+ "J2_deg_from_vertical": {
+  "pos": 115,
+  "neg": 115
+ },
+ "J3_deg_from_ready": {
+  "pos": 60,
+  "neg": 180
+ },
+ "note": "Rotation about +Y (right-hand rule): positive J2 leans the arm toward +X (the cup side); positive J3 folds the forearm down toward the upper arm. Ready pose = upper arm vertical, forearm horizontal. 5 degree steps; collision = over 5 mm3 overlap.",
+ "J5_deg_from_straight": {
+  "at_0": [],
+  "pos": 105,
+  "pos_hit": [
+   "tool_plate x wrist_yoke: 18 mm3"
+  ],
+  "neg": 105,
+  "neg_hit": [
+   "tool_plate x wrist_yoke: 18 mm3"
+  ]
+ },
+ "J6_deg": {
+  "unlimited": true,
+  "at_0": []
+ },
+ "J4_deg": {
+  "unlimited": true,
+  "at_0": []
+ },
+ "J5_limits_with_J3_plus60": {
+  "J5_pos": {
+   "J5_deg": 105,
+   "hits_at_J3_plus60": [
+    "cup x shoulder_plate_A: 6551 mm3",
+    "cup x shoulder_plate_B: 4578 mm3",
+    "cup x tube_upper_A: 653 mm3",
+    "cup x tube_upper_B: 653 mm3",
+    "cup x cheek_A_J2: 2088 mm3",
+    "cup x cheek_B_J3: 3027 mm3",
+    "cup x J2_RS03: 2392 mm3",
+    "cup x J3_RS02: 1590 mm3",
+    "lip_ring x shoulder_plate_A: 2279 mm3",
+    "lip_ring x shoulder_plate_B: 353 mm3",
+    "lip_ring x J2_RS03: 3645 mm3",
+    "lip_ring x J3_RS02: 3271 mm3"
+   ],
+   "J3_pos_limit_with_this_J5": 40
+  },
+  "J5_neg": {
+   "J5_deg": -105,
+   "hits_at_J3_plus60": [],
+   "J3_pos_limit_with_this_J5": 60
+  }
+ },
+ "note_wrist": "J4 and J6 rotate about +X through (y=0, z=Z_EL); J5 about +Y through (X_WR, 0, Z_EL). Right-hand rule: positive J5 maps +X toward -Z (cup mouth tilts DOWN); positive J4/J6 map +Y toward +Z. Straight = cup axis along +X. pos/neg = last clear angle in 5 degree steps (180 = no hit up to 180); *_hit names the parts overlapping at the first colliding step; at_0 = overlaps in the start pose. unlimited = no overlap at any 5 degree step over 360 (mechanical only; cables not modelled). Stand-in actuator bodies (cylinders; the J5/J6 rotors are part of the motor solid). J5 fixed set includes the J4 motor and elbow hub; J4 moving set carries the whole wrist and cup at J5 = J6 = 0."
+}

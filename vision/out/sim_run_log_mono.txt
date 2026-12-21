@@ -1,0 +1,36 @@
+sim: 20 throws, level=image, fps=100.0, exp=1.0 ms, fit=ray, detector=mono, baseline=0.45 m, sync=free-run, calib_error=True
+throw   0: T=0.59s  preds=117  err@~200ms=4.2 cm
+throw   1: T=0.68s  preds=140  err@~200ms=0.4 cm
+throw   2: T=0.66s  preds=143  err@~200ms=0.4 cm
+throw   3: T=0.76s  preds=160  err@~200ms=0.7 cm
+throw   4: T=0.68s  preds=137  err@~200ms=0.6 cm
+throw   5: T=0.79s  preds=161  err@~200ms=0.6 cm
+throw   6: T=0.67s  preds=140  err@~200ms=0.3 cm
+throw   7: T=0.55s  preds=115  err@~200ms=1.3 cm
+throw   8: T=0.56s  preds=117  err@~200ms=0.7 cm
+throw   9: T=0.76s  preds=148  err@~200ms=0.3 cm
+throw  10: T=0.77s  preds=162  err@~200ms=0.3 cm
+throw  11: T=0.67s  preds=137  err@~200ms=1.4 cm
+throw  12: T=0.71s  preds=  0  err@~200ms=nan cm
+throw  13: T=0.66s  preds=135  err@~200ms=0.5 cm
+throw  14: T=0.76s  preds=159  err@~200ms=0.5 cm
+throw  15: T=0.58s  preds=117  err@~200ms=0.6 cm
+throw  16: T=0.70s  preds=148  err@~200ms=0.6 cm
+throw  17: T=0.79s  preds=165  err@~200ms=0.6 cm
+throw  18: T=0.66s  preds=129  err@~200ms=1.4 cm
+throw  19: T=0.67s  preds=140  err@~200ms=0.4 cm
+
+prediction error at the catch plane vs time before arrival (20 throws)
+ t_before  have_pred  median_cm  p90_cm  <5cm   |dt|med_ms  |dt|p90_ms  reported_sigma_cm
+   450 ms      95%       2.1    16.6    84%        4.1       54.7       4.1
+   400 ms      95%       1.2     5.5    89%        2.0       15.5       2.8
+   350 ms      95%       0.6     3.1    95%        1.6       11.6       2.0
+   300 ms      95%       0.7     3.1    95%        1.9        9.4       1.5
+   250 ms      95%       0.7     1.9    95%        1.0        3.7       1.1
+   200 ms      95%       0.5     1.6   100%        0.8        2.7       0.8
+   150 ms      95%       0.6     1.1   100%        0.9        2.0       0.6
+   100 ms      95%       0.6     0.9   100%        1.1        1.8       0.4
+    50 ms      95%       0.6     0.8   100%        1.0        1.7       0.2
+centroid error (image-level): rms 95.48 px, p90 7.29 px, bias +19.99,-0.26 px, std 87.01,33.85 px (n=3443)
+timing (ms): decode: med 1.71 p95 1.85, jpeg_kB: med 101.74 p95 101.98, pipeline: med 5.03 p95 6.16
+wrote out/sweeps/image_level_mono.json
