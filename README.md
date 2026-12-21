@@ -102,6 +102,10 @@ It plays simulated catches in a 3D window. On a Mac, use `simv/bin/mjpython watc
 `python -m pip install -r requirements.txt`, then `python watch.py`.
 Add `--speed 1` for real time, `--fast` for harder throws or `--pose` to look at the arm standing still.
 
+**With VS Code:** install Python 3.10 or newer, open this folder in VS Code and press Ctrl+Shift+B
+(Cmd+Shift+B on a Mac). The first run also installs the simulator. For the other views, use
+**Terminal > Run Task**.
+
 To rehearse a motor test without any hardware (nothing to install):
 
 ```bash

@@ -1,0 +1,145 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Watch catches",
+      "detail": "Gentle tosses in slow motion. Installs what it needs the first time.",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "watch.py"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/mjpython"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/sim"
+      },
+      "dependsOn": [
+        "Install simulator"
+      ],
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "Watch catches, real time",
+      "detail": "Gentle tosses at full speed",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "watch.py",
+        "--speed",
+        "1"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/mjpython"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/sim"
+      },
+      "dependsOn": [
+        "Install simulator"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Watch fast throws",
+      "detail": "Faster, flatter throws in slow motion",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "watch.py",
+        "--fast"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/mjpython"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/sim"
+      },
+      "dependsOn": [
+        "Install simulator"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Look at the arm",
+      "detail": "The arm standing still, to turn and zoom",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "watch.py",
+        "--pose"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/mjpython"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/sim"
+      },
+      "dependsOn": [
+        "Install simulator"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
+      "label": "Create Python environment",
+      "hide": true,
+      "type": "process",
+      "command": "python3",
+      "args": [
+        "-c",
+        "import os, venv; os.path.isdir('.venv') or venv.create('.venv', with_pip=True)"
+      ],
+      "windows": {
+        "command": "python"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Install simulator",
+      "hide": true,
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "pip",
+        "install",
+        "--disable-pip-version-check",
+        "-r",
+        "sim/requirements.txt"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "dependsOn": [
+        "Create Python environment"
+      ],
+      "problemMatcher": []
+    }
+  ]
+}
