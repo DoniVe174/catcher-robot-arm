@@ -5,7 +5,9 @@
 | `stage1_bench.py` | Test script: scan, info, zero, damp, step, sweep, speed, limitcheck, hold, torque, heat. Needs only `pip install python-can`. Add `--sim` to rehearse any test without hardware. |
 | `test_stand.py` | CadQuery model of the printed stand and output hub. It imports the arm's interface geometry from `../cad/catcher.py`. |
 | `out/` | `stand.stl`, `hub.stl` and STEP files, `test_stand_assembly.step`, `test_stand.json` (sizes, interference and swing checks) |
-| `wiring_svg.html` | The wiring diagram, as on the design page |
+| [`STAGE1.md`](STAGE1.md) | **Start here:** wiring, test stand and the 14 tests with their pass targets |
+| `wiring.svg` | The wiring diagram |
+| `phase1_links.md` | Where each part can be bought, with alternatives and stock notes |
 
 ## Setup
 
@@ -45,4 +47,4 @@ The script speaks RobStride's private CAN protocol, which is the motor's factory
 - Whether `limit_torque` caps torque in MIT mode. The `limitcheck` test tells you.
 - Whether a zero set over CAN survives a power cycle. The `zero` command saves it and tells you how to check.
 
-The page's stage 1 procedure lists the pass target for each step.
+[STAGE1.md](STAGE1.md) lists the pass target for each step.

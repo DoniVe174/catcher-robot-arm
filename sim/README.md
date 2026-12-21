@@ -56,6 +56,8 @@ Every throw has a fixed seed (`[seed, throw index]`), so reruns reproduce the sa
 | `fig_catch_torques.png` | Motor torque and speed, and ball distance, for a typical catch |
 | `fig_catch_filmstrip.png` | Rendered frames of that catch |
 | `fig_throw.png`, `fig_throw_filmstrip.png` | The 3 m return throw |
+| `stage3_sim.py`, `results_stage3_*.json`, `fig_stage3.png` | Fewer joints: the cup fixed to the forearm, against adding J5 |
+| `make_media.py` | Renders `../docs/catch.gif` and `../docs/exploded.png` for the main README |
 | `RESULTS.md` | Methods, assumptions, results, recommendations, limitations |
 
 ## Coordinate frame and conventions

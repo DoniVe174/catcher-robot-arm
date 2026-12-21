@@ -3,30 +3,58 @@
 A 6-axis robot arm that catches a thrown tennis ball and throws it back. It is built from
 quasi-direct-drive motors, carbon tube and parts printed on a Bambu Lab A1.
 
-![Side view of the arm](docs/d_side.png)
+<p align="center"><img src="docs/catch.gif" width="720" alt="Simulated slow-motion catches: the arm swings its orange cup into the path of a tennis ball, meets it and slows down with the ball inside."></p>
 
-**Status:** designed and simulated. No hardware has been tested yet. Stage 1, the
-single-motor test bench, is next.
+**Status:** designed and simulated, not built yet. The animation above is a physics simulation, not
+footage. Next is stage 1, a test bench for a single motor.
 
 | | |
 |---|---|
 | Reach | 692 mm |
-| Joints | 6 (RobStride RS03 ×2, RS02 ×1; Damiao DM4310 ×2; Feetech STS3215 ×1) |
+| Joints | 6: RobStride RS03 ×2 and RS02 ×1, Damiao DM4310 ×2, Feetech STS3215 ×1 |
+| Structure | 19 printed parts (PETG-CF, PETG and TPU) and 25 mm carbon tube |
+| Vision | Two 100 fps global-shutter cameras |
 | Supply | 48 V |
 | Estimated cost | about $2,450, including 12% contingency |
-| Simulated catch rate | 99.5% of gentle tosses, 92% of fast throws |
+| Simulated catches | 99.5% of gentle tosses and 92% of fast throws, with the recommended cup tilt |
 
-The catch rates come from simulation. Expect lower numbers on the real arm, especially at first.
+Expect lower catch rates on the real arm, especially at first. The biggest unknown is how a real
+foam-lined cup bounces. [sim/RESULTS.md](sim/RESULTS.md) has the assumptions and limits.
 
-## Where things are
+## Start here
 
-| Folder | What's inside | Start with |
-|---|---|---|
-| [`cad/`](cad) | Parametric model of the arm, plus STL and STEP files | [cad/README.md](cad/README.md) |
-| [`bench/`](bench) | Stage 1: test stand, motor test script, wiring, part links | [bench/README.md](bench/README.md) |
-| [`vision/`](vision) | Stage 2: stereo cameras, ball tracker, calibration, mounts | [vision/README.md](vision/README.md) |
-| [`sim/`](sim) | MuJoCo catching and throwing simulation, with results | [sim/README.md](sim/README.md) |
-| [`docs/`](docs) | Design page with the 3D viewer, and the shopping checklist | see below |
+| I want to... | Go to |
+|---|---|
+| Buy the parts | [Shopping lists](docs/SHOPPING.md) |
+| Print the first parts | [What to print first](#what-to-print-first) |
+| Wire and test the first motor | [Stage 1 guide](bench/STAGE1.md) |
+| Build the arm | [Stage 3 guide](docs/STAGE3.md) and [CAD notes](cad/README.md) |
+| Set up the cameras | [Vision guide](vision/README.md) |
+| Watch the simulation | [Run it](#run-it) |
+
+## How it works
+
+1. Two cameras track the ball and fit its path, including air drag.
+2. The tracker predicts where and when the ball will arrive, about 200 ms ahead.
+3. The arm swings the cup to that point and matches part of the ball's speed.
+4. The cup slows over 100 mm as the ball lands, so the ball doesn't bounce out.
+
+<p align="center"><img src="docs/exploded.png" width="640" alt="Exploded view of the arm: plywood base, orange base housing, black motors, white shoulder cheeks, upper arm with its belt, forearm, wrist and catching cup."></p>
+
+The heavy motors sit at the base and shoulder to keep the arm light. The elbow is driven by a belt from
+the shoulder. The black cylinders are motors, orange and white parts are printed, and the blue rim is soft TPU.
+
+![Side view with dimensions](docs/d_side.png)
+
+## What's in each folder
+
+| Folder | What's inside |
+|---|---|
+| [`cad/`](cad) | Parametric model of the arm, plus STL and STEP files |
+| [`bench/`](bench) | Stage 1: test stand, motor test script, wiring and part links |
+| [`vision/`](vision) | Stage 2: ball tracker, camera calibration and mounts |
+| [`sim/`](sim) | MuJoCo catching and throwing simulation, with results |
+| [`docs/`](docs) | Shopping lists, stage 3 guide, and the design page with its 3D viewer |
 
 Keep `cad`, `bench` and `sim` side by side: the bench and simulation scripts read files from `cad`.
 
@@ -39,7 +67,7 @@ Keep `cad`, `bench` and `sim` side by side: the bench and simulation scripts rea
 | 3. Catcher core | J1, J2, J3 and J5 with printed stand-ins for J4 and J6 | $970 |
 | 4. Full arm | Add J4, J6, the release latch and the net | $330 |
 
-Stage prices are approximate.
+Stage prices are approximate. In simulation, the stage 3 arm already catches 76% of gentle tosses.
 
 ## What to print first
 
@@ -53,7 +81,7 @@ Stage 1 needs four files:
 | [hub.stl](bench/out/hub.stl) | Joins the motor to the test bar |
 
 PLA is fine for fit checks and the early no-load tests. Use PETG-CF for the loaded, speed and heat
-tests and for every arm part. It needs a hardened-steel nozzle.
+tests and for the arm's structural parts. It needs a hardened-steel nozzle.
 
 The arm's own parts are in [`cad/out/stl`](cad/out/stl) and the stage 3 stand-ins are in
 [`cad/out/stage3/stl`](cad/out/stage3/stl). Print the matching coupons and check them against your
@@ -70,7 +98,7 @@ simv/bin/pip install -r requirements.txt
 simv/bin/python -m mujoco.viewer --mjcf catcher.xml
 ```
 
-To rehearse a motor test without any hardware:
+To rehearse a motor test without any hardware (nothing to install):
 
 ```bash
 cd bench
@@ -78,7 +106,7 @@ python3 stage1_bench.py step --sim
 ```
 
 To open the design page, start a local server and visit <http://localhost:8000>. The shopping
-checklist is at <http://localhost:8000/shop/>.
+checklist with tick boxes is at <http://localhost:8000/shop/>.
 
 ```bash
 python3 -m http.server 8000 --directory docs
