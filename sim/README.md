@@ -36,7 +36,7 @@ Times are for 4 cores. The whole set takes about 5 minutes.
   `--workers` (default: all cores), `--alpha` (cup-speed fraction), `--rel` (closing-speed target in m/s).
 * Every setting lives in the `Cfg` dataclass at the top of `catch_sim.py`. The defaults are 100 fps, 20 ms latency, σ 6 mm, α 0.4,
   100 mm cushion, cup COR 0.5 and beta 0.
-* To watch the model interactively, run `simv/bin/python -m mujoco.viewer --mjcf catcher.xml`.
+* To watch catches in a 3D window, run `simv/bin/python watch.py`. For the bare physics model, run `simv/bin/python -m mujoco.viewer --mjcf catcher.xml`.
 
 Every throw has a fixed seed (`[seed, throw index]`), so reruns reproduce the same numbers on the same MuJoCo version.
 

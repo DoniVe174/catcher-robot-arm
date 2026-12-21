@@ -45,7 +45,7 @@ The script speaks RobStride's private CAN protocol, which is the motor's factory
 **Verified:**
 - Every test runs against the built‑in simulator.
 - The real CAN code path runs against a fake motor that answers like an RS02, on Windows and Linux, through both types of CANable. The checks cover dropped replies, a fault frame, a wrong ID, an unplugged adapter and Ctrl-C.
-- The loop holds 200 Hz on Windows. Its longest pause there was under 9 ms; the motor lets go after 50 ms.
+- The loop holds 200 Hz on Windows. Its longest pause there was under 10 ms; the motor lets go after 50 ms.
 
 **Not yet verified on hardware:**
 - Frame timing on a real CANable.
