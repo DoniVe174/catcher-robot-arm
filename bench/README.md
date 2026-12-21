@@ -2,17 +2,21 @@
 
 | File | What it is |
 |---|---|
-| `stage1_bench.py` | Test script: scan, info, zero, damp, step, sweep, speed, limitcheck, hold, torque, heat. Needs only `pip install python-can`. Add `--sim` to rehearse any test without hardware. |
+| `stage1_bench.py` | Test script: scan, info, zero, damp, step, sweep, speed, limitcheck, hold, torque, heat. Runs on Windows, Linux and Mac. Add `--sim` to rehearse any test without hardware. |
 | `test_stand.py` | CadQuery model of the printed stand and output hub. It imports the arm's interface geometry from `../cad/catcher.py`. |
 | `out/` | `stand.stl`, `hub.stl` and STEP files, `test_stand_assembly.step`, `test_stand.json` (sizes, interference and swing checks) |
 | [`STAGE1.md`](STAGE1.md) | **Start here:** wiring, test stand and the 14 tests with their pass targets |
+| [`WINDOWS.md`](WINDOWS.md) | Setup and commands for a Windows PC |
+| `test_stage1_bench.py` | Checks the test script against a fake motor, no hardware needed |
 | `wiring.svg` | The wiring diagram |
 | `phase1_links.md` | Where each part can be bought, with alternatives and stock notes |
 
 ## Setup
 
+On Windows, follow [WINDOWS.md](WINDOWS.md). On Linux, with candleLight firmware on the CANable:
+
 ```bash
-pip install python-can
+pip install -r requirements.txt
 sudo ip link set can0 up type can bitrate 1000000
 sudo ip link set can0 txqueuelen 1000
 python stage1_bench.py scan
@@ -40,7 +44,8 @@ The script speaks RobStride's private CAN protocol, which is the motor's factory
 
 **Verified:**
 - Every test runs against the built‑in simulator.
-- The real CAN code path runs against a fake motor that answers like an RS02, including dropped replies, a dead motor, a fault frame and a start position near the wrap.
+- The real CAN code path runs against a fake motor that answers like an RS02, on Windows and Linux, through both types of CANable. The checks cover dropped replies, a fault frame, a wrong ID, an unplugged adapter and Ctrl-C.
+- The loop holds 200 Hz on Windows. Its longest pause there was under 9 ms; the motor lets go after 50 ms.
 
 **Not yet verified on hardware:**
 - Frame timing on a real CANable.

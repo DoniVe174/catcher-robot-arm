@@ -27,7 +27,7 @@ foam-lined cup bounces. [sim/RESULTS.md](sim/RESULTS.md) has the assumptions and
 |---|---|
 | Buy the parts | [Shopping lists](docs/SHOPPING.md) |
 | Print the first parts | [What to print first](#what-to-print-first) |
-| Wire and test the first motor | [Stage 1 guide](bench/STAGE1.md) |
+| Wire and test the first motor | [Stage 1 guide](bench/STAGE1.md), and [commands for Windows](bench/WINDOWS.md) |
 | Build the arm | [Stage 3 guide](docs/STAGE3.md) and [CAD notes](cad/README.md) |
 | Set up the cameras | [Vision guide](vision/README.md) |
 | Watch the simulation | [Run it](#run-it) |
@@ -98,15 +98,23 @@ simv/bin/pip install -r requirements.txt
 simv/bin/python watch.py
 ```
 
-It plays simulated catches in a 3D window. On a Mac, use `simv/bin/mjpython watch.py`. On Windows, use
-`python -m pip install -r requirements.txt`, then `python watch.py`.
-Add `--speed 1` for real time, `--fast` for harder throws or `--pose` to look at the arm standing still.
+It plays simulated catches in a 3D window. Add `--speed 1` for real time, `--fast` for harder throws or
+`--pose` to look at the arm standing still. On a Mac, use `simv/bin/mjpython watch.py`. On Windows, in a
+Command Prompt:
+
+```bat
+cd sim
+py -m venv simv
+simv\Scripts\pip install -r requirements.txt
+simv\Scripts\python watch.py
+```
 
 **With VS Code:** install Python 3.10 or newer, open this folder in VS Code and press Ctrl+Shift+B
 (Cmd+Shift+B on a Mac). The first run also installs the simulator. For the other views, use
 **Terminal > Run Task**.
 
-To rehearse a motor test without any hardware (nothing to install):
+To rehearse a motor test without any hardware (nothing to install). On Windows, type `py` instead of
+`python3`, and see the [Windows guide](bench/WINDOWS.md):
 
 ```bash
 cd bench

@@ -1,5 +1,7 @@
 # Stage 1: wire, build and test one motor
 
+**On a Windows PC?** [WINDOWS.md](WINDOWS.md) has the setup and the exact command for every test.
+
 The parts are in the [shopping list](../docs/SHOPPING.md). The files to print are [stand.stl](out/stand.stl), [hub.stl](out/hub.stl) and the two RS02 coupons in [cad/out/coupons](../cad/out/coupons).
 
 ## Stage 1 wiring
@@ -39,7 +41,7 @@ Fourteen steps, each with a pass target. The commands belong to `stage1_bench.py
 | 2 | **Wiring, power off.** Check polarity on every lead, earth the supply’s FG terminal, set nothing on the bench that can short the open terminals. | — | No short between +48 V and 0 V; FG to earth. |
 | 3 | **Power, motor unplugged.** Switch on. Press the e-stop; release it with mains off, then switch on again (the supply’s soft start charges the clamp gently). | — | 48 V at the clamp output; 0 V within a blink of pressing the e-stop, every time. |
 | 4 | **Meet the motor.** Plug in the motor with the RobStride adapter (its DIP 2 on). In Motor Studio: detect it (new motors are often ID 127), update firmware, set ID 3, leave the private protocol. | Motor Studio | Detected, blue LED blinking, no faults. |
-| 5 | **Switch to the CANable.** Flash candleLight, bring up can0 at 1 Mbps, find and read the motor. | `scan, then info --id 3` | Found at ID 3; about 48 V; mode reset; no flags. |
+| 5 | **Switch to the CANable.** Close Motor Studio, check that the adapter shows up, then find and read the motor. | `ports, scan, then info --id 3` | Found at ID 3; about 48 V; mode reset; no flags. |
 | 6 | **Zero.** Hub on, bar off. Zero, then power-cycle the motor and read it again. | `zero, then info` | mechPos still near 0 after the power cycle. If not, zero in Motor Studio. |
 | 7 | **Feel it.** Move the hub by hand while the motor damps. Press Ctrl-C once to stop. | `damp` | Smooth, like thick oil; never pushes back. |
 | 8 | **Tune, bar off.** Start at kp 20, kd 1. Raise kp toward 40–80 until the step just overshoots, then add kd. | `step, sweep` | Target: overshoot under 10%, 1 Hz sweep error under 1–2° RMS. Note the gains. |

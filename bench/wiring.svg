@@ -71,9 +71,9 @@
     <rect x="640" y="400" width="200" height="56" rx="8" stroke-dasharray="5 4"></rect>
   </g>
   <g fill="currentColor" text-anchor="middle">
-    <text x="70" y="430" font-weight="600">Linux PC</text><text x="70" y="449" font-size="12">stage1_bench.py</text>
+    <text x="70" y="430" font-weight="600">Your PC</text><text x="70" y="449" font-size="12">stage1_bench.py</text>
     <text x="215" y="430" font-weight="600">USB isolator</text><text x="215" y="449" font-size="12">full speed</text>
-    <text x="370" y="427" font-weight="600">CANable 2.0</text><text x="370" y="445" font-size="12">candleLight, 1 Mbps</text><text x="370" y="461" font-size="12">120 Ω on</text>
+    <text x="370" y="427" font-weight="600">CANable 2.0</text><text x="370" y="445" font-size="12">CAN at 1 Mbps</text><text x="370" y="461" font-size="12">120 Ω on</text>
     <text x="740" y="424" font-weight="600">RobStride USB‑CAN</text><text x="740" y="442" font-size="12">setup only; DIP 2 ON</text>
   </g>
   <g stroke="currentColor" stroke-width="1.5"><line x1="130" y1="435" x2="160" y2="435"></line><line x1="270" y1="435" x2="295" y2="435"></line></g>

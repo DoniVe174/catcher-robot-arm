@@ -274,7 +274,10 @@ class RealConsole(unittest.TestCase):
             pre = (f"import sys, os, ctypes, threading, time; sys.path.insert(0, {os.path.dirname(os.path.abspath(sb.__file__))!r}); "
                    f"os.chdir({d!r}); k = ctypes.WinDLL('kernel32')\ndef say(t): open({res!r}, 'a').write(str(t) + '\\n')\n")
             subprocess.run([sys.executable, "-c", pre + code], creationflags=subprocess.CREATE_NEW_CONSOLE, timeout=40)
-            return open(res).read() if os.path.exists(res) else ""
+            if not os.path.exists(res):
+                return ""
+            with open(res) as f:
+                return f.read()
 
     def test_clicking_the_window_cannot_freeze_a_test(self):
         out = self.console("""

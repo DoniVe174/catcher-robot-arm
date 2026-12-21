@@ -14,7 +14,7 @@ Prices and links were checked on 16 December 2026: single units, US stores, befo
 |---|---|---|---|---|
 | **RobStride 02 actuator** (order first)<br>RS02 · becomes the arm’s J3 | 1 | $145 | The motor under test. Ships from China via Seeed and comes with one XT30(2+2) cable. Stock comes and goes. | [Seeed $145](https://www.seeedstudio.com/Robostride-02-Actuator-p-6665.html)<br>[OpenELAB, US warehouse $195](https://openelab.com/products/robstride02-qdd-joint-motor-module) |
 | **RobStride USB-CAN debug adapter**<br>Seeed 100012096 | 1 | $15 | Needed by RobStride Motor Studio to set the CAN ID, zero, calibrate and update firmware. It only talks to RobStride’s own app; your code uses the CANable. | [Seeed $15](https://www.seeedstudio.com/Robostride-CAN-USB-Driver-Board-p-6708.html) |
-| **CANable 2.0 USB-CAN adapter**<br>Makerbase CANable 2.0, flash candleLight | 1 | $19 | The real control link (SocketCAN, 1 Mbps). Makerbase ships from China in about 2 weeks; Openlight’s is made in the US. The arm needs a second one at stage 3. | [Makerbase $19](https://makerbase3d.com/product/makerbase-canable-2-0-usb-to-can-adapter-analyzer-canfd-slcan-socketcan-candlelight-klipper)<br>[Openlight $35](https://openlightlabs.com/products/canable-2-0) |
+| **CANable 2.0 USB-CAN adapter**<br>Makerbase CANable 2.0 | 1 | $19 | The real control link (CAN at 1 Mbps). Stock and candleLight firmware both work. Makerbase ships from China in about 2 weeks; Openlight’s is made in the US. The arm needs a second one at stage 3. | [Makerbase $19](https://makerbase3d.com/product/makerbase-canable-2-0-usb-to-can-adapter-analyzer-canfd-slcan-socketcan-candlelight-klipper)<br>[Openlight $35](https://openlightlabs.com/products/canable-2-0) |
 | **USB isolator, full speed**<br>ADuM3160 module | 1 | $14 | The CANable isn’t isolated. This keeps motor current out of your PC if a 0 V lead comes loose. Reviews are mixed; test it before relying on it. | [HiLetgo, Amazon $14](https://www.amazon.com/HiLetgo-ADUM3160-Voltage-Isolator-Support/dp/B07235PR4V)<br>[Tindie $15](https://www.tindie.com/products/blinkingsilver/usb-isolator-adum316/) |
 | **XT30(2+2) female-to-female cable, 300 mm**<br>Seeed BCCA4009 · cut in half for 2 pigtails | 1 | $8 | Power plus CAN_H and CAN_L in one plug, to match the motor. | [Seeed $8](https://www.seeedstudio.com/Power-Cable-XT30-2-2-Female-to-XT30-2-2-Female-300mm-p-6822.html)<br>[5 pigtails, Amazon $13](https://www.amazon.com/dp/B0H1W7D2KW) |
 
@@ -58,7 +58,7 @@ Prices and links were checked on 16 December 2026: single units, US stores, befo
 
 **Total: $688**
 
-Optional: a filament dryer such as the [Sunlu S2](https://store.sunlu.com/collections/sunlu-filament-dryer/products/new-version-sunlu-filadryer-s2) (about $46) if you have no other way to dry PETG-CF. Not on the list because you probably own them: your Bambu A1, a Linux PC (Ubuntu 24.04) and a multimeter (about $25 if not). The stand needs only the bolts listed here; the full arm's hardware list is in the CAD package.
+Optional: a filament dryer such as the [Sunlu S2](https://store.sunlu.com/collections/sunlu-filament-dryer/products/new-version-sunlu-filadryer-s2) (about $46) if you have no other way to dry PETG-CF. Not on the list because you probably own them: your Bambu A1, a Windows or Linux PC and a multimeter (about $25 if not). The stand needs only the bolts listed here; the full arm's hardware list is in the CAD package.
 
 ### What you print
 

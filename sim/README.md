@@ -14,7 +14,8 @@ python3 -m venv simv
 simv/bin/pip install mujoco numpy scipy matplotlib imageio
 ```
 
-The filmstrip figures need offscreen OpenGL. The scripts set `MUJOCO_GL=egl` unless you set it yourself.
+The filmstrip figures need offscreen OpenGL. On Linux the scripts set `MUJOCO_GL=egl` unless you set it yourself.
+On Windows, use `simv\Scripts\python` in place of `simv/bin/python`, and `py` in place of `python3`.
 On a headless Ubuntu machine, install `libegl1`, or install `libosmesa6` and run with `MUJOCO_GL=osmesa`. If neither works,
 the scripts print "rendering unavailable", skip the filmstrips and still produce everything else.
 
