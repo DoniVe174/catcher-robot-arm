@@ -5,6 +5,8 @@ quasi-direct-drive motors, carbon tube and parts printed on a Bambu Lab A1.
 
 <p align="center"><img src="docs/catch.gif" width="720" alt="Simulated slow-motion catches: the arm swings its orange cup into the path of a tennis ball, meets it and slows down with the ball inside."></p>
 
+**[Explore the arm in 3D](https://donive174.github.io/catcher-robot-arm/)** in your browser, or [tick off parts on the shopping list](https://donive174.github.io/catcher-robot-arm/shop/).
+
 **Status:** designed and simulated, not built yet. The animation above is a physics simulation, not
 footage. Next is stage 1, a test bench for a single motor.
 
@@ -157,3 +159,7 @@ and regen clamp before powering a motor, wear eye protection, and stay out of re
 
 RobStride's motor models are not included. `catcher_assembly.step` uses simple stand-ins with the
 right dimensions. See [cad/README.md](cad/README.md) for loading the real ones.
+
+## License
+
+[Apache 2.0](LICENSE)

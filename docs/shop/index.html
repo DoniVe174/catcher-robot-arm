@@ -119,7 +119,7 @@ ul{padding-left:1.2em;margin:0 0 .8em}li{margin-bottom:.35em}
       <li>Keep the supply at 48 V. The contactor coil is rated 52 V and the motor 60 V.</li>
       <li>Wear the safety glasses whenever the motor is enabled.</li>
     </ul>
-    <p id="more">The full wiring, test stand and 14‑step test procedure are in the design document: <a href="https://claude.ai/artifact/WYhpENbDEA4c4D138H1Mq3">Catcher robot arm design</a>, sections “Stage 1 wiring” and “Stage 1 tests”.</p>
+    <p id="more">The full wiring, test stand and 14‑step test procedure are in the design document: <a href="../#stage1">Catcher robot arm design</a>, sections “Stage 1 wiring” and “Stage 1 tests”.</p>
   </div>
 </div></section>
 </main>
@@ -167,7 +167,7 @@ const PH={
   printIntro:'PETG‑CF on the A1 unless marked, about 2.3 kg in all including the coupons. Print and check the coupons before anything else. The three new parts come from <code>cad/stage3_parts.py</code>.',
   beforeH:'Before you power the arm',
   before:'<li>Bolt the RS03 coupons to a real RS03 before printing the base, turret and cheek A.</li><li>Bus A: CANable A → J1 (ID 1) → J2 (ID 2) → J3 (ID 3). Bus B: CANable B → J5 (CAN ID 5, master ID 0x15). With power off, each bus should measure 60 Ω between CAN_H and CAN_L.</li><li>One fused drop per motor: 15 A for each RS03, 10 A for the RS02 and the DM4310.</li><li>Swing every joint through its range by hand, power off, before the first enable.</li><li>Stay outside a 1 m circle around the base while the motors are enabled; a second person holds the e‑stop.</li>',
-  more:'Assembly order, wiring and the 12 bring‑up tests are in the design document: <a href="https://claude.ai/artifact/WYhpENbDEA4c4D138H1Mq3#stage3">Catcher robot arm design</a>, section “Stage 3: the catcher core”.'}
+  more:'Assembly order, wiring and the 12 bring‑up tests are in the design document: <a href="../#stage3">Catcher robot arm design</a>, section “Stage 3: the catcher core”.'}
 };
 for(const k of ['intro','checked','foot','printIntro','beforeH','before','more'])PH.p1[k]=document.getElementById(k).innerHTML;
 let G=G1,I=I1,P=P1;
