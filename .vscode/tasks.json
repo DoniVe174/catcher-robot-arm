@@ -77,6 +77,29 @@
       "group": "build"
     },
     {
+      "label": "Catch and throw back",
+      "detail": "Live physics: catches each ball and throws it back 3 m",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "play.py"
+      ],
+      "windows": {
+        "command": "${workspaceFolder}/.venv/Scripts/python.exe"
+      },
+      "osx": {
+        "command": "${workspaceFolder}/.venv/bin/mjpython"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}/sim/live"
+      },
+      "dependsOn": [
+        "Install simulator"
+      ],
+      "problemMatcher": [],
+      "group": "build"
+    },
+    {
       "label": "Look at the arm",
       "detail": "The arm standing still, to turn and zoom",
       "type": "process",

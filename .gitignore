@@ -15,6 +15,10 @@ cad/out/*_vendor.step
 # Packaged copies of files already in this repo
 *.zip
 
+# Part shapes the live simulation unpacks from docs/m/meshes.json
+sim/live/assets/
+MUJOCO_LOG.TXT
+
 # Viewer meshes: only meshes.json is loaded
 docs/m/*.stl
 

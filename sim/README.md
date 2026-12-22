@@ -4,6 +4,8 @@ A MuJoCo model of the Catcher arm, built from the CAD numbers, and two experimen
 `catch_sim.py` runs Monte Carlo catches of a tennis ball tossed from about 3 m.
 `throw_sim.py` throws the ball back 3 m. **`RESULTS.md` has the numbers, assumptions and recommendations.**
 
+To watch the arm catch a ball and throw it back in one go, see [`live/`](live/README.md).
+
 ## Install
 
 You need Python 3.10 or newer. Tested with MuJoCo 4.2 on Linux (x86-64, 4 cores).

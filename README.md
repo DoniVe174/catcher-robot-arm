@@ -21,6 +21,16 @@ footage. Next is stage 1, a test bench for a single motor.
 Expect lower catch rates on the real arm, especially at first. The biggest unknown is how a real
 foam-lined cup bounces. [sim/RESULTS.md](sim/RESULTS.md) has the assumptions and limits.
 
+## Watch it catch and throw (Windows)
+
+1. Install [Python](https://www.python.org/downloads/) 3.10 or newer, if you don't have it.
+2. On this page, click the green **Code** button, then **Download ZIP**. Right-click the ZIP and choose **Extract All**.
+3. Open the extracted folder and double-click **`WATCH_SIMULATION.bat`**.
+
+The first run downloads the simulator, which takes a minute or so. Then the arm catches a ball and throws it back, over and
+over. Drag to turn, scroll to zoom, **Space** to pause, **S** for slow motion, **N** for the next throw.
+On a Mac or Linux, or for more views, see [Run it](#run-it).
+
 ## Start here
 
 | I want to... | Go to |
@@ -30,7 +40,7 @@ foam-lined cup bounces. [sim/RESULTS.md](sim/RESULTS.md) has the assumptions and
 | Wire and test the first motor | [Stage 1 guide](bench/STAGE1.md), and [commands for Windows](bench/WINDOWS.md) |
 | Build the arm | [Stage 3 guide](docs/STAGE3.md) and [CAD notes](cad/README.md) |
 | Set up the cameras | [Vision guide](vision/README.md) |
-| Watch the simulation | [Run it](#run-it) |
+| Watch the simulation | [Double-click launcher](#watch-it-catch-and-throw-windows), or [more ways to run it](#run-it) |
 
 ## How it works
 
@@ -112,6 +122,8 @@ simv\Scripts\python watch.py
 **With VS Code:** install Python 3.10 or newer, open this folder in VS Code and press Ctrl+Shift+B
 (Cmd+Shift+B on a Mac). The first run also installs the simulator. For the other views, use
 **Terminal > Run Task**.
+
+To watch it catch *and* throw back, run `live/play.py` in place of `watch.py`. See [sim/live](sim/live/README.md).
 
 To rehearse a motor test without any hardware (nothing to install). On Windows, type `py` instead of
 `python3`, and see the [Windows guide](bench/WINDOWS.md):

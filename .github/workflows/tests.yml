@@ -3,7 +3,7 @@
 name: Tests
 on:
   push:
-    paths: ["bench/*.py", "bench/requirements.txt", "sim/*.py", "sim/*.xml", ".github/workflows/tests.yml"]
+    paths: ["bench/*.py", "bench/requirements.txt", "sim/*.py", "sim/live/*", "sim/*.xml", ".github/workflows/tests.yml"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -48,4 +48,5 @@ jobs:
       - run: python -m pip install -r requirements.txt
       - run: python gen_model.py --check
       - run: python catch_sim.py --n 40 --quick
+      - run: python live/batch.py 3      # catch and throw back, a few balls per case
       - run: python watch.py --help      # loads everything the 3D viewer needs, without opening a window
